@@ -483,6 +483,12 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
           <input id="aSheetUrl" class="inp" placeholder="https://script.google.com/macros/s/.../exec" oninput="setScriptUrl(this.value)">
         </div>
         <div>
+          <label class="lbl">Google Sheet ലിങ്ക് (ഷീറ്റ് തുറക്കാൻ):</label>
+          <input id="aSheetViewUrl" class="inp" placeholder="https://docs.google.com/spreadsheets/d/.../edit" oninput="setSheetViewUrl(this.value)">
+        </div>
+      </div>
+      <div class="grid2" style="align-items:center;margin-top:4px">
+        <div>
           <label class="lbl">ഓട്ടോ-സിങ്ക് ഇടവേള (Polling Interval):</label>
           <select id="aSyncInt" class="inp" onchange="CFG.syncInterval=Number(this.value);onAdminMutate();setupAutoSync()">
             <option value="30">ഓരോ 30 സെക്കൻഡിലും</option>
@@ -491,11 +497,12 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
             <option value="300">ഓരോ 5 മിനിറ്റിലും</option>
           </select>
         </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin-top:22px;cursor:pointer">
+          <input type="checkbox" id="aAutoSync" onchange="CFG.autoSync=this.checked;onAdminMutate();setupAutoSync()"> 🔄 ഗൂഗിൾ ഷീറ്റ് ഓട്ടോ-സിങ്ക് (Auto-Sync ON/OFF)
+        </label>
       </div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin-top:10px;cursor:pointer">
-        <input type="checkbox" id="aAutoSync" onchange="CFG.autoSync=this.checked;onAdminMutate();setupAutoSync()"> 🔄 ഗൂഗിൾ ഷീറ്റ് ഓട്ടോ-സിങ്ക് (Auto-Sync ON/OFF)
-      </label>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <a id="openSheetBtn" class="btn btn-dark" style="text-decoration:none" href="https://docs.google.com/spreadsheets/d/1cLDQ2nHBKC8COp0qK-siG2Z_cCotPaHdb5q5FE0DnfA/edit" target="_blank" rel="noopener noreferrer" onclick="return openGoogleSheet(event)">📊 ഷീറ്റ് തുറക്കുക</a>
         <button type="button" class="btn" onclick="pullFromSheet(false,true)">⬇️ Pull from Sheet</button>
         <button type="button" class="btn btn-leaf" onclick="pushToSheet(false)">⬆️ Push to Sheet</button>
         <button type="button" class="btn btn-red" onclick="document.getElementById('resetModal').classList.remove('hidden')">🔄 Reset to Default</button>
@@ -592,6 +599,7 @@ const DEFAULT_CONFIG = {
     "poster": true,
     "attendance": true
   },
+  "sheetUrl": "https://docs.google.com/spreadsheets/d/1cLDQ2nHBKC8COp0qK-siG2Z_cCotPaHdb5q5FE0DnfA/edit",
   "autoSync": true,
   "syncInterval": 60,
   "madrasas": [
@@ -2078,6 +2086,8 @@ function renderAdmin() {
   document.getElementById('aUser').value = CFG.adminUser || 'admin';
   document.getElementById('aPass').value = CFG.adminPass || '1234';
   document.getElementById('aSheetUrl').value = CLOUD_SYNC_URL || '';
+  document.getElementById('aSheetViewUrl').value = CFG.sheetUrl || '';
+  updateOpenSheetBtn();
   document.getElementById('aSyncInt').value = String(CFG.syncInterval || 60);
   document.getElementById('aAutoSync').checked = !!CFG.autoSync;
 
@@ -2231,6 +2241,29 @@ function setScriptUrl(val) {
   saveLocalState();
   setupAutoSync();
   if (CLOUD_SYNC_URL) addSyncLog('🔗 Web App URL അപ്‌ഡേറ്റ് ചെയ്തു.');
+}
+function updateOpenSheetBtn() {
+  const btn = document.getElementById('openSheetBtn');
+  if (!btn) return;
+  const url = (CFG.sheetUrl || '').trim();
+  btn.href = /^https?:\/\//i.test(url) ? url : '#';
+}
+function setSheetViewUrl(val) {
+  CFG.sheetUrl = val.trim();
+  updateOpenSheetBtn();
+  onAdminMutate();
+  if (CFG.sheetUrl) addSyncLog('📊 Google Sheet ലിങ്ക് അപ്‌ഡേറ്റ് ചെയ്തു.');
+}
+function openGoogleSheet(e) {
+  const url = (CFG.sheetUrl || '').trim();
+  if (!/^https?:\/\//i.test(url)) {
+    if (e) e.preventDefault();
+    toast('⚠️ ദയവായി ശരിയായ Google Sheet ലിങ്ക് നൽകുക!');
+    return false;
+  }
+  const btn = document.getElementById('openSheetBtn');
+  if (btn) btn.href = url;
+  return true;
 }
 
 function confirmReset() {

@@ -158,6 +158,12 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
       <div class="hdr-mad-meta" id="hdrMadMeta">📍 പൂക്കാട്ടിരി • KIM 3490</div>
     </div>
 
+    <!-- Smart Global Academic Year Selector (Auto-shown only when 2+ years are Active) -->
+    <div class="sel-wrap hidden" id="yearBarWrap">
+      <div class="sel-lbl">📅 പരീക്ഷാ വർഷം തിരഞ്ഞെടുക്കുക</div>
+      <div class="h-scroll" id="yearBar" style="justify-content:center"></div>
+    </div>
+
     <!-- Madrasa Selector Heading + Horizontal Scroll Buttons -->
     <div class="sel-wrap">
       <div class="sel-lbl">🕌 മദ്റസ തിരഞ്ഞെടുക്കുക</div>
@@ -213,6 +219,7 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
       </div>
       <!-- Strictly Vertical Search Form -->
       <div class="search-v">
+        <select id="searchYear" class="hidden" aria-label="പരീക്ഷാ വർഷം തിരഞ്ഞെടുക്കുക" onchange="selectYear(this.value)"></select>
         <select id="searchCls" aria-label="ക്ലാസ്സ് തിരഞ്ഞെടുക്കുക" onchange="clearResult()"></select>
         <input id="regInput" type="text" placeholder="രജിസ്റ്റർ നമ്പർ നൽകുക" aria-label="രജിസ്റ്റർ നമ്പർ" onkeydown="if(event.key==='Enter')searchResult()">
         <button type="button" class="btn" onclick="searchResult()">🔍 ഫലം കാണുക</button>
@@ -230,6 +237,7 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
         <h2 style="font-size:18px;font-weight:900;margin-top:4px">🏆 ക്ലാസ്സ് ടോപ്പേഴ്‌സ് ലിസ്റ്റ്</h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select id="topYearFilter" class="inp hidden" style="width:auto;margin:0;min-width:115px" onchange="selectYear(this.value)"></select>
         <select id="topClsFilter" class="inp" style="width:auto;margin:0;min-width:155px" onchange="renderTop3('toppers')"></select>
         <button type="button" class="btn btn-leaf" onclick="downloadListPdf('toppers')">📥 PDF Download</button>
       </div>
@@ -242,6 +250,10 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
     <div class="card grid2" style="align-items:start">
       <div>
         <h2 style="font-size:18px;font-weight:900;color:#004d40;margin-bottom:8px">🖼️ ടോപ്പർ പോസ്റ്റർ (1080×1440 HD)</h2>
+        <div id="pYearWrap" class="hidden">
+          <label class="lbl">പരീക്ഷാ വർഷം തിരഞ്ഞെടുക്കുക:</label>
+          <select id="pYearSel" class="inp" onchange="selectYear(this.value)"></select>
+        </div>
         <label class="lbl">ക്ലാസ്സ് തിരഞ്ഞെടുക്കുക:</label>
         <select id="pClsSel" class="inp" onchange="fillPosterStudents();drawTopperPoster()"></select>
         <label class="lbl">വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക:</label>
@@ -277,6 +289,7 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
         <h2 style="font-size:18px;font-weight:900;margin-top:4px">📅 ഹാജർ പട്ടിക</h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select id="attYearFilter" class="inp hidden" style="width:auto;margin:0;min-width:115px" onchange="selectYear(this.value)"></select>
         <select id="attClsFilter" class="inp" style="width:auto;margin:0;min-width:155px" onchange="renderTop3('attendance')"></select>
         <button type="button" class="btn btn-leaf" onclick="downloadListPdf('attendance')">📥 PDF Download</button>
       </div>
@@ -310,9 +323,10 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
       </div>
     </div>
 
-    <!-- 8 Horizontal Admin Sub-Tabs -->
+    <!-- 9 Horizontal Admin Sub-Tabs -->
     <div class="h-scroll" style="margin-bottom:10px">
       <button type="button" class="adm-tab active" id="aTab-1" onclick="showAdmTab(1)">⏰ ഷെഡ്യൂൾ &amp; കൺട്രോൾ</button>
+      <button type="button" class="adm-tab" id="aTab-9" onclick="showAdmTab(9)">📅 വർഷങ്ങൾ (Archive)</button>
       <button type="button" class="adm-tab" id="aTab-2" onclick="showAdmTab(2)">🎨 ബ്രാൻഡിംഗ് &amp; ഫൂട്ടർ</button>
       <button type="button" class="adm-tab" id="aTab-3" onclick="showAdmTab(3)">📢 അനൗൺസ്മെന്റ് പോസ്റ്റർ</button>
       <button type="button" class="adm-tab" id="aTab-4" onclick="showAdmTab(4)">🔐 ലോഗിൻ</button>
@@ -351,6 +365,42 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
         </div>
         <div id="aSchedInfo" style="margin-top:10px;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:800;background:#fff;border:1.5px solid #c6e6d8"></div>
       </div>
+    </div>
+
+    <!-- 9. ACADEMIC YEARS MANAGEMENT (ACTIVE / INACTIVE ARCHIVE & NEW YEAR) -->
+    <div class="card a-pane hidden" id="aPane-9">
+      <div class="sec-h">
+        <span>📅 പരീക്ഷാ വർഷങ്ങൾ — Active / Inactive (Archive) &amp; പുതിയ വർഷം</span>
+      </div>
+      <div style="background:#e6f7ef;border:1.5px solid #95d5b2;border-radius:12px;padding:11px 13px;font-size:12.5px;font-weight:700;color:#06362d;margin-bottom:14px">
+        💡 പഴയ വർഷത്തെ ഡാറ്റ ഡിലീറ്റ് ചെയ്യാതെ തന്നെ <strong>Inactive (Archive)</strong> ആക്കി സൂക്ഷിക്കാം; ആവശ്യമുള്ളപ്പോൾ എപ്പോൾ വേണമെങ്കിലും തിരിച്ച് <strong>Active</strong> ആക്കാം.
+        <br>• <strong>ഒരു വർഷം മാത്രം Active</strong> ആണെങ്കിൽ സൈറ്റിൽ വർഷം തിരഞ്ഞെടുക്കാനുള്ള ബോക്സ് കാണിക്കാതെ ആ വർഷം തനിയെ ലോഡ് ആകും.
+        <br>• <strong>ഒന്നിലധികം വർഷങ്ങൾ Active</strong> ആക്കിയാൽ സൈറ്റിന്റെ മുകളിൽ ഒറ്റ സ്ഥലത്ത് വർഷം തിരഞ്ഞെടുക്കാനുള്ള സൗകര്യം തനിയെ വരികയും, അവിടെ മാറ്റുമ്പോൾ റിസൾട്ട്, ടോപ്പേഴ്‌സ്, പോസ്റ്റർ, ഹാജർ എന്നിവ നാലിലും തനിയെ മാറുകയും ചെയ്യും.
+      </div>
+
+      <!-- Add New Year Box -->
+      <div style="background:#f0f7f4;border:2px solid #72b863;border-radius:14px;padding:14px;margin-bottom:14px">
+        <strong style="color:#004d40;font-size:14px">➕ പുതിയ പരീക്ഷാ വർഷം ചേർക്കുക</strong>
+        <div class="grid2" style="margin-top:6px">
+          <div>
+            <label class="lbl">പുതിയ വർഷം (ഉദാ: 2028 അല്ലെങ്കിൽ 2027-28):</label>
+            <input id="newYearInp" class="inp" placeholder="2028">
+          </div>
+          <div>
+            <label class="lbl">ഈ വർഷത്തെ പരീക്ഷാ തലക്കെട്ട് (Exam Title):</label>
+            <input id="newYearTitle" class="inp" placeholder="വാർഷിക പരീക്ഷാ ഫലം 2028">
+          </div>
+        </div>
+        <div class="row-sb" style="margin-top:10px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;cursor:pointer;color:#004d40">
+            <input type="checkbox" id="archiveOldYearsChk"> പഴയ വർഷങ്ങൾ തനിയെ Inactive (Archive) ആക്കുക
+          </label>
+          <button type="button" class="btn" onclick="addAcademicYear()">➕ പുതിയ വർഷം ചേർക്കുക</button>
+        </div>
+      </div>
+
+      <!-- Existing Years List -->
+      <div id="aYearList"></div>
     </div>
 
     <!-- 2. BRANDING, LOGO, CALLIGRAPHY & FOOTERS -->
@@ -465,12 +515,13 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
       <div class="sec-h">
         <span>👨‍🎓 7. വിദ്യാർത്ഥികളുടെ മാർക്കും ഹാജരും</span>
         <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <select id="aStuYear" class="inp" style="width:auto;margin:0;font-weight:800" onchange="renderAdmStuTbl()"></select>
           <select id="aStuMad" class="inp" style="width:auto;margin:0" onchange="renderAdmStuSec()"></select>
           <select id="aStuCls" class="inp" style="width:auto;margin:0" onchange="renderAdmStuTbl()"></select>
           <button type="button" class="btn" onclick="addStu()">+ പുതിയ വിദ്യാർത്ഥി</button>
         </div>
       </div>
-      <div style="font-size:12px;font-weight:800;color:#007965;margin-bottom:8px">💡 പരീക്ഷയ്ക്ക് ആബ്സെന്റ് ആയ വിഷയത്തിന് മാർക്കിന് പകരം <strong>A</strong> എന്ന് നൽകുക (ടോട്ടലിൽ തനിയെ ഒഴിവാക്കും).</div>
+      <div style="font-size:12px;font-weight:800;color:#007965;margin-bottom:8px">💡 ആബ്സെന്റ് ആയ വിഷയത്തിന് <strong>A</strong> നൽകുക. പുതിയ വർഷത്തെ കുട്ടികളെ മുകളിൽ ആ വർഷം തിരഞ്ഞെടുത്ത് ചേർക്കുകയോ, ഗൂഗിൾ ഷീറ്റിലെ <strong>Year (കോളം R)</strong> കോളത്തിൽ വർഷം നൽകി കൂട്ടമായി ചേർക്കുകയോ ചെയ്യാം.</div>
       <div style="overflow-x:auto"><table id="aStuTbl"></table></div>
     </div>
 
@@ -544,6 +595,18 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
     </div>
   </div>
 </div>
+<!-- CUSTOM DELETE YEAR CONFIRMATION MODAL -->
+<div id="delYearModal" class="modal-bg hidden">
+  <div class="card" style="width:100%;max-width:390px;margin:0;border:2.5px solid #dc2626">
+    <h3 style="font-size:17px;font-weight:900;color:#991b1b;margin-bottom:8px">⚠️ വർഷം ഡിലീറ്റ് ചെയ്യണോ?</h3>
+    <p id="delYearModalTxt" style="font-size:13px;font-weight:700;color:#334155"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+      <button type="button" class="btn btn-dark" onclick="document.getElementById('delYearModal').classList.add('hidden')">റദ്ദാക്കുക</button>
+      <button type="button" class="btn btn-red" onclick="confirmDeleteYear()">🗑️ ഡിലീറ്റ് ചെയ്യുക</button>
+    </div>
+  </div>
+</div>
+
 
 <script>
 // Capture clean HTML snapshot BEFORE any runtime DOM modifications for GitHub Export
@@ -599,6 +662,14 @@ const DEFAULT_CONFIG = {
     "poster": true,
     "attendance": true
   },
+  "defaultYear": "2027",
+  "years": [
+    {
+      "year": "2027",
+      "examTitle": "വാർഷിക പരീക്ഷാ ഫലം 2027",
+      "active": true
+    }
+  ],
   "sheetUrl": "https://docs.google.com/spreadsheets/d/1cLDQ2nHBKC8COp0qK-siG2Z_cCotPaHdb5q5FE0DnfA/edit",
   "autoSync": true,
   "syncInterval": 60,
@@ -733,6 +804,7 @@ const DEFAULT_CONFIG = {
 };
 const DEFAULT_STUDENTS = [
   {
+    "Year": "2027",
     "MadrasaCode": "KIM 3490",
     "Class": "Class 5",
     "RegNo": "REG101",
@@ -751,6 +823,7 @@ const DEFAULT_STUDENTS = [
     "Sub10": ""
   },
   {
+    "Year": "2027",
     "MadrasaCode": "KIM 3490",
     "Class": "Class 5",
     "RegNo": "REG102",
@@ -769,6 +842,7 @@ const DEFAULT_STUDENTS = [
     "Sub10": ""
   },
   {
+    "Year": "2027",
     "MadrasaCode": "KIM 3490",
     "Class": "Class 5",
     "RegNo": "REG103",
@@ -787,6 +861,7 @@ const DEFAULT_STUDENTS = [
     "Sub10": ""
   },
   {
+    "Year": "2027",
     "MadrasaCode": "KIM 4562",
     "Class": "Class 5",
     "RegNo": "REG201",
@@ -805,6 +880,7 @@ const DEFAULT_STUDENTS = [
     "Sub10": ""
   },
   {
+    "Year": "2027",
     "MadrasaCode": "KIM 4562",
     "Class": "Class 5",
     "RegNo": "REG202",
@@ -823,6 +899,7 @@ const DEFAULT_STUDENTS = [
     "Sub10": ""
   },
   {
+    "Year": "2027",
     "MadrasaCode": "KIM 9863",
     "Class": "Class 5",
     "RegNo": "REG301",
@@ -858,7 +935,9 @@ let CLOUD_SYNC_URL = DEFAULT_SCRIPT_URL;
 let CFG = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
 let STUDENTS = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
 let activeMadrasa = CFG.madrasas[0].code;
+let activeYear = CFG.defaultYear || '2027';
 let activeTab = 'result';
+let pendingDeleteYear = null;
 let isAdminAuth = false;
 let isAdminOpen = false;
 let currentResult = null;
@@ -900,7 +979,77 @@ function deepMergeConfig(src) {
       }
     });
   });
+  // Multi-Year Academic Archive normalization & seamless legacy migration
+  const detectYearFromTitle = t => {
+    const m = String(t || '').match(/\b(20\d{2}(?:-\d{2,4})?)\b/);
+    return m ? m[1] : '2027';
+  };
+  if (Array.isArray(src.years) && src.years.length > 0) {
+    const seen = new Set();
+    out.years = [];
+    src.years.forEach(item => {
+      const yStr = String(item && item.year !== undefined ? item.year : '').trim();
+      if (!yStr || seen.has(yStr)) return;
+      seen.add(yStr);
+      out.years.push({
+        year: yStr,
+        examTitle: String((item && item.examTitle) || '').trim() || `വാർഷിക പരീക്ഷാ ഫലം ${yStr}`,
+        active: item.active !== false
+      });
+    });
+  } else {
+    const y0 = detectYearFromTitle(src.examTitle || base.examTitle);
+    out.years = [{
+      year: y0,
+      examTitle: String(src.examTitle || base.examTitle || `വാർഷിക പരീക്ഷാ ഫലം ${y0}`).trim(),
+      active: true
+    }];
+  }
+  if (!out.years.length) {
+    out.years = [{ year: '2027', examTitle: out.examTitle || 'വാർഷിക പരീക്ഷാ ഫലം 2027', active: true }];
+  }
+  const hasDef = out.defaultYear && out.years.some(y => y.year === String(out.defaultYear).trim());
+  if (!hasDef) {
+    const firstAct = out.years.find(y => y.active) || out.years[0];
+    out.defaultYear = firstAct.year;
+  } else {
+    out.defaultYear = String(out.defaultYear).trim();
+  }
   return out;
+}
+
+function getActiveYears() {
+  return (CFG.years || []).filter(y => y.active);
+}
+
+function getYearObj(yr) {
+  return (CFG.years || []).find(y => y.year === String(yr || '').trim()) || null;
+}
+
+function getExamTitleForYear(yr) {
+  const yo = getYearObj(yr || activeYear);
+  if (yo && yo.examTitle) return yo.examTitle;
+  return CFG.examTitle || 'വാർഷിക പരീക്ഷാ ഫലം';
+}
+
+function ensureValidActiveYear() {
+  const act = getActiveYears();
+  if (!act.length) { activeYear = ''; return; }
+  if (act.some(y => y.year === activeYear)) return;
+  if (CFG.defaultYear && act.some(y => y.year === CFG.defaultYear)) {
+    activeYear = CFG.defaultYear;
+    return;
+  }
+  activeYear = act[0].year;
+}
+
+function suggestNextYear() {
+  let maxNum = 2026;
+  (CFG.years || []).forEach(y => {
+    const m = String(y.year).match(/20\d{2}/g);
+    if (m) m.forEach(v => { const n = Number(v); if (n > maxNum) maxNum = n; });
+  });
+  return String(maxNum + 1);
 }
 
 function normalizeMarkValue(val) {
@@ -938,10 +1087,13 @@ function normalizeOptionalNum(val) {
   return Number.isNaN(num) ? '' : num;
 }
 
-function normalizeStudents(arr) {
+function normalizeStudents(arr, fallbackYear) {
   if (!Array.isArray(arr)) return [];
+  const defYr = String(fallbackYear || (CFG && CFG.defaultYear) || '2027').trim();
   return arr.filter(r => r && (r.RegNo || r.StudentName)).map(r => {
+    const rawYr = r.Year !== undefined && r.Year !== null ? String(r.Year).trim() : '';
     const o = {
+      Year: rawYr || defYr,
       MadrasaCode: String(r.MadrasaCode || '').trim(),
       Class: String(r.Class || 'Class 5').trim(),
       RegNo: String(r.RegNo || '').trim(),
@@ -961,16 +1113,18 @@ function loadLocalState() {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
     if (saved && typeof saved === 'object') {
       if (saved.config) CFG = deepMergeConfig(saved.config);
-      if (Array.isArray(saved.students)) STUDENTS = normalizeStudents(saved.students);
+      if (Array.isArray(saved.students)) STUDENTS = normalizeStudents(saved.students, CFG.defaultYear);
       if (saved.scriptUrl) CLOUD_SYNC_URL = saved.scriptUrl;
       if (saved.activeMadrasa && CFG.madrasas.some(m => m.code === saved.activeMadrasa)) {
         activeMadrasa = saved.activeMadrasa;
       }
+      if (saved.activeYear) activeYear = String(saved.activeYear).trim();
     }
   } catch (e) {}
   // If DEFAULT_SCRIPT_URL was baked into GitHub index.html, always ensure it's used when local is empty
   if (DEFAULT_SCRIPT_URL && !CLOUD_SYNC_URL) CLOUD_SYNC_URL = DEFAULT_SCRIPT_URL;
   if (!CFG.madrasas.some(m => m.code === activeMadrasa)) activeMadrasa = CFG.madrasas[0].code;
+  ensureValidActiveYear();
 }
 
 function saveLocalState() {
@@ -978,6 +1132,7 @@ function saveLocalState() {
     localStorage.setItem(STORE_KEY, JSON.stringify({
       scriptUrl: CLOUD_SYNC_URL,
       activeMadrasa,
+      activeYear,
       config: CFG,
       students: STUDENTS
     }));
@@ -1079,9 +1234,12 @@ async function pullFromSheet(silent = false, forceNoCache = false) {
       CFG = deepMergeConfig(data.config);
     }
     if (Array.isArray(data.students) && (data.students.length > 0 || (data.config && Object.keys(data.config).length > 0))) {
-      STUDENTS = normalizeStudents(data.students);
-      // Ensure any class present in sheet students exists in its Madrasa config
+      STUDENTS = normalizeStudents(data.students, CFG.defaultYear);
+      // Ensure any class or year present in sheet students exists in CFG
       STUDENTS.forEach(st => {
+        if (st.Year && !CFG.years.some(y => y.year === st.Year)) {
+          CFG.years.push({ year: st.Year, examTitle: `വാർഷിക പരീക്ഷാ ഫലം ${st.Year}`, active: true });
+        }
         const m = CFG.madrasas.find(x => x.code === st.MadrasaCode);
         if (m && st.Class && !m.classes.includes(st.Class)) {
           m.classes.push(st.Class);
@@ -1090,14 +1248,16 @@ async function pullFromSheet(silent = false, forceNoCache = false) {
       });
     }
     if (!CFG.madrasas.some(m => m.code === activeMadrasa)) activeMadrasa = CFG.madrasas[0].code;
+    ensureValidActiveYear();
     saveLocalState();
     syncAssetImages();
     refreshUI();
     if (currentResult) {
       // Refresh currently shown grade card silently if still present
       const m = getM();
-      const updated = STUDENTS.find(s => s.MadrasaCode === m.code && s.RegNo.toUpperCase() === currentResult.RegNo.toUpperCase());
+      const updated = STUDENTS.find(s => s.Year === activeYear && s.MadrasaCode === m.code && s.RegNo.toUpperCase() === currentResult.RegNo.toUpperCase());
       if (updated) renderGradeCard(updated, m);
+      else clearResult();
     }
     setCloudBadge(`☁️ ക്ലൗഡ് സിങ്ക് ആയി (${timeStr()})`, '#a8e69a');
     addSyncLog(`✅ Pull വിജയം (${STUDENTS.length} വിദ്യാർത്ഥികൾ, v${data.syncVersion || '1'})`);
@@ -1263,7 +1423,7 @@ function applyGates() {
     document.getElementById('cdLogo').innerHTML = `<img src="${CFG.logo || DEFAULT_LOGO_URI}" alt="KIM">`;
     document.getElementById('cdName').textContent = m.name;
     document.getElementById('cdMeta').textContent = placeCode(m);
-    document.getElementById('cdExam').textContent = CFG.examTitle;
+    document.getElementById('cdExam').textContent = getExamTitleForYear(activeYear || CFG.defaultYear);
     document.getElementById('cdMsg').textContent = CFG.schedule.message || '⏳ പരീക്ഷാ ഫലം ഉടൻ പ്രസിദ്ധീകരിക്കും!';
     document.getElementById('cdTarget').textContent = '🗓️ ' + new Date(CFG.schedule.datetime).toLocaleString('ml-IN');
     tickCountdown();
@@ -1271,6 +1431,11 @@ function applyGates() {
   }
 
   gCd.classList.add('hidden');
+  if (!getActiveYears().length) {
+    gOff.classList.remove('hidden');
+    document.getElementById('offGateDesc').textContent = 'നിലവിൽ ആക്ടീവ് ആയ പരീക്ഷാ വർഷങ്ങളൊന്നും ലഭ്യമല്ല. അഡ്മിൻ പാനലിൽ വർഷം ആക്ടീവ് ആക്കുമ്പോൾ വിവരങ്ങൾ ലഭ്യമാകും.';
+    return;
+  }
   if (!CFG.visibility[activeTab]) {
     gOff.classList.remove('hidden');
     document.getElementById('offGateDesc').textContent = `${TAB_TITLES[activeTab]} നിലവിൽ അഡ്മിൻ ഓഫ് ചെയ്തിരിക്കുകയാണ്.`;
@@ -1300,6 +1465,15 @@ setInterval(() => {
 /* ==========================================================================
    HEADER, NAVIGATION & UI REFRESH
    ========================================================================== */
+function selectYear(yr) {
+  const y = String(yr || '').trim();
+  if (!y || !getActiveYears().some(item => item.year === y)) return;
+  activeYear = y;
+  saveLocalState();
+  clearResult();
+  refreshUI();
+}
+
 function selectMadrasa(code) {
   activeMadrasa = code;
   saveLocalState();
@@ -1322,21 +1496,50 @@ function clearResult() {
 }
 
 function refreshUI() {
+  ensureValidActiveYear();
   const m = getM();
+  const actYears = getActiveYears();
+  const showYrSel = actYears.length > 1;
+  const yrTitle = getExamTitleForYear(activeYear);
   const logoSrc = CFG.logo || DEFAULT_LOGO_URI;
+
   document.getElementById('hdrPortal').textContent = CFG.portalName || 'KIM Online';
   document.getElementById('hdrLogo').innerHTML = `<img src="${logoSrc}" alt="KIM">`;
   document.getElementById('hdrMadName').textContent = m.name;
-  document.getElementById('hdrMadMeta').textContent = placeCode(m);
+  document.getElementById('hdrMadMeta').textContent = placeCode(m) + (activeYear ? ` • 📅 ${activeYear}` : '');
+
+  // Smart Global Year Bar (auto-hidden when only 1 active year!)
+  const yWrap = document.getElementById('yearBarWrap');
+  if (yWrap) {
+    yWrap.classList.toggle('hidden', !showYrSel);
+    if (showYrSel) {
+      document.getElementById('yearBar').innerHTML = actYears.map(y =>
+        `<button type="button" class="pill ${y.year === activeYear ? 'active' : ''}" onclick="selectYear('${esc(y.year)}')">📅 ${esc(y.year)}</button>`
+      ).join('');
+    }
+  }
+
+  // Synced Year Dropdowns across all 4 tabs (only shown when 2+ years are Active)
+  const yrOpts = actYears.map(y =>
+    `<option value="${esc(y.year)}" ${y.year === activeYear ? 'selected' : ''}>📅 വർഷം: ${esc(y.year)}</option>`
+  ).join('');
+  ['searchYear', 'topYearFilter', 'attYearFilter', 'pYearSel'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = yrOpts;
+    if (id !== 'pYearSel') el.classList.toggle('hidden', !showYrSel);
+  });
+  const pYw = document.getElementById('pYearWrap');
+  if (pYw) pYw.classList.toggle('hidden', !showYrSel);
 
   // Result Banner (Center-Aligned)
   document.getElementById('bnrLogo').innerHTML = `<img src="${logoSrc}" alt="KIM">`;
   document.getElementById('bnrName').textContent = m.name;
   document.getElementById('bnrMeta').textContent = placeCode(m);
-  document.getElementById('bnrExam').textContent = CFG.examTitle;
+  document.getElementById('bnrExam').textContent = yrTitle;
 
-  document.getElementById('topBadge').textContent = `${m.name} (${placeCode(m)})`;
-  document.getElementById('attBadge').textContent = `${m.name} (${placeCode(m)})`;
+  document.getElementById('topBadge').textContent = `${activeYear ? '📅 ' + activeYear + ' • ' : ''}${m.name} (${placeCode(m)})`;
+  document.getElementById('attBadge').textContent = `${activeYear ? '📅 ' + activeYear + ' • ' : ''}${m.name} (${placeCode(m)})`;
   document.getElementById('webFooter').textContent = CFG.webFooter;
 
   // Horizontal Madrasa Selector Buttons
@@ -1398,7 +1601,7 @@ function getRank(st, m) {
   const ev = evalStu(st, m);
   if (!ev.pass) return null;
   const peers = STUDENTS
-    .filter(x => x.MadrasaCode === m.code && x.Class === st.Class)
+    .filter(x => x.Year === st.Year && x.MadrasaCode === m.code && x.Class === st.Class)
     .map(x => evalStu(x, m))
     .filter(x => x.pass)
     .sort((a, b) => b.tot - a.tot);
@@ -1414,7 +1617,7 @@ function searchResult() {
   const q = document.getElementById('regInput').value.trim().toUpperCase();
   if (!q) return toast('⚠️ ദയവായി രജിസ്റ്റർ നമ്പർ നൽകുക!');
 
-  const pool = STUDENTS.filter(s => s.MadrasaCode === m.code && (cls === 'ALL' || s.Class === cls));
+  const pool = STUDENTS.filter(s => s.Year === activeYear && s.MadrasaCode === m.code && (cls === 'ALL' || s.Class === cls));
   const stu = pool.find(s =>
     s.RegNo.toUpperCase() === q ||
     s.RegNo.toUpperCase() === ('REG' + q) ||
@@ -1450,7 +1653,7 @@ function renderGradeCard(stu, m) {
         <div class="logo-box" style="width:68px;height:68px;border-radius:16px"><img src="${CFG.logo || DEFAULT_LOGO_URI}" alt="KIM"></div>
         <h3 style="font-size:21px;font-weight:900;margin-top:4px">${esc(m.name)}</h3>
         <div style="font-size:13px;color:#d6f5e3;font-weight:800">${esc(placeCode(m))}</div>
-        <div style="font-size:12.5px;color:#a8e69a;font-weight:800">${esc(CFG.examTitle)}</div>
+        <div style="font-size:12.5px;color:#a8e69a;font-weight:800">${esc(getExamTitleForYear(s.Year))}</div>
       </div>
 
       <!-- 2. Center-Aligned Student Details (NO Rank, NO Attendance here) -->
@@ -1574,7 +1777,7 @@ function buildGradeCardCanvas() {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#ffffff'; ctx.font = '900 34px "Noto Sans Malayalam",sans-serif'; ctx.fillText(m.name, 540, 182);
   ctx.fillStyle = '#d6f5e3'; ctx.font = '800 22px "Noto Sans Malayalam",sans-serif'; ctx.fillText(placeCode(m), 540, 220);
-  ctx.fillStyle = '#a8e69a'; ctx.font = '700 21px "Noto Sans Malayalam",sans-serif'; ctx.fillText(CFG.examTitle, 540, 254);
+  ctx.fillStyle = '#a8e69a'; ctx.font = '700 21px "Noto Sans Malayalam",sans-serif'; ctx.fillText(getExamTitleForYear(s.Year), 540, 254);
 
   // 2. Center-Aligned Student Details (No Rank, No Attendance)
   rRect(ctx, 40, 298, 1000, 102, 18); ctx.fillStyle = '#f0f7f4'; ctx.fill();
@@ -1635,12 +1838,13 @@ function buildGradeCardCanvas() {
 
 function downloadResult(fmt) {
   const cv = buildGradeCardCanvas(); if (!cv) return;
+  const yrTag = currentResult.Year ? `${currentResult.Year}_` : '';
   if (fmt === 'png') {
-    const a = document.createElement('a'); a.download = `KIM_Result_${currentResult.RegNo}.png`;
+    const a = document.createElement('a'); a.download = `KIM_Result_${yrTag}${currentResult.RegNo}.png`;
     a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); document.body.removeChild(a);
     toast('✅ റിസൾട്ട് കാർഡ് ഇമേജ് (PNG) ഡൗൺലോഡ് ചെയ്തു!');
   } else {
-    canvasToPdf(cv, `KIM_Result_${currentResult.RegNo}.pdf`);
+    canvasToPdf(cv, `KIM_Result_${yrTag}${currentResult.RegNo}.pdf`);
   }
 }
 
@@ -1657,7 +1861,7 @@ function renderTop3(type) {
   const m = getM(), medals = ['🥇 1st', '🥈 2nd', '🥉 3rd'];
   const classes = getFilteredClasses(type);
   document.getElementById(type === 'toppers' ? 'toppersGrid' : 'attGrid').innerHTML = classes.map(cls => {
-    const raw = STUDENTS.filter(s => s.MadrasaCode === m.code && s.Class === cls).map(s => evalStu(s, m));
+    const raw = STUDENTS.filter(s => s.Year === activeYear && s.MadrasaCode === m.code && s.Class === cls).map(s => evalStu(s, m));
     const list = type === 'toppers'
       ? raw.filter(s => s.pass).sort((a, b) => b.tot - a.tot).slice(0, 3)
       : raw.filter(s => s.hasWork || s.hasAtt).sort((a, b) => (b.hasWork ? b.att / b.work : -1) - (a.hasWork ? a.att / a.work : -1) || (b.att - a.att)).slice(0, 3);
@@ -1684,7 +1888,7 @@ function downloadListPdf(type) {
   try { if (logoImgObj) ctx.drawImage(logoImgObj, 46, 32, 88, 88); } catch (e) {}
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   ctx.fillStyle = '#a8e69a'; ctx.font = '800 22px "Noto Sans Malayalam",sans-serif';
-  ctx.fillText(`${placeCode(m)}  •  ${CFG.examTitle}`, 160, 52);
+  ctx.fillText(`${placeCode(m)}  •  ${getExamTitleForYear(activeYear)}`, 160, 52);
   ctx.fillStyle = '#ffffff'; ctx.font = '900 32px "Noto Sans Malayalam",sans-serif';
   ctx.fillText(`${m.name} — ${type === 'toppers' ? 'ടോപ്പേഴ്‌സ് ലിസ്റ്റ്' : 'ഹാജർ പട്ടിക'}`, 160, 104);
 
@@ -1693,7 +1897,7 @@ function downloadListPdf(type) {
     ctx.fillStyle = '#007965'; rRect(ctx, 40, y, 1000, 48, 12); ctx.fill();
     ctx.fillStyle = '#ffffff'; ctx.font = '900 24px "Noto Sans Malayalam",sans-serif';
     ctx.fillText(cls, 65, y + 24); y += 58;
-    const raw = STUDENTS.filter(s => s.MadrasaCode === m.code && s.Class === cls).map(s => evalStu(s, m));
+    const raw = STUDENTS.filter(s => s.Year === activeYear && s.MadrasaCode === m.code && s.Class === cls).map(s => evalStu(s, m));
     const list = type === 'toppers'
       ? raw.filter(s => s.pass).sort((a, b) => b.tot - a.tot).slice(0, 3)
       : raw.filter(s => s.hasWork || s.hasAtt).sort((a, b) => (b.hasWork ? b.att / b.work : -1) - (a.hasWork ? a.att / a.work : -1) || (b.att - a.att)).slice(0, 3);
@@ -1710,7 +1914,7 @@ function downloadListPdf(type) {
     }
     y += 18;
   });
-  canvasToPdf(cv, `KIM_${type}_${m.code.replace(/\s+/g, '_')}.pdf`);
+  canvasToPdf(cv, `KIM_${type}_${activeYear || 'All'}_${m.code.replace(/\s+/g, '_')}.pdf`);
 }
 
 /* ==========================================================================
@@ -1718,7 +1922,7 @@ function downloadListPdf(type) {
    ========================================================================== */
 function fillPosterStudents() {
   const m = getM(), cls = document.getElementById('pClsSel').value || m.classes[0];
-  const list = STUDENTS.filter(s => s.MadrasaCode === m.code && s.Class === cls)
+  const list = STUDENTS.filter(s => s.Year === activeYear && s.MadrasaCode === m.code && s.Class === cls)
     .map(s => evalStu(s, m)).sort((a, b) => b.tot - a.tot);
   const sel = document.getElementById('pStuSel'), prev = sel.value;
   sel.innerHTML = list.length
@@ -1729,7 +1933,7 @@ function fillPosterStudents() {
 function drawTopperPoster() {
   const cv = document.getElementById('posterCanvas'); if (!cv) return;
   const ctx = cv.getContext('2d'), m = getM(), reg = document.getElementById('pStuSel').value;
-  const raw = STUDENTS.find(s => s.MadrasaCode === m.code && s.RegNo === reg) || STUDENTS.find(s => s.MadrasaCode === m.code);
+  const raw = STUDENTS.find(s => s.Year === activeYear && s.MadrasaCode === m.code && s.RegNo === reg) || STUDENTS.find(s => s.Year === activeYear && s.MadrasaCode === m.code);
   const th = document.getElementById('pThemeSel').value;
 
   const g = ctx.createLinearGradient(0, 0, 1080, 1440);
@@ -1750,7 +1954,7 @@ function drawTopperPoster() {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffffff'; ctx.font = '900 44px "Noto Sans Malayalam",sans-serif'; ctx.fillText(m.name, 540, 200);
   ctx.fillStyle = '#d6f5e3'; ctx.font = '800 26px "Noto Sans Malayalam",sans-serif'; ctx.fillText(m.place ? `📍 ${m.place}` : '', 540, 246);
-  ctx.fillStyle = '#a8e69a'; ctx.font = '700 24px "Noto Sans Malayalam",sans-serif'; ctx.fillText(CFG.examTitle, 540, 288);
+  ctx.fillStyle = '#a8e69a'; ctx.font = '700 24px "Noto Sans Malayalam",sans-serif'; ctx.fillText(getExamTitleForYear(activeYear), 540, 288);
   ctx.fillStyle = '#fde047'; ctx.font = '800 23px "Noto Sans Malayalam",sans-serif'; ctx.fillText(CFG.posterSubtext || '', 540, 326);
 
   if (!raw) return;
@@ -2026,7 +2230,7 @@ function doLogout() {
 }
 
 function showAdmTab(n) {
-  for (let i = 1; i <= 8; i++) {
+  for (let i = 1; i <= 9; i++) {
     document.getElementById('aPane-' + i).classList.toggle('hidden', i !== n);
     document.getElementById('aTab-' + i).classList.toggle('active', i === n);
   }
@@ -2104,6 +2308,7 @@ function renderAdmin() {
   const cSel = document.getElementById('aClsMad'), sSel = document.getElementById('aStuMad');
   cSel.innerHTML = mOpts(CFG.madrasas.some(x => x.code === cSel.value) ? cSel.value : activeMadrasa);
   sSel.innerHTML = mOpts(CFG.madrasas.some(x => x.code === sSel.value) ? sSel.value : activeMadrasa);
+  renderAdmYears();
   renderAdmClsSub();
   renderAdmStuSec();
 }
@@ -2136,7 +2341,156 @@ function renderAdmSubs() {
     </div>`).join('');
 }
 
+function renderAdmYears() {
+  const nxt = suggestNextYear();
+  const yInp = document.getElementById('newYearInp');
+  const tInp = document.getElementById('newYearTitle');
+  if (yInp && !yInp.value) yInp.value = nxt;
+  if (tInp && !tInp.value) tInp.value = `വാർഷിക പരീക്ഷാ ഫലം ${nxt}`;
+
+  const el = document.getElementById('aYearList');
+  if (!el) return;
+  el.innerHTML = CFG.years.map((y, i) => {
+    const cnt = STUDENTS.filter(s => s.Year === y.year).length;
+    const isDef = CFG.defaultYear === y.year;
+    return `
+      <div style="background:${y.active ? '#ffffff' : '#f8fafc'};border:2px solid ${y.active ? '#72b863' : '#cbd5e1'};border-radius:14px;padding:12px 14px;margin-bottom:10px">
+        <div class="row-sb" style="margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong style="font-size:15px;color:#004d40">📅 ${esc(y.year)}</strong>
+            <span class="badge" style="background:${y.active ? '#007965' : '#64748b'}">${y.active ? '✅ Active' : '📦 Inactive (Archived)'}</span>
+            ${isDef ? '<span class="badge" style="background:#eab308;color:#422006">⭐ പ്രധാന വർഷം</span>' : ''}
+            <span style="font-size:12px;font-weight:800;color:#3e6d62">👨‍🎓 ${cnt} വിദ്യാർത്ഥികൾ</span>
+          </div>
+          <label class="sw" title="Active / Inactive"><input type="checkbox" ${y.active ? 'checked' : ''} onchange="toggleYearActive(${i},this.checked)"><span class="slid"></span></label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input class="inp" style="width:115px;margin:0" value="${esc(y.year)}" onchange="renameYear(${i},this.value)" aria-label="വർഷം">
+          <input class="inp" style="flex:1;min-width:190px;margin:0" value="${esc(y.examTitle)}" placeholder="പരീക്ഷാ തലക്കെട്ട്" onchange="updYearTitle(${i},this.value)" aria-label="പരീക്ഷാ തലക്കെട്ട്">
+          ${(!isDef && y.active) ? `<button type="button" class="btn btn-outline" style="padding:8px 11px;font-size:12px" onclick="setDefaultYear('${esc(y.year)}')">⭐ ഡിഫോൾട്ട്</button>` : ''}
+          <button type="button" class="btn btn-dark" style="padding:8px 11px;font-size:12px" onclick="jumpToYearStudents('${esc(y.year)}')">👨‍🎓 ഡാറ്റ കാണുക</button>
+          <button type="button" class="btn btn-red" onclick="askDeleteYear(${i})">🗑️</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function addAcademicYear() {
+  const yInp = document.getElementById('newYearInp');
+  const tInp = document.getElementById('newYearTitle');
+  const archChk = document.getElementById('archiveOldYearsChk');
+  const yr = (yInp.value || '').trim();
+  const title = (tInp.value || '').trim() || `വാർഷിക പരീക്ഷാ ഫലം ${yr}`;
+  if (!yr) return toast('⚠️ ദയവായി വർഷം നൽകുക (ഉദാ: 2028)');
+  if (CFG.years.some(item => item.year === yr)) return toast(`⚠️ "${yr}" എന്ന വർഷം ഇതിനകം നിലവിലുണ്ട്!`);
+  if (archChk && archChk.checked) {
+    CFG.years.forEach(item => { item.active = false; });
+  }
+  CFG.years.unshift({ year: yr, examTitle: title, active: true });
+  CFG.defaultYear = yr;
+  activeYear = yr;
+  yInp.value = '';
+  tInp.value = '';
+  if (archChk) archChk.checked = false;
+  onAdminMutate();
+  refreshUI();
+  toast(`✅ ${yr} പുതിയ വർഷം ചേർത്തു!`);
+}
+
+function toggleYearActive(i, isOn) {
+  const item = CFG.years[i];
+  if (!item) return;
+  item.active = !!isOn;
+  if (!isOn && CFG.defaultYear === item.year) {
+    const nxtAct = CFG.years.find(y => y.active);
+    if (nxtAct) CFG.defaultYear = nxtAct.year;
+  } else if (isOn && !getActiveYears().some(y => y.year === CFG.defaultYear)) {
+    CFG.defaultYear = item.year;
+  }
+  ensureValidActiveYear();
+  onAdminMutate();
+  refreshUI();
+  toast(`${item.year}: ${isOn ? '✅ Active ആക്കി' : '📦 Inactive (Archive) ആക്കി — ഡാറ്റ സുരക്ഷിതമാണ്'}`);
+}
+
+function setDefaultYear(yr) {
+  if (!CFG.years.some(y => y.year === yr && y.active)) return;
+  CFG.defaultYear = yr;
+  activeYear = yr;
+  onAdminMutate();
+  refreshUI();
+  toast(`⭐ ${yr} പ്രധാന വർഷമാക്കി!`);
+}
+
+function renameYear(i, newVal) {
+  const oldYr = CFG.years[i].year;
+  const yr = (newVal || '').trim();
+  if (!yr || yr === oldYr) return renderAdmYears();
+  if (CFG.years.some((x, idx) => idx !== i && x.year === yr)) {
+    toast(`⚠️ "${yr}" എന്ന വർഷം ഇതിനകം നിലവിലുണ്ട്!`);
+    return renderAdmYears();
+  }
+  CFG.years[i].year = yr;
+  if (CFG.defaultYear === oldYr) CFG.defaultYear = yr;
+  if (activeYear === oldYr) activeYear = yr;
+  STUDENTS.forEach(s => { if (s.Year === oldYr) s.Year = yr; });
+  onAdminMutate();
+  refreshUI();
+  toast(`✏️ ${oldYr} → ${yr} എന്ന് മാറ്റി!`);
+}
+
+function updYearTitle(i, val) {
+  CFG.years[i].examTitle = val.trim();
+  onAdminMutate();
+  refreshUI();
+}
+
+function jumpToYearStudents(yr) {
+  showAdmTab(7);
+  const ySel = document.getElementById('aStuYear');
+  if (ySel) {
+    ySel.value = yr;
+    renderAdmStuTbl();
+  }
+}
+
+function askDeleteYear(i) {
+  if (CFG.years.length <= 1) return toast('⚠️ കുറഞ്ഞത് ഒരു വർഷമെങ്കിലും ഉണ്ടായിരിക്കണം!');
+  const item = CFG.years[i];
+  const cnt = STUDENTS.filter(s => s.Year === item.year).length;
+  pendingDeleteYear = i;
+  document.getElementById('delYearModalTxt').textContent =
+    `"${item.year}" എന്ന വർഷവും അതിലുള്ള ${cnt} വിദ്യാർത്ഥികളുടെ ഡാറ്റയും പൂർണ്ണമായി നീക്കം ചെയ്യണോ? (ഡാറ്റ സൂക്ഷിക്കാനാണെങ്കിൽ Delete ചെയ്യാതെ Inactive ആക്കിയാൽ മതി.)`;
+  document.getElementById('delYearModal').classList.remove('hidden');
+}
+
+function confirmDeleteYear() {
+  document.getElementById('delYearModal').classList.add('hidden');
+  if (pendingDeleteYear === null || CFG.years.length <= 1) return;
+  const removed = CFG.years.splice(pendingDeleteYear, 1)[0];
+  pendingDeleteYear = null;
+  if (removed) {
+    STUDENTS = STUDENTS.filter(s => s.Year !== removed.year);
+    if (CFG.defaultYear === removed.year) {
+      const nxt = CFG.years.find(y => y.active) || CFG.years[0];
+      CFG.defaultYear = nxt.year;
+    }
+    ensureValidActiveYear();
+    onAdminMutate();
+    refreshUI();
+    toast(`🗑️ ${removed.year} നീക്കം ചെയ്തു`);
+  }
+}
+
 function renderAdmStuSec() {
+  const ySel = document.getElementById('aStuYear');
+  if (ySel) {
+    const prevY = ySel.value;
+    const targetY = CFG.years.some(y => y.year === prevY) ? prevY : (activeYear || CFG.defaultYear || CFG.years[0].year);
+    ySel.innerHTML = CFG.years.map(y =>
+      `<option value="${esc(y.year)}" ${y.year === targetY ? 'selected' : ''}>📅 ${esc(y.year)} ${y.active ? '✅' : '📦 (Inactive)'}</option>`
+    ).join('');
+  }
   const m = getM(document.getElementById('aStuMad').value), sel = document.getElementById('aStuCls');
   const cur = m.classes.includes(sel.value) ? sel.value : m.classes[0];
   sel.innerHTML = m.classes.map(c => `<option value="${esc(c)}" ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('');
@@ -2144,10 +2498,12 @@ function renderAdmStuSec() {
 }
 
 function renderAdmStuTbl() {
+  const ySel = document.getElementById('aStuYear');
+  const yr = (ySel && ySel.value) || activeYear || CFG.defaultYear;
   const m = getM(document.getElementById('aStuMad').value), cls = document.getElementById('aStuCls').value || m.classes[0];
   const subs = getSubs(m, cls);
   const rows = STUDENTS.map((st, idx) => {
-    if (st.MadrasaCode !== m.code || st.Class !== cls) return '';
+    if (st.Year !== yr || st.MadrasaCode !== m.code || st.Class !== cls) return '';
     return `<tr>
       <td><input class="inp" style="width:86px;margin:0" value="${esc(st.RegNo)}" onchange="updStu(${idx},'RegNo',this.value)"></td>
       <td><input class="inp" style="width:150px;margin:0" value="${esc(st.StudentName)}" onchange="updStu(${idx},'StudentName',this.value)"></td>
@@ -2216,9 +2572,11 @@ function delSub(mc, cls, i) {
   subs.splice(i, 1); onAdminMutate(); refreshUI();
 }
 function addStu() {
+  const ySel = document.getElementById('aStuYear');
+  const yr = (ySel && ySel.value) || activeYear || CFG.defaultYear;
   const m = getM(document.getElementById('aStuMad').value), cls = document.getElementById('aStuCls').value;
-  const count = STUDENTS.filter(s => s.MadrasaCode === m.code).length + 1;
-  const st = { MadrasaCode: m.code, Class: cls, RegNo: 'REG' + (100 + count), StudentName: 'പുതിയ വിദ്യാർത്ഥി', WorkingDays: '', DaysAttended: '' };
+  const count = STUDENTS.filter(s => s.Year === yr && s.MadrasaCode === m.code).length + 1;
+  const st = { Year: yr, MadrasaCode: m.code, Class: cls, RegNo: 'REG' + (100 + count), StudentName: 'പുതിയ വിദ്യാർത്ഥി', WorkingDays: '', DaysAttended: '' };
   for (let k = 1; k <= 10; k++) st['Sub' + k] = '';
   getSubs(m, cls).forEach(sub => { st[sub.key] = 40; });
   STUDENTS.push(st); onAdminMutate(); renderAdmStuTbl(); toast('✅ പുതിയ വിദ്യാർത്ഥിയെ ചേർത്തു');
@@ -2272,6 +2630,7 @@ function confirmReset() {
   CFG = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
   STUDENTS = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
   activeMadrasa = CFG.madrasas[0].code;
+  activeYear = CFG.defaultYear || '2027';
   stuPhotoObj = null;
   document.getElementById('resetModal').classList.add('hidden');
   saveLocalState(); syncAssetImages(); refreshUI();

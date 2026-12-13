@@ -2,10 +2,10 @@
 <html lang="ml"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KIM Exam Result Publishing Portal</title>
+<title>KIM Online — മദ്റസ പരീക്ഷാ ഫലപ്രഖ്യാപന പോർട്ടൽ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
    KIM ONLINE THEME — Deep Teal (#007965), Leaf Green (#72b863), Mint (#f0f7f4)
@@ -468,13 +468,17 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
       </div>
     </div>
 
-    <!-- 4. ADMIN LOGIN CREDENTIALS -->
+    <!-- 4. ADMIN LOGIN CREDENTIALS (SERVER-SIDE SHA-256) -->
     <div class="card a-pane hidden" id="aPane-4">
       <div class="sec-h"><span>🔐 4. അഡ്മിൻ യൂസർനെയിം &amp; പാസ്‌വേഡ് മാറ്റുക</span></div>
-      <div class="grid3" style="align-items:end">
-        <div><label class="lbl">പുതിയ യൂസർനെയിം:</label><input id="aUser" class="inp"></div>
-        <div><label class="lbl">പുതിയ പാസ്‌വേഡ്:</label><input id="aPass" type="text" class="inp"></div>
-        <div><button type="button" class="btn" style="width:100%" onclick="saveCreds()">💾 അപ്‌ഡേറ്റ് ചെയ്യുക</button></div>
+      <div style="background:#e6f7ef;border:1.5px solid #95d5b2;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;color:#06362d;margin-bottom:10px">
+        🛡️ <strong>സെർവർ-സൈഡ് സുരക്ഷ:</strong> പാസ്‌വേഡ് Salted SHA-256 ഹാഷ് ആയി Google സെർവറിൽ (Script Properties) മാത്രമാണ് സൂക്ഷിക്കുന്നത്. വെബ്സൈറ്റ് കോഡിലോ ഗൂഗിൾ ഷീറ്റ് സെല്ലുകളിലോ പാസ്‌വേഡ് കാണില്ല.
+      </div>
+      <div class="grid2">
+        <div><label class="lbl">നിലവിലെ പാസ്‌വേഡ് (Current Password):</label><input id="aCurPass" type="password" class="inp" placeholder="നിലവിലെ പാസ്‌വേഡ് നൽകുക"></div>
+        <div><label class="lbl">പുതിയ യൂസർനെയിം (Username):</label><input id="aUser" type="text" class="inp" placeholder="admin"></div>
+        <div><label class="lbl">പുതിയ പാസ്‌വേഡ് (കുറഞ്ഞത് 6 അക്ഷരം ശുപാർശ ചെയ്യുന്നു):</label><input id="aPass" type="password" class="inp" placeholder="പുതിയ പാസ്‌വേഡ് നൽകുക"></div>
+        <div style="display:flex;align-items:end"><button type="button" id="saveCredBtn" class="btn" style="width:100%" onclick="saveCreds()">💾 സുരക്ഷിതമായി അപ്‌ഡേറ്റ് ചെയ്യുക</button></div>
       </div>
     </div>
 
@@ -528,22 +532,25 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
     <!-- 8. GOOGLE SHEETS 2-WAY AUTO-SYNC & GITHUB INDEX.HTML EXPORT -->
     <div class="card a-pane hidden" id="aPane-8">
       <div class="sec-h"><span>☁️ 8. ഗൂഗിൾ ഷീറ്റ് 2-Way ഓട്ടോ-സിങ്ക് &amp; GitHub Export</span></div>
+      <div style="background:#e6f7ef;border:1.5px solid #72b863;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:700;color:#06362d;margin-bottom:10px">
+        🛡️ <strong>സുരക്ഷാ &amp; വേഗതാ സംവിധാനം സജീവം:</strong> ടോക്കൺ അധിഷ്ഠിത സെർവർ ലോഗിൻ • ഷെഡ്യൂൾ/Inactive ഡാറ്റ സെർവറിൽ മറച്ചിരിക്കുന്നു • കോംപാക്റ്റ് ഡാറ്റ + ETag സ്മാർട്ട് സിങ്ക് + 60s മൾട്ടി-ചങ്ക് കാഷെ.
+      </div>
       <div class="grid2" style="align-items:end">
         <div>
           <label class="lbl">Google Apps Script Web App URL:</label>
           <input id="aSheetUrl" class="inp" placeholder="https://script.google.com/macros/s/.../exec" oninput="setScriptUrl(this.value)">
         </div>
         <div>
-          <label class="lbl">Google Sheet ലിങ്ക് (ഷീറ്റ് തുറക്കാൻ):</label>
+          <label class="lbl">Google Sheet ലിങ്ക് (അഡ്മിന് മാത്രം കാണാവുന്നത്):</label>
           <input id="aSheetViewUrl" class="inp" placeholder="https://docs.google.com/spreadsheets/d/.../edit" oninput="setSheetViewUrl(this.value)">
         </div>
       </div>
       <div class="grid2" style="align-items:center;margin-top:4px">
         <div>
-          <label class="lbl">ഓട്ടോ-സിങ്ക് ഇടവേള (Polling Interval):</label>
+          <label class="lbl">ഓട്ടോ-സിങ്ക് ഇടവേള (ETag Smart Check):</label>
           <select id="aSyncInt" class="inp" onchange="CFG.syncInterval=Number(this.value);onAdminMutate();setupAutoSync()">
-            <option value="30">ഓരോ 30 സെക്കൻഡിലും</option>
             <option value="60">ഓരോ 1 മിനിറ്റിലും</option>
+            <option value="120">ഓരോ 2 മിനിറ്റിലും (ശുപാർശ)</option>
             <option value="180">ഓരോ 3 മിനിറ്റിലും</option>
             <option value="300">ഓരോ 5 മിനിറ്റിലും</option>
           </select>
@@ -553,16 +560,16 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
         </label>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <a id="openSheetBtn" class="btn btn-dark" style="text-decoration:none" href="https://docs.google.com/spreadsheets/d/1cLDQ2nHBKC8COp0qK-siG2Z_cCotPaHdb5q5FE0DnfA/edit" target="_blank" rel="noopener noreferrer" onclick="return openGoogleSheet(event)">📊 ഷീറ്റ് തുറക്കുക</a>
-        <button type="button" class="btn" onclick="pullFromSheet(false,true)">⬇️ Pull from Sheet</button>
+        <a id="openSheetBtn" class="btn btn-dark" style="text-decoration:none" href="#" target="_blank" rel="noopener noreferrer" onclick="return openGoogleSheet(event)">📊 ഷീറ്റ് തുറക്കുക</a>
+        <button type="button" class="btn" onclick="adminPullFromSheet(false)">⬇️ Pull from Sheet</button>
         <button type="button" class="btn btn-leaf" onclick="pushToSheet(false)">⬆️ Push to Sheet</button>
-        <button type="button" class="btn btn-red" onclick="document.getElementById('resetModal').classList.remove('hidden')">🔄 Reset to Default</button>
+        <button type="button" class="btn btn-red" onclick="document.getElementById('resetModal').classList.remove('hidden')">🔄 Reset Local Cache</button>
       </div>
-      <div class="sync-log" id="syncLog">ℹ️ സിങ്ക് ലോഗ്: ഗൂഗിൾ ആപ്പ് സ്ക്രിപ്റ്റ് Web App URL നൽകുക.</div>
+      <div class="sync-log" id="syncLog">ℹ️ സിങ്ക് ലോഗ്: ഗൂഗിൾ ആപ്പ് സ്ക്രിപ്റ്റ് Web App URL ബന്ധിപ്പിച്ചിട്ടുണ്ട്.</div>
       <div style="margin-top:14px;background:#00382e;color:#fff;padding:15px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
         <div>
-          <strong style="color:#fde047">🚀 GitHub Ready Export (ഒറ്റത്തവണ അപ്‌ലോഡ്)</strong>
-          <div style="font-size:12px;color:#d6f5e3;margin-top:2px">Web App URL, ബ്രാൻഡിംഗ്, സെറ്റിംഗ്സ്, വിദ്യാർത്ഥി ഡാറ്റ എന്നിവ ഉൾപ്പെടുത്തിയ index.html ഡൗൺലോഡ് ചെയ്യുക.</div>
+          <strong style="color:#fde047">🚀 GitHub Ready Export (സുരക്ഷിതമായ ഫയൽ)</strong>
+          <div style="font-size:12px;color:#d6f5e3;margin-top:2px">പാസ്‌വേഡോ ഷീറ്റ് ലിങ്കോ വിദ്യാർത്ഥി മാർക്കുകളോ ഉൾപ്പെടുത്താതെ സുരക്ഷിതമായ index.html ഡൗൺലോഡ് ചെയ്യുക.</div>
         </div>
         <button type="button" class="btn btn-leaf" onclick="exportGitHub()">📦 GitHub index.html ഡൗൺലോഡ്</button>
       </div>
@@ -579,7 +586,7 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
     <div id="lErr" class="hidden" style="color:#dc2626;font-size:12px;font-weight:800;margin-top:8px">❌ തെറ്റായ യൂസർനെയിം അല്ലെങ്കിൽ പാസ്‌വേഡ്!</div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
       <button type="button" class="btn btn-dark" onclick="document.getElementById('loginModal').classList.add('hidden')">റദ്ദാക്കുക</button>
-      <button type="button" class="btn" onclick="doLogin()">ലോഗിൻ</button>
+      <button type="button" id="loginSubmitBtn" class="btn" onclick="doLogin()">ലോഗിൻ</button>
     </div>
   </div>
 </div>
@@ -628,9 +635,7 @@ const DEFAULT_CLASS_SUBS = () => [
 const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAKxfymTx6f-TZe8c9RiPasA0YUBvD9vp19cL1yhiMC5IGhG0dbih5di2iU-N1HjIPig/exec";
 const DEFAULT_CONFIG = {
   "portalName": "KIM Online",
-  "examTitle": "വാർഷിക പൊതു പരീക്ഷാ ഫലം 2026",
-  "adminUser": "admin",
-  "adminPass": "1234",
+  "examTitle": "വാർഷിക പൊതു പരീക്ഷാ ഫലം 2027",
   "logo": "",
   "calligText": "അഭിനന്ദനങ്ങൾ",
   "calligImg": "",
@@ -638,15 +643,15 @@ const DEFAULT_CONFIG = {
   "posterHeadline": "അഭിനന്ദനങ്ങൾ!",
   "posterSubtext": "ഉന്നത വിജയം നേടിയ പ്രതിഭയ്ക്ക് ഹൃദയം നിറഞ്ഞ ആശംസകൾ",
   "posterFooterL": "KIM Online Portal",
-  "posterFooterR": "വാർഷിക പൊതു പരീക്ഷ 2026",
+  "posterFooterR": "വാർഷിക പൊതു പരീക്ഷ 2027",
   "webFooter": "KIM Online — മദ്റസ പരീക്ഷാ ഫലപ്രഖ്യാപന പോർട്ടൽ © 2026",
   "ann": {
     "tag": "📢 പ്രധാന അറിയിപ്പ് • OFFICIAL NOTICE",
     "title": "പരീക്ഷാ ഫലപ്രഖ്യാപനം",
-    "subtitle": "വാർഷിക പൊതു പരീക്ഷാ ഫലം 2026",
-    "dateTime": "2026 മെയ് 15 വെള്ളി രാവിലെ 10:00 മണിക്ക്",
+    "subtitle": "വാർഷിക പൊതു പരീക്ഷാ ഫലം 2027",
+    "dateTime": "2027 മെയ് 15 വെള്ളി രാവിലെ 10:00 മണിക്ക്",
     "message": "മദ്റസ വാർഷിക പൊതുപരീക്ഷാ ഫലം താഴെ കാണുന്ന വെബ്സൈറ്റ് വഴിയോ QR കോഡ് സ്കാൻ ചെയ്തോ പരിശോധിക്കാവുന്നതാണ്.",
-    "url": "https://kimonline.in",
+    "url": "https://vpnoushad-0.github.io/kim-online/",
     "footer": "മാനേജ്മെന്റ് • അധ്യാപകർ • പി.ടി.എ",
     "showQR": true,
     "qrImg": ""
@@ -670,260 +675,34 @@ const DEFAULT_CONFIG = {
       "active": true
     }
   ],
-  "sheetUrl": "https://docs.google.com/spreadsheets/d/1cLDQ2nHBKC8COp0qK-siG2Z_cCotPaHdb5q5FE0DnfA/edit",
   "autoSync": true,
-  "syncInterval": 60,
+  "syncInterval": 120,
   "madrasas": [
     {
       "code": "KIM 3490",
       "name": "മദ്റസത്തുൽ ഇസ്‌ലാം",
       "place": "പൂക്കാട്ടിരി",
-      "classes": [
-        "Class 5"
-      ],
+      "classes": ["Class 5"],
       "classSubjects": {
         "Class 5": [
-          {
-            "key": "Sub1",
-            "name": "ഖുർആൻ",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub2",
-            "name": "ഫിഖ്ഹ്",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub3",
-            "name": "അഖീദ",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub4",
-            "name": "താരീഖ്",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub5",
-            "name": "ദുറൂസ്",
-            "max": 50,
-            "pass": 18
-          }
-        ]
-      }
-    },
-    {
-      "code": "KIM 4562",
-      "name": "ദാറുൽ ഉലൂം മദ്റസ",
-      "place": "വളാഞ്ചേരി",
-      "classes": [
-        "Class 5"
-      ],
-      "classSubjects": {
-        "Class 5": [
-          {
-            "key": "Sub1",
-            "name": "ഖുർആൻ",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub2",
-            "name": "ഫിഖ്ഹ്",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub3",
-            "name": "അഖീദ",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub4",
-            "name": "താരീഖ്",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub5",
-            "name": "ദുറൂസ്",
-            "max": 50,
-            "pass": 18
-          }
-        ]
-      }
-    },
-    {
-      "code": "KIM 9863",
-      "name": "നൂറുൽ ഹുദാ മദ്റസ",
-      "place": "എടയൂർ",
-      "classes": [
-        "Class 5"
-      ],
-      "classSubjects": {
-        "Class 5": [
-          {
-            "key": "Sub1",
-            "name": "ഖുർആൻ",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub2",
-            "name": "ഫിഖ്ഹ്",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub3",
-            "name": "അഖീദ",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub4",
-            "name": "താരീഖ്",
-            "max": 50,
-            "pass": 18
-          },
-          {
-            "key": "Sub5",
-            "name": "ദുറൂസ്",
-            "max": 50,
-            "pass": 18
-          }
+          { "key": "Sub1", "name": "ഖുർആൻ", "max": 50, "pass": 18 },
+          { "key": "Sub2", "name": "ഫിഖ്ഹ്", "max": 50, "pass": 18 },
+          { "key": "Sub3", "name": "അഖീദ", "max": 50, "pass": 18 },
+          { "key": "Sub4", "name": "താരീഖ്", "max": 50, "pass": 18 },
+          { "key": "Sub5", "name": "ദുറൂസ്", "max": 50, "pass": 18 }
         ]
       }
     }
   ]
 };
-const DEFAULT_STUDENTS = [
-  {
-    "Year": "2027",
-    "MadrasaCode": "KIM 3490",
-    "Class": "Class 5",
-    "RegNo": "REG101",
-    "StudentName": "Muhammed Fasil",
-    "WorkingDays": 200,
-    "DaysAttended": 196,
-    "Sub1": 48,
-    "Sub2": 46,
-    "Sub3": 49,
-    "Sub4": 45,
-    "Sub5": 47,
-    "Sub6": "",
-    "Sub7": "",
-    "Sub8": "",
-    "Sub9": "",
-    "Sub10": ""
-  },
-  {
-    "Year": "2027",
-    "MadrasaCode": "KIM 3490",
-    "Class": "Class 5",
-    "RegNo": "REG102",
-    "StudentName": "Fathima Raniya",
-    "WorkingDays": 200,
-    "DaysAttended": 198,
-    "Sub1": 49,
-    "Sub2": 48,
-    "Sub3": 47,
-    "Sub4": 46,
-    "Sub5": 48,
-    "Sub6": "",
-    "Sub7": "",
-    "Sub8": "",
-    "Sub9": "",
-    "Sub10": ""
-  },
-  {
-    "Year": "2027",
-    "MadrasaCode": "KIM 3490",
-    "Class": "Class 5",
-    "RegNo": "REG103",
-    "StudentName": "Abdullah Sinan",
-    "WorkingDays": 200,
-    "DaysAttended": 190,
-    "Sub1": 44,
-    "Sub2": 42,
-    "Sub3": 45,
-    "Sub4": 40,
-    "Sub5": 43,
-    "Sub6": "",
-    "Sub7": "",
-    "Sub8": "",
-    "Sub9": "",
-    "Sub10": ""
-  },
-  {
-    "Year": "2027",
-    "MadrasaCode": "KIM 4562",
-    "Class": "Class 5",
-    "RegNo": "REG201",
-    "StudentName": "Ayisha Hiba",
-    "WorkingDays": 200,
-    "DaysAttended": 195,
-    "Sub1": 47,
-    "Sub2": 48,
-    "Sub3": 46,
-    "Sub4": 49,
-    "Sub5": 45,
-    "Sub6": "",
-    "Sub7": "",
-    "Sub8": "",
-    "Sub9": "",
-    "Sub10": ""
-  },
-  {
-    "Year": "2027",
-    "MadrasaCode": "KIM 4562",
-    "Class": "Class 5",
-    "RegNo": "REG202",
-    "StudentName": "Muhammed Adil",
-    "WorkingDays": 200,
-    "DaysAttended": 192,
-    "Sub1": 45,
-    "Sub2": 44,
-    "Sub3": 46,
-    "Sub4": 43,
-    "Sub5": 45,
-    "Sub6": "",
-    "Sub7": "",
-    "Sub8": "",
-    "Sub9": "",
-    "Sub10": ""
-  },
-  {
-    "Year": "2027",
-    "MadrasaCode": "KIM 9863",
-    "Class": "Class 5",
-    "RegNo": "REG301",
-    "StudentName": "Khadeeja Nida",
-    "WorkingDays": 200,
-    "DaysAttended": 199,
-    "Sub1": 50,
-    "Sub2": 49,
-    "Sub3": 48,
-    "Sub4": 47,
-    "Sub5": 49,
-    "Sub6": "",
-    "Sub7": "",
-    "Sub8": "",
-    "Sub9": "",
-    "Sub10": ""
-  }
-];
+const DEFAULT_STUDENTS = [];
 /*__KIM_STATE_END__*/
 
 /* ==========================================================================
    RUNTIME STATE & PERSISTENCE
    ========================================================================== */
-const STORE_KEY = 'kim_online_final_v1';
+const STORE_KEY = 'kim_online_pub_v2';
+const ADMIN_SESS_KEY = 'kim_admin_sess_v2';
 const TAB_TITLES = {
   result: '🔍 റിസൾട്ട് പരിശോധിക്കാം',
   toppers: '🏆 ടോപ്പേഴ്‌സ് ലിസ്റ്റ്',
@@ -940,11 +719,16 @@ let activeTab = 'result';
 let pendingDeleteYear = null;
 let isAdminAuth = false;
 let isAdminOpen = false;
+let adminToken = '';
+let currentAdminUser = 'admin';
 let currentResult = null;
 let wasSchedLocked = false;
 let pushDebounce = null;
 let pollIntervalId = null;
 let isPushing = false;
+let lastEtag = '';
+let lastSyncAt = 0;
+let EVAL_INDEX = { byYMC: new Map(), byYM: new Map() };
 const syncLogs = [];
 
 // Live Image Assets for Canvas rendering
@@ -957,6 +741,8 @@ function deepMergeConfig(src) {
   const base = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
   if (!src || typeof src !== 'object') return base;
   const out = Object.assign({}, base, src);
+  delete out.adminUser;
+  delete out.adminPass;
   out.ann = Object.assign({}, base.ann, src.ann || {});
   out.schedule = Object.assign({}, base.schedule, src.schedule || {});
   out.visibility = Object.assign({}, base.visibility, src.visibility || {});
@@ -1108,8 +894,58 @@ function normalizeStudents(arr, fallbackYear) {
   });
 }
 
-function loadLocalState() {
+function unpackStudents(data, fallbackYear) {
+  if (data && data.fmt === 'compact' && Array.isArray(data.rows)) {
+    const defYr = String(fallbackYear || (CFG && CFG.defaultYear) || '2027').trim();
+    return data.rows.map(row => {
+      const o = {
+        Year: String(row[0] || defYr).trim(),
+        MadrasaCode: String(row[1] || '').trim(),
+        Class: String(row[2] || 'Class 5').trim(),
+        RegNo: String(row[3] || '').trim(),
+        StudentName: String(row[4] || '').trim(),
+        WorkingDays: normalizeOptionalNum(row[5]),
+        DaysAttended: normalizeOptionalNum(row[6])
+      };
+      for (let k = 1; k <= 10; k++) {
+        o['Sub' + k] = normalizeMarkValue(row[6 + k]);
+      }
+      return o;
+    }).filter(r => r.RegNo || r.StudentName);
+  }
+  return normalizeStudents((data && data.students) || [], fallbackYear);
+}
+
+function loadAdminSession() {
   try {
+    const s = JSON.parse(sessionStorage.getItem(ADMIN_SESS_KEY) || 'null');
+    if (s && s.token) {
+      adminToken = String(s.token);
+      currentAdminUser = String(s.adminUser || 'admin');
+      isAdminAuth = true;
+    }
+  } catch (e) {}
+}
+
+function saveAdminSession(token, user) {
+  adminToken = token || '';
+  if (user) currentAdminUser = user;
+  isAdminAuth = !!adminToken;
+  try {
+    if (adminToken) sessionStorage.setItem(ADMIN_SESS_KEY, JSON.stringify({ token: adminToken, adminUser: currentAdminUser }));
+    else sessionStorage.removeItem(ADMIN_SESS_KEY);
+  } catch (e) {}
+}
+
+function clearAdminSession() {
+  saveAdminSession('', currentAdminUser);
+}
+
+function loadLocalState() {
+  loadAdminSession();
+  try {
+    // Clean up legacy insecure storage key if present
+    localStorage.removeItem('kim_online_final_v1');
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
     if (saved && typeof saved === 'object') {
       if (saved.config) CFG = deepMergeConfig(saved.config);
@@ -1119,22 +955,32 @@ function loadLocalState() {
         activeMadrasa = saved.activeMadrasa;
       }
       if (saved.activeYear) activeYear = String(saved.activeYear).trim();
+      if (saved.etag) lastEtag = String(saved.etag);
     }
   } catch (e) {}
-  // If DEFAULT_SCRIPT_URL was baked into GitHub index.html, always ensure it's used when local is empty
   if (DEFAULT_SCRIPT_URL && !CLOUD_SYNC_URL) CLOUD_SYNC_URL = DEFAULT_SCRIPT_URL;
   if (!CFG.madrasas.some(m => m.code === activeMadrasa)) activeMadrasa = CFG.madrasas[0].code;
   ensureValidActiveYear();
+  rebuildIndexes();
 }
 
 function saveLocalState() {
   try {
+    // Never store private admin fields or inactive years in public localStorage
+    const pubCfg = JSON.parse(JSON.stringify(CFG));
+    delete pubCfg.adminUser;
+    delete pubCfg.adminPass;
+    delete pubCfg.sheetUrl;
+    const activeYrSet = new Set(getActiveYears().map(y => y.year));
+    pubCfg.years = (pubCfg.years || []).filter(y => y.active);
+    const pubStudents = isSchedLocked() ? [] : STUDENTS.filter(s => activeYrSet.has(s.Year));
     localStorage.setItem(STORE_KEY, JSON.stringify({
       scriptUrl: CLOUD_SYNC_URL,
       activeMadrasa,
       activeYear,
-      config: CFG,
-      students: STUDENTS
+      etag: isAdminAuth ? '' : lastEtag,
+      config: pubCfg,
+      students: pubStudents
     }));
   } catch (e) {}
 }
@@ -1177,6 +1023,11 @@ function syncAssetImages() {
 const getM = code => CFG.madrasas.find(m => m.code === (code || activeMadrasa)) || CFG.madrasas[0];
 const getSubs = (m, cls) => (m.classSubjects && m.classSubjects[cls]) || m.classSubjects[m.classes[0]] || DEFAULT_CLASS_SUBS();
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const safeImgSrc = (url, fallback = '') => {
+  const s = String(url || '').trim();
+  if (/^(https?:\/\/|data:image\/[a-z0-9.+-]+;)/i.test(s)) return s;
+  return fallback;
+};
 const placeCode = m => (m.place ? `📍 ${m.place} • ${m.code}` : m.code);
 const timeStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
@@ -1203,6 +1054,7 @@ function addSyncLog(msg) {
 }
 
 function onAdminMutate() {
+  rebuildIndexes();
   saveLocalState();
   if (CLOUD_SYNC_URL) {
     setCloudBadge('⏳ ക്ലൗഡിലേക്ക് അയക്കുന്നു...', '#fde047');
@@ -1216,6 +1068,62 @@ function onAdminMutate() {
 /* ==========================================================================
    GOOGLE SHEETS 2-WAY AUTO-SYNC (GET Pull + text/plain POST Push)
    ========================================================================== */
+function applyFetchedPayload(data, isAdminMode) {
+  if (data.config && typeof data.config === 'object' && Object.keys(data.config).length > 0) {
+    CFG = deepMergeConfig(data.config);
+  }
+  if (data.fmt === 'compact' || Array.isArray(data.students)) {
+    const unpacked = unpackStudents(data, CFG.defaultYear);
+    if (isAdminMode || unpacked.length > 0 || data.locked === true || (data.config && Object.keys(data.config).length > 0)) {
+      STUDENTS = unpacked;
+      STUDENTS.forEach(st => {
+        if (st.Year && !CFG.years.some(y => y.year === st.Year)) {
+          CFG.years.push({ year: st.Year, examTitle: `വാർഷിക പരീക്ഷാ ഫലം ${st.Year}`, active: true });
+        }
+        const m = CFG.madrasas.find(x => x.code === st.MadrasaCode);
+        if (m && st.Class && !m.classes.includes(st.Class)) {
+          m.classes.push(st.Class);
+          m.classSubjects[st.Class] = DEFAULT_CLASS_SUBS();
+        }
+      });
+    }
+  }
+  if (data.adminUser) currentAdminUser = String(data.adminUser);
+  if (!isAdminMode && data.etag) lastEtag = String(data.etag);
+  if (!CFG.madrasas.some(m => m.code === activeMadrasa)) activeMadrasa = CFG.madrasas[0].code;
+  ensureValidActiveYear();
+  rebuildIndexes();
+  saveLocalState();
+  syncAssetImages();
+  refreshUI();
+  if (currentResult) {
+    const m = getM();
+    const updated = STUDENTS.find(s => s.Year === activeYear && s.MadrasaCode === m.code && s.RegNo.toUpperCase() === currentResult.RegNo.toUpperCase());
+    if (updated) renderGradeCard(updated, m);
+    else clearResult();
+  }
+  lastSyncAt = Date.now();
+}
+
+async function smartPublicSync(silent = true) {
+  if (!CLOUD_SYNC_URL || isPushing || isAdminOpen) return;
+  // If we have a local cache + etag, send an ultra-lightweight ~80-byte meta check first!
+  if (lastEtag && (STUDENTS.length > 0 || isSchedLocked())) {
+    try {
+      const sep = CLOUD_SYNC_URL.includes('?') ? '&' : '?';
+      const res = await fetch(`${CLOUD_SYNC_URL}${sep}meta=1`);
+      const meta = await res.json();
+      if (meta && meta.ok && meta.etag && meta.etag === lastEtag) {
+        lastSyncAt = Date.now();
+        return; // Up to date — 0 KB student payload downloaded!
+      }
+    } catch (e) {
+      // Fallback to direct pull if meta endpoint fails
+    }
+  }
+  await pullFromSheet(silent, false);
+}
+
 async function pullFromSheet(silent = false, forceNoCache = false) {
   if (!CLOUD_SYNC_URL) {
     if (!silent) toast('⚠️ ദയവായി Web App URL നൽകുക!');
@@ -1229,42 +1137,53 @@ async function pullFromSheet(silent = false, forceNoCache = false) {
     const res = await fetch(url);
     const data = await res.json();
     if (!data || !data.ok) throw new Error((data && data.error) || 'Invalid response');
-
-    if (data.config && typeof data.config === 'object' && Object.keys(data.config).length > 0) {
-      CFG = deepMergeConfig(data.config);
-    }
-    if (Array.isArray(data.students) && (data.students.length > 0 || (data.config && Object.keys(data.config).length > 0))) {
-      STUDENTS = normalizeStudents(data.students, CFG.defaultYear);
-      // Ensure any class or year present in sheet students exists in CFG
-      STUDENTS.forEach(st => {
-        if (st.Year && !CFG.years.some(y => y.year === st.Year)) {
-          CFG.years.push({ year: st.Year, examTitle: `വാർഷിക പരീക്ഷാ ഫലം ${st.Year}`, active: true });
-        }
-        const m = CFG.madrasas.find(x => x.code === st.MadrasaCode);
-        if (m && st.Class && !m.classes.includes(st.Class)) {
-          m.classes.push(st.Class);
-          m.classSubjects[st.Class] = DEFAULT_CLASS_SUBS();
-        }
-      });
-    }
-    if (!CFG.madrasas.some(m => m.code === activeMadrasa)) activeMadrasa = CFG.madrasas[0].code;
-    ensureValidActiveYear();
-    saveLocalState();
-    syncAssetImages();
-    refreshUI();
-    if (currentResult) {
-      // Refresh currently shown grade card silently if still present
-      const m = getM();
-      const updated = STUDENTS.find(s => s.Year === activeYear && s.MadrasaCode === m.code && s.RegNo.toUpperCase() === currentResult.RegNo.toUpperCase());
-      if (updated) renderGradeCard(updated, m);
-      else clearResult();
-    }
+    applyFetchedPayload(data, false);
     setCloudBadge(`☁️ ക്ലൗഡ് സിങ്ക് ആയി (${timeStr()})`, '#a8e69a');
-    addSyncLog(`✅ Pull വിജയം (${STUDENTS.length} വിദ്യാർത്ഥികൾ, v${data.syncVersion || '1'})`);
+    addSyncLog(`✅ Public Pull വിജയം (${STUDENTS.length} വിദ്യാർത്ഥികൾ, v${data.syncVersion || '1'})`);
     if (!silent) toast(`⬇️ ഗൂഗിൾ ഷീറ്റിൽ നിന്ന് ${STUDENTS.length} വിദ്യാർത്ഥികളുടെ ഡാറ്റ സിങ്ക് ചെയ്തു!`);
   } catch (err) {
     addSyncLog(`❌ Pull പിശക്: ${err.message}`);
     if (!silent) toast('⚠️ ഗൂഗിൾ ഷീറ്റ് കണക്റ്റ് ചെയ്യാനായില്ല. URL പരിശോധിക്കുക.');
+  }
+}
+
+async function adminPullFromSheet(silent = false) {
+  if (!CLOUD_SYNC_URL) {
+    if (!silent) toast('⚠️ ദയവായി Web App URL നൽകുക!');
+    return false;
+  }
+  if (!adminToken) {
+    clearAdminSession();
+    openAdminOrLogin();
+    return false;
+  }
+  try {
+    if (!silent) addSyncLog('🔐 അഡ്മിൻ ഫുൾ ഡാറ്റ (Archived ഉൾപ്പെടെ) ഷീറ്റിൽ നിന്ന് എടുക്കുന്നു...');
+    const res = await fetch(CLOUD_SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'adminPull', token: adminToken })
+    });
+    const data = await res.json();
+    if (!data || !data.ok) {
+      if (data && data.authError) {
+        clearAdminSession();
+        closeAdmin();
+        toast('🔒 അഡ്മിൻ സെഷൻ കാലാവധി കഴിഞ്ഞു. വീണ്ടും ലോഗിൻ ചെയ്യുക.');
+        openAdminOrLogin();
+        return false;
+      }
+      throw new Error((data && data.error) || 'Admin pull failed');
+    }
+    applyFetchedPayload(data, true);
+    setCloudBadge(`🔐 അഡ്മിൻ സിങ്ക് ആയി (${timeStr()})`, '#a8e69a');
+    addSyncLog(`✅ Admin Pull വിജയം (${STUDENTS.length} വിദ്യാർത്ഥികൾ, എല്ലാ വർഷങ്ങളും)`);
+    if (!silent) toast(`⬇️ എല്ലാ വർഷങ്ങളിലുമായി ${STUDENTS.length} വിദ്യാർത്ഥികളുടെ ഡാറ്റ ലോഡ് ചെയ്തു!`);
+    return true;
+  } catch (err) {
+    addSyncLog(`❌ Admin Pull പിശക്: ${err.message}`);
+    if (!silent) toast('⚠️ അഡ്മിൻ ഡാറ്റ ലോഡ് ചെയ്യാനായില്ല: ' + err.message);
+    return false;
   }
 }
 
@@ -1273,11 +1192,18 @@ async function pushToSheet(silent = false) {
     if (!silent) toast('⚠️ ദയവായി Web App URL നൽകുക!');
     return;
   }
+  if (!adminToken) {
+    setCloudBadge('🔒 ലോഗിൻ ആവശ്യമാണ്', '#fca5a5');
+    if (!silent) toast('🔒 മാറ്റങ്ങൾ സേവ് ചെയ്യാൻ അഡ്മിൻ ലോഗിൻ ചെയ്യുക!');
+    return;
+  }
   isPushing = true;
   setCloudBadge('⏳ ക്ലൗഡിലേക്ക് സേവ് ചെയ്യുന്നു...', '#fde047');
   try {
-    const payload = JSON.stringify({ config: CFG, students: STUDENTS });
-    // Use text/plain to avoid CORS preflight with Google Apps Script Web Apps
+    const cleanCfg = JSON.parse(JSON.stringify(CFG));
+    delete cleanCfg.adminUser;
+    delete cleanCfg.adminPass;
+    const payload = JSON.stringify({ action: 'save', token: adminToken, config: cleanCfg, students: STUDENTS });
     const res = await fetch(CLOUD_SYNC_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1285,15 +1211,28 @@ async function pushToSheet(silent = false) {
     });
     let ok = res.ok;
     let errMsg = '';
+    let authErr = false;
     try {
       const json = await res.json();
-      if (json && json.ok === false) { ok = false; errMsg = json.error || 'Push failed'; }
+      if (json && json.ok === false) {
+        ok = false;
+        errMsg = json.error || 'Push failed';
+        authErr = !!json.authError;
+      }
     } catch (e) {}
+    if (authErr) {
+      clearAdminSession();
+      closeAdmin();
+      toast('🔒 അഡ്മിൻ സെഷൻ കാലാവധി കഴിഞ്ഞു. വീണ്ടും ലോഗിൻ ചെയ്യുക.');
+      openAdminOrLogin();
+      return;
+    }
     if (!ok) throw new Error(errMsg || 'HTTP ' + res.status);
 
+    lastEtag = '';
     setCloudBadge(`☁️ ക്ലൗഡ് സിങ്ക് ആയി (${timeStr()})`, '#a8e69a');
-    addSyncLog(`⬆️ Push വിജയം (${STUDENTS.length} വിദ്യാർത്ഥികൾ + Config)`);
-    if (!silent) toast('⬆️ മാറ്റങ്ങളെല്ലാം ഗൂഗിൾ ഷീറ്റിൽ സേവ് ചെയ്തു!');
+    addSyncLog(`⬆️ സുരക്ഷിത Push വിജയം (${STUDENTS.length} വിദ്യാർത്ഥികൾ + Config)`);
+    if (!silent) toast('⬆️ മാറ്റങ്ങളെല്ലാം സുരക്ഷിതമായി ഗൂഗിൾ ഷീറ്റിൽ സേവ് ചെയ്തു!');
   } catch (err) {
     setCloudBadge('⚠️ ക്ലൗഡ് സിങ്ക് പിശക് (ലോക്കൽ സേവ് ഉണ്ട്)', '#fca5a5');
     addSyncLog(`❌ Push പിശക്: ${err.message}`);
@@ -1306,12 +1245,20 @@ async function pushToSheet(silent = false) {
 function setupAutoSync() {
   clearInterval(pollIntervalId);
   if (CFG.autoSync && CLOUD_SYNC_URL) {
-    const ms = Math.max(20, Number(CFG.syncInterval) || 60) * 1000;
+    const ms = Math.max(45, Number(CFG.syncInterval) || 120) * 1000;
     pollIntervalId = setInterval(() => {
-      if (!isAdminOpen && !isPushing) pullFromSheet(true, false);
+      if (document.visibilityState === 'visible' && !isAdminOpen && !isPushing) {
+        smartPublicSync(true);
+      }
     }, ms);
   }
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && CFG.autoSync && CLOUD_SYNC_URL && !isAdminOpen && !isPushing) {
+    if (Date.now() - lastSyncAt > 60000) smartPublicSync(true);
+  }
+});
 
 /* ==========================================================================
    IMAGE COMPRESSION (<18 KB Base64) FOR GOOGLE SHEETS 50K CELL LIMIT
@@ -1420,7 +1367,7 @@ function applyGates() {
     gOff.classList.add('hidden');
     gCd.classList.remove('hidden');
     const m = getM();
-    document.getElementById('cdLogo').innerHTML = `<img src="${CFG.logo || DEFAULT_LOGO_URI}" alt="KIM">`;
+    document.getElementById('cdLogo').innerHTML = `<img src="${esc(safeImgSrc(CFG.logo, DEFAULT_LOGO_URI))}" alt="KIM">`;
     document.getElementById('cdName').textContent = m.name;
     document.getElementById('cdMeta').textContent = placeCode(m);
     document.getElementById('cdExam').textContent = getExamTitleForYear(activeYear || CFG.defaultYear);
@@ -1456,6 +1403,8 @@ setInterval(() => {
     if (isAdminOpen) updSchedInfo();
   } else if (wasSchedLocked) {
     toast('🎉 പരീക്ഷാ ഫലവും ലിസ്റ്റുകളും ഇപ്പോൾ ലഭ്യമാണ്!');
+    lastEtag = '';
+    if (CLOUD_SYNC_URL && !isAdminOpen) pullFromSheet(true, true);
     applyGates();
     if (isAdminOpen) updSchedInfo();
   }
@@ -1501,10 +1450,10 @@ function refreshUI() {
   const actYears = getActiveYears();
   const showYrSel = actYears.length > 1;
   const yrTitle = getExamTitleForYear(activeYear);
-  const logoSrc = CFG.logo || DEFAULT_LOGO_URI;
+  const logoSrc = safeImgSrc(CFG.logo, DEFAULT_LOGO_URI);
 
   document.getElementById('hdrPortal').textContent = CFG.portalName || 'KIM Online';
-  document.getElementById('hdrLogo').innerHTML = `<img src="${logoSrc}" alt="KIM">`;
+  document.getElementById('hdrLogo').innerHTML = `<img src="${esc(logoSrc)}" alt="KIM">`;
   document.getElementById('hdrMadName').textContent = m.name;
   document.getElementById('hdrMadMeta').textContent = placeCode(m) + (activeYear ? ` • 📅 ${activeYear}` : '');
 
@@ -1533,7 +1482,7 @@ function refreshUI() {
   if (pYw) pYw.classList.toggle('hidden', !showYrSel);
 
   // Result Banner (Center-Aligned)
-  document.getElementById('bnrLogo').innerHTML = `<img src="${logoSrc}" alt="KIM">`;
+  document.getElementById('bnrLogo').innerHTML = `<img src="${esc(logoSrc)}" alt="KIM">`;
   document.getElementById('bnrName').textContent = m.name;
   document.getElementById('bnrMeta').textContent = placeCode(m);
   document.getElementById('bnrExam').textContent = yrTitle;
@@ -1597,17 +1546,56 @@ function evalStu(st, m) {
   };
 }
 
+function rebuildIndexes() {
+  const byYMC = new Map();
+  const byYM = new Map();
+  const madMap = new Map((CFG.madrasas || []).map(m => [m.code, m]));
+
+  for (let i = 0; i < STUDENTS.length; i++) {
+    const st = STUDENTS[i];
+    const m = madMap.get(st.MadrasaCode) || CFG.madrasas[0];
+    if (!m) continue;
+    const ev = evalStu(st, m);
+    const ymcKey = `${st.Year}|${st.MadrasaCode}|${st.Class}`;
+    const ymKey = `${st.Year}|${st.MadrasaCode}`;
+    if (!byYMC.has(ymcKey)) byYMC.set(ymcKey, { evaluated: [], byReg: new Map(), rankByReg: new Map(), toppersTop3: [], attTop3: [] });
+    if (!byYM.has(ymKey)) byYM.set(ymKey, []);
+    const bucket = byYMC.get(ymcKey);
+    bucket.evaluated.push(ev);
+    bucket.byReg.set(ev.RegNo.toUpperCase(), ev);
+    byYM.get(ymKey).push(ev);
+  }
+
+  byYMC.forEach(bucket => {
+    const passed = bucket.evaluated.filter(x => x.pass).sort((a, b) => b.tot - a.tot);
+    const uniqTotals = [...new Set(passed.map(x => x.tot))];
+    passed.forEach(x => {
+      const r = uniqTotals.indexOf(x.tot) + 1;
+      bucket.rankByReg.set(x.RegNo.toUpperCase(), r > 0 ? r : null);
+    });
+    bucket.toppersTop3 = passed.slice(0, 3);
+    bucket.attTop3 = bucket.evaluated
+      .filter(s => s.hasWork || s.hasAtt)
+      .sort((a, b) => (b.hasWork ? b.att / b.work : -1) - (a.hasWork ? a.att / a.work : -1) || (b.att - a.att))
+      .slice(0, 3);
+    bucket.sortedByTot = [...bucket.evaluated].sort((a, b) => b.tot - a.tot);
+  });
+
+  EVAL_INDEX = { byYMC, byYM };
+}
+
+function getYMCBucket(yr, code, cls) {
+  return EVAL_INDEX.byYMC.get(`${yr}|${code}|${cls}`) || null;
+}
+
 function getRank(st, m) {
+  const b = getYMCBucket(st.Year, m.code, st.Class);
+  if (b) {
+    const key = String(st.RegNo || '').toUpperCase();
+    return b.rankByReg.has(key) ? b.rankByReg.get(key) : null;
+  }
   const ev = evalStu(st, m);
-  if (!ev.pass) return null;
-  const peers = STUDENTS
-    .filter(x => x.Year === st.Year && x.MadrasaCode === m.code && x.Class === st.Class)
-    .map(x => evalStu(x, m))
-    .filter(x => x.pass)
-    .sort((a, b) => b.tot - a.tot);
-  const uniq = [...new Set(peers.map(x => x.tot))];
-  const r = uniq.indexOf(ev.tot) + 1;
-  return r > 0 ? r : null;
+  return ev.pass ? 1 : null;
 }
 
 function searchResult() {
@@ -1617,12 +1605,17 @@ function searchResult() {
   const q = document.getElementById('regInput').value.trim().toUpperCase();
   if (!q) return toast('⚠️ ദയവായി രജിസ്റ്റർ നമ്പർ നൽകുക!');
 
-  const pool = STUDENTS.filter(s => s.Year === activeYear && s.MadrasaCode === m.code && (cls === 'ALL' || s.Class === cls));
-  const stu = pool.find(s =>
-    s.RegNo.toUpperCase() === q ||
-    s.RegNo.toUpperCase() === ('REG' + q) ||
-    s.StudentName.toUpperCase().includes(q)
-  );
+  let stu = null;
+  if (cls !== 'ALL') {
+    const b = getYMCBucket(activeYear, m.code, cls);
+    if (b) {
+      stu = b.byReg.get(q) || b.byReg.get('REG' + q) || b.evaluated.find(s => s.StudentName.toUpperCase().includes(q)) || null;
+    }
+  } else {
+    const list = EVAL_INDEX.byYM.get(`${activeYear}|${m.code}`) || [];
+    stu = list.find(s => s.RegNo.toUpperCase() === q || s.RegNo.toUpperCase() === ('REG' + q)) ||
+          list.find(s => s.StudentName.toUpperCase().includes(q)) || null;
+  }
   if (!stu) {
     currentResult = null;
     document.getElementById('resultBox').innerHTML = `
@@ -1650,7 +1643,7 @@ function renderGradeCard(stu, m) {
     <div class="card" style="border:2.5px solid #72b863">
       <!-- 1. Center-Aligned Madrasa Details -->
       <div style="background:linear-gradient(135deg,#004d40,#007965);color:#fff;padding:18px 14px;border-radius:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px">
-        <div class="logo-box" style="width:68px;height:68px;border-radius:16px"><img src="${CFG.logo || DEFAULT_LOGO_URI}" alt="KIM"></div>
+        <div class="logo-box" style="width:68px;height:68px;border-radius:16px"><img src="${esc(safeImgSrc(CFG.logo, DEFAULT_LOGO_URI))}" alt="KIM"></div>
         <h3 style="font-size:21px;font-weight:900;margin-top:4px">${esc(m.name)}</h3>
         <div style="font-size:13px;color:#d6f5e3;font-weight:800">${esc(placeCode(m))}</div>
         <div style="font-size:12.5px;color:#a8e69a;font-weight:800">${esc(getExamTitleForYear(s.Year))}</div>
@@ -1861,10 +1854,8 @@ function renderTop3(type) {
   const m = getM(), medals = ['🥇 1st', '🥈 2nd', '🥉 3rd'];
   const classes = getFilteredClasses(type);
   document.getElementById(type === 'toppers' ? 'toppersGrid' : 'attGrid').innerHTML = classes.map(cls => {
-    const raw = STUDENTS.filter(s => s.Year === activeYear && s.MadrasaCode === m.code && s.Class === cls).map(s => evalStu(s, m));
-    const list = type === 'toppers'
-      ? raw.filter(s => s.pass).sort((a, b) => b.tot - a.tot).slice(0, 3)
-      : raw.filter(s => s.hasWork || s.hasAtt).sort((a, b) => (b.hasWork ? b.att / b.work : -1) - (a.hasWork ? a.att / a.work : -1) || (b.att - a.att)).slice(0, 3);
+    const b = getYMCBucket(activeYear, m.code, cls);
+    const list = b ? (type === 'toppers' ? b.toppersTop3 : b.attTop3) : [];
     const rows = list.length ? list.map((s, i) => `
       <div class="rank-row">
         <div>
@@ -1897,10 +1888,8 @@ function downloadListPdf(type) {
     ctx.fillStyle = '#007965'; rRect(ctx, 40, y, 1000, 48, 12); ctx.fill();
     ctx.fillStyle = '#ffffff'; ctx.font = '900 24px "Noto Sans Malayalam",sans-serif';
     ctx.fillText(cls, 65, y + 24); y += 58;
-    const raw = STUDENTS.filter(s => s.Year === activeYear && s.MadrasaCode === m.code && s.Class === cls).map(s => evalStu(s, m));
-    const list = type === 'toppers'
-      ? raw.filter(s => s.pass).sort((a, b) => b.tot - a.tot).slice(0, 3)
-      : raw.filter(s => s.hasWork || s.hasAtt).sort((a, b) => (b.hasWork ? b.att / b.work : -1) - (a.hasWork ? a.att / a.work : -1) || (b.att - a.att)).slice(0, 3);
+    const b = getYMCBucket(activeYear, m.code, cls);
+    const list = b ? (type === 'toppers' ? b.toppersTop3 : b.attTop3) : [];
     if (!list.length) {
       ctx.fillStyle = '#64748b'; ctx.font = '700 20px "Noto Sans Malayalam",sans-serif';
       ctx.fillText('വിവരങ്ങൾ ലഭ്യമല്ല', 65, y + 24); y += 56;
@@ -1922,8 +1911,8 @@ function downloadListPdf(type) {
    ========================================================================== */
 function fillPosterStudents() {
   const m = getM(), cls = document.getElementById('pClsSel').value || m.classes[0];
-  const list = STUDENTS.filter(s => s.Year === activeYear && s.MadrasaCode === m.code && s.Class === cls)
-    .map(s => evalStu(s, m)).sort((a, b) => b.tot - a.tot);
+  const b = getYMCBucket(activeYear, m.code, cls);
+  const list = b ? b.sortedByTot : [];
   const sel = document.getElementById('pStuSel'), prev = sel.value;
   sel.innerHTML = list.length
     ? list.map((s, i) => `<option value="${esc(s.RegNo)}" ${s.RegNo === prev ? 'selected' : ''}>#${i + 1} — ${esc(s.StudentName)} (${esc(s.RegNo)})</option>`).join('')
@@ -2188,25 +2177,65 @@ function drawAnnPoster() {
 /* ==========================================================================
    ADMIN AUTHENTICATION, PANEL NAVIGATION & CONTROLS
    ========================================================================== */
-function openAdminOrLogin() {
-  if (isAdminAuth) { openAdmin(); return; }
-  document.getElementById('lErr').classList.add('hidden');
+async function openAdminOrLogin() {
+  if (isAdminAuth && adminToken) {
+    openAdmin();
+    adminPullFromSheet(true);
+    return;
+  }
+  const errEl = document.getElementById('lErr');
+  errEl.classList.add('hidden');
+  errEl.textContent = '❌ തെറ്റായ യൂസർനെയിം അല്ലെങ്കിൽ പാസ്‌വേഡ്!';
   document.getElementById('lUser').value = '';
   document.getElementById('lPass').value = '';
   document.getElementById('loginModal').classList.remove('hidden');
   document.getElementById('lUser').focus();
 }
 
-function doLogin() {
+async function doLogin() {
   const u = document.getElementById('lUser').value.trim();
   const p = document.getElementById('lPass').value.trim();
-  if (u === CFG.adminUser && p === CFG.adminPass) {
-    isAdminAuth = true;
-    document.getElementById('loginModal').classList.add('hidden');
-    openAdmin();
-    toast('🔓 അഡ്മിൻ ലോഗിൻ വിജയിച്ചു!');
-  } else {
-    document.getElementById('lErr').classList.remove('hidden');
+  const errEl = document.getElementById('lErr');
+  const btn = document.getElementById('loginSubmitBtn');
+  if (!u || !p) {
+    errEl.textContent = '⚠️ യൂസർനെയിമും പാസ്‌വേഡും നൽകുക!';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  if (!CLOUD_SYNC_URL) {
+    errEl.textContent = '⚠️ Web App URL ലഭ്യമല്ല!';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  errEl.classList.add('hidden');
+  btn.disabled = true;
+  btn.textContent = '⏳ പരിശോധിക്കുന്നു...';
+  try {
+    const res = await fetch(CLOUD_SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'login', username: u, password: p })
+    });
+    const data = await res.json();
+    if (data && data.ok && data.token) {
+      saveAdminSession(data.token, data.adminUser || u);
+      document.getElementById('loginModal').classList.add('hidden');
+      applyFetchedPayload(data, true);
+      openAdmin();
+      toast('🔓 സുരക്ഷിത അഡ്മിൻ ലോഗിൻ വിജയിച്ചു!');
+    } else if (data && data.ok && !data.token) {
+      errEl.textContent = '⚠️ പുതിയ Apps Script (Code.gs) ഇതുവരെ Deploy ചെയ്തിട്ടില്ല! Manage deployments → New version ആയി Deploy ചെയ്യുക.';
+      errEl.classList.remove('hidden');
+    } else {
+      errEl.textContent = (data && data.error) ? ('❌ ' + data.error) : '❌ തെറ്റായ യൂസർനെയിം അല്ലെങ്കിൽ പാസ്‌വേഡ്!';
+      errEl.classList.remove('hidden');
+    }
+  } catch (err) {
+    errEl.textContent = '⚠️ സെർവറുമായി ബന്ധപ്പെടാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിക്കുക.';
+    errEl.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'ലോഗിൻ';
   }
 }
 
@@ -2224,9 +2253,20 @@ function closeAdmin() {
 }
 
 function doLogout() {
-  isAdminAuth = false;
+  const tok = adminToken;
+  clearAdminSession();
   closeAdmin();
-  toast('🔒 അഡ്മിൻ ലോഗൗട്ട് ചെയ്തു');
+  if (tok && CLOUD_SYNC_URL) {
+    fetch(CLOUD_SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'logout', token: tok })
+    }).catch(() => {});
+  }
+  // Immediately flush archived/admin-only data from memory by re-pulling public view
+  lastEtag = '';
+  if (CLOUD_SYNC_URL) pullFromSheet(true, false);
+  toast('🔒 സുരക്ഷിതമായി ലോഗൗട്ട് ചെയ്തു');
 }
 
 function showAdmTab(n) {
@@ -2287,8 +2327,9 @@ function renderAdmin() {
   document.getElementById('aAnnFoot').value = CFG.ann.footer || '';
   document.getElementById('aAnnQrOn').checked = !!CFG.ann.showQR;
 
-  document.getElementById('aUser').value = CFG.adminUser || 'admin';
-  document.getElementById('aPass').value = CFG.adminPass || '1234';
+  document.getElementById('aUser').value = currentAdminUser || 'admin';
+  document.getElementById('aCurPass').value = '';
+  document.getElementById('aPass').value = '';
   document.getElementById('aSheetUrl').value = CLOUD_SYNC_URL || '';
   document.getElementById('aSheetViewUrl').value = CFG.sheetUrl || '';
   updateOpenSheetBtn();
@@ -2589,10 +2630,41 @@ function updStuMark(idx, field, el) {
   onAdminMutate();
 }
 function delStu(idx) { STUDENTS.splice(idx, 1); onAdminMutate(); renderAdmStuTbl(); }
-function saveCreds() {
-  const u = document.getElementById('aUser').value.trim(), p = document.getElementById('aPass').value.trim();
-  if (!u || !p) return toast('⚠️ യൂസർനെയിമും പാസ്‌വേഡും നൽകുക');
-  CFG.adminUser = u; CFG.adminPass = p; onAdminMutate(); toast('🔐 അഡ്മിൻ ലോഗിൻ അപ്‌ഡേറ്റ് ചെയ്തു!');
+async function saveCreds() {
+  const curP = document.getElementById('aCurPass').value.trim();
+  const u = document.getElementById('aUser').value.trim();
+  const p = document.getElementById('aPass').value.trim();
+  if (!curP || !u || !p) return toast('⚠️ നിലവിലെ പാസ്‌വേഡും പുതിയ യൂസർനെയിമും പാസ്‌വേഡും നൽകുക');
+  if (p.length < 4) return toast('⚠️ പുതിയ പാസ്‌വേഡ് കുറഞ്ഞത് 4 അക്ഷരമെങ്കിലും വേണം');
+  if (!adminToken || !CLOUD_SYNC_URL) return toast('🔒 അഡ്മിൻ ലോഗിൻ ആവശ്യമാണ്');
+  const btn = document.getElementById('saveCredBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ സേവ് ചെയ്യുന്നു...';
+  try {
+    const res = await fetch(CLOUD_SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'changeCreds', token: adminToken, currentPass: curP, newUser: u, newPass: p })
+    });
+    const data = await res.json();
+    if (!data || !data.ok) {
+      if (data && data.authError) {
+        clearAdminSession();
+        closeAdmin();
+        openAdminOrLogin();
+      }
+      return toast('❌ ' + ((data && data.error) || 'മാറ്റാനായില്ല'));
+    }
+    saveAdminSession(adminToken, data.adminUser || u);
+    document.getElementById('aCurPass').value = '';
+    document.getElementById('aPass').value = '';
+    toast('🔐 അഡ്മിൻ ലോഗിൻ സെർവറിൽ സുരക്ഷിതമായി അപ്‌ഡേറ്റ് ചെയ്തു!');
+  } catch (err) {
+    toast('⚠️ സെർവർ പിശക്: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '💾 സുരക്ഷിതമായി അപ്‌ഡേറ്റ് ചെയ്യുക';
+  }
 }
 function setScriptUrl(val) {
   CLOUD_SYNC_URL = val.trim();
@@ -2626,34 +2698,42 @@ function openGoogleSheet(e) {
 
 function confirmReset() {
   try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  lastEtag = '';
   CLOUD_SYNC_URL = DEFAULT_SCRIPT_URL;
   CFG = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-  STUDENTS = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+  STUDENTS = [];
   activeMadrasa = CFG.madrasas[0].code;
   activeYear = CFG.defaultYear || '2027';
   stuPhotoObj = null;
   document.getElementById('resetModal').classList.add('hidden');
+  rebuildIndexes();
   saveLocalState(); syncAssetImages(); refreshUI();
-  toast('🔄 ഡിഫോൾട്ട് ഡാറ്റ പുനഃസ്ഥാപിച്ചു!');
+  if (CLOUD_SYNC_URL) pullFromSheet(true, true);
+  toast('🔄 ലോക്കൽ കാഷെ ക്ലിയർ ചെയ്ത് ഷീറ്റിൽ നിന്ന് പുതിയ ഡാറ്റ ലോഡ് ചെയ്യുന്നു...');
 }
 
 /* ==========================================================================
-   GITHUB READY SINGLE-FILE INDEX.HTML EXPORT
+   GITHUB READY SINGLE-FILE INDEX.HTML EXPORT (ZERO SECRETS / ZERO STUDENT LEAK)
    ========================================================================== */
 function exportGitHub() {
   const safe = obj => JSON.stringify(obj, null, 2).replace(/<\//g, '<\\/');
-  const block = `/*__KIM_STATE_START__*/\nconst DEFAULT_SCRIPT_URL = ${safe(CLOUD_SYNC_URL)};\nconst DEFAULT_CONFIG = ${safe(CFG)};\nconst DEFAULT_STUDENTS = ${safe(STUDENTS)};\n/*__KIM_STATE_END__*/`;
+  const pubCfg = JSON.parse(JSON.stringify(CFG));
+  delete pubCfg.adminUser;
+  delete pubCfg.adminPass;
+  delete pubCfg.sheetUrl;
+  pubCfg.years = (pubCfg.years || []).filter(y => y.active);
+  const block = `/*__KIM_STATE_START__*/\nconst DEFAULT_SCRIPT_URL = ${safe(CLOUD_SYNC_URL)};\nconst DEFAULT_CONFIG = ${safe(pubCfg)};\nconst DEFAULT_STUDENTS = [];\n/*__KIM_STATE_END__*/`;
   const html = PRISTINE_HTML.replace(/\/\*__KIM_STATE_START__\*\/[\s\S]*?\/\*__KIM_STATE_END__\*\//, () => block);
   const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
   const a = document.createElement('a'); a.href = url; a.download = 'index.html';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 4000);
-  addSyncLog('📦 GitHub-ലേക്കുള്ള index.html ഡൗൺലോഡ് ചെയ്തു.');
-  toast('📦 GitHub index.html ഡൗൺലോഡ് ചെയ്തു!');
+  addSyncLog('📦 സുരക്ഷിതമായ GitHub index.html (പാസ്‌വേഡ്/മാർക്കുകൾ ഇല്ലാതെ) ഡൗൺലോഡ് ചെയ്തു.');
+  toast('📦 സുരക്ഷിതമായ GitHub index.html ഡൗൺലോഡ് ചെയ്തു!');
 }
 
 /* ==========================================================================
-   INITIALIZATION ON WINDOW LOAD
+   INITIALIZATION ON WINDOW LOAD (Instant Cache Paint + Smart ETag Sync)
    ========================================================================== */
 window.onload = function () {
   loadLocalState();
@@ -2661,7 +2741,6 @@ window.onload = function () {
   syncAssetImages();
   refreshUI();
   setupAutoSync();
-  // Live Cloud Pull on initial page load for ALL users/visitors
-  if (CLOUD_SYNC_URL) pullFromSheet(true, false);
+  if (CLOUD_SYNC_URL) smartPublicSync(true);
 };
 </script></body></html>

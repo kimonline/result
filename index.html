@@ -316,10 +316,15 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;f
         <label class="lbl">വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക:</label>
         <select id="pStuSel" class="inp" onchange="drawTopperPoster()"></select>
         <label class="lbl">കളർ തീം:</label>
-        <select id="pThemeSel" class="inp" onchange="drawTopperPoster()">
+        <select id="pThemeSel" class="inp" onchange="this._userPicked=true;drawTopperPoster()">
           <option value="kim">🌿 KIM Teal &amp; Leaf Green</option>
           <option value="emerald">👑 Royal Emerald &amp; Gold</option>
           <option value="forest">✨ Deep Forest &amp; Gold</option>
+          <option value="navy">🌌 Royal Navy &amp; Gold</option>
+          <option value="maroon">🍷 Imperial Maroon &amp; Gold</option>
+          <option value="purple">💜 Royal Plum &amp; Gold</option>
+          <option value="midnight">🖤 Midnight Obsidian &amp; Gold</option>
+          <option value="ivory">🏛️ Classic Ivory &amp; Emerald</option>
         </select>
         <div style="margin-top:10px;background:#f0f7f4;padding:11px;border-radius:12px;border:1.5px solid #95d5b2">
           <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;color:#004d40">📸 ഫോട്ടോ ചേർക്കുക:</div>
@@ -385,6 +390,7 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;f
       <button type="button" class="adm-tab active" id="aTab-1" onclick="showAdmTab(1)">⏰ ഷെഡ്യൂൾ &amp; കൺട്രോൾ</button>
       <button type="button" class="adm-tab" id="aTab-9" onclick="showAdmTab(9)">📅 വർഷങ്ങൾ (Archive)</button>
       <button type="button" class="adm-tab" id="aTab-2" onclick="showAdmTab(2)">🎨 ബ്രാൻഡിംഗ് &amp; ഫൂട്ടർ</button>
+      <button type="button" class="adm-tab" id="aTab-12" onclick="showAdmTab(12)">🖼️ ടോപ്പർ പോസ്റ്റർ</button>
       <button type="button" class="adm-tab" id="aTab-3" onclick="showAdmTab(3)">📢 അനൗൺസ്മെന്റ് പോസ്റ്റർ</button>
       <button type="button" class="adm-tab" id="aTab-4" onclick="showAdmTab(4)">🔐 ലോഗിൻ</button>
       <button type="button" class="adm-tab" id="aTab-5" onclick="showAdmTab(5)">🕌 മദ്റസകൾ</button>
@@ -497,7 +503,7 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;f
         </div>
         <div class="row-sb" style="margin-top:12px">
           <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;cursor:pointer;color:#004d40">
-            <input type="checkbox" id="prAutoRollChk" checked> 🔢 പുതിയ ക്ലാസ്സിൽ RollNo (1, 2, 3...) ഓട്ടോ നൽകുക (ആൺ ആദ്യം, തുടർന്ന് പെൺ)
+            <input type="checkbox" id="prAutoRollChk" checked> 🔢 പുതിയ ക്ലാസ്സിൽ ആൺ (1, 2...) &amp; പെൺ (1, 2...) വെവ്വേറെ RollNo ഓട്ടോ നൽകുക
           </label>
           <button type="button" class="btn" onclick="loadPromoList()">📋 കുട്ടികളെ ലോഡ് ചെയ്യുക</button>
         </div>
@@ -515,37 +521,68 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;f
       </div>
     </div>
 
-    <!-- 2. BRANDING, LOGO, CALLIGRAPHY & FOOTERS -->
+    <!-- 2. BRANDING, LOGO & WEBSITE FOOTER -->
     <div class="card a-pane hidden" id="aPane-2">
-      <div class="sec-h"><span>🎨 2. ബ്രാൻഡിംഗ്, ലോഗോ, കാലിഗ്രഫി &amp; ഫൂട്ടർ</span></div>
+      <div class="sec-h"><span>🎨 2. ബ്രാൻഡിംഗ്, ലോഗോ &amp; ഫൂട്ടർ</span></div>
       <div class="grid3">
         <div><label class="lbl">പോർട്ടൽ പേര് (Portal Name):</label><input id="aPortal" class="inp" oninput="CFG.portalName=this.value;onAdminMutate();refreshUI()"></div>
         <div><label class="lbl">പരീക്ഷാ തലക്കെട്ട് (Exam Title):</label><input id="aExam" class="inp" oninput="CFG.examTitle=this.value;onAdminMutate();refreshUI()"></div>
         <div><label class="lbl">വെബ്സൈറ്റ് ഫൂട്ടർ:</label><input id="aWebFoot" class="inp" oninput="CFG.webFooter=this.value;onAdminMutate();refreshUI()"></div>
-        <div><label class="lbl">ടോപ്പർ പോസ്റ്റർ തലക്കെട്ട്:</label><input id="aPHead" class="inp" oninput="CFG.posterHeadline=this.value;onAdminMutate();drawTopperPoster()"></div>
-        <div><label class="lbl">ടോപ്പർ പോസ്റ്റർ ഉപവാചകം:</label><input id="aPSub" class="inp" oninput="CFG.posterSubtext=this.value;onAdminMutate();drawTopperPoster()"></div>
-        <div><label class="lbl">പോസ്റ്റർ ഇടത് ഫൂട്ടർ:</label><input id="aFootL" class="inp" oninput="CFG.posterFooterL=this.value;onAdminMutate();drawTopperPoster()"></div>
-        <div><label class="lbl">പോസ്റ്റർ വലത് ഫൂട്ടർ:</label><input id="aFootR" class="inp" oninput="CFG.posterFooterR=this.value;onAdminMutate();drawTopperPoster()"></div>
-        <div><label class="lbl">✒️ കാലിഗ്രഫി വാചകം:</label><input id="aCalTxt" class="inp" oninput="CFG.calligText=this.value;onAdminMutate();drawTopperPoster()"></div>
-        <div>
-          <label class="lbl">📏 കാലിഗ്രഫി സൈസ് (<span id="calPct">100</span>%):</label>
-          <input id="aCalScale" type="range" min="50" max="200" class="inp" oninput="CFG.calligScale=Number(this.value);document.getElementById('calPct').textContent=this.value;onAdminMutate();drawTopperPoster()">
-        </div>
       </div>
-      <div class="grid2" style="margin-top:12px">
-        <div style="background:#f0f7f4;padding:12px;border-radius:12px;border:1.5px solid #c6e6d8">
-          <strong style="font-size:13px;color:#004d40">🖼️ ലോഗോ (അപ്‌ലോഡ് അല്ലെങ്കിൽ നേരിട്ടുള്ള URL)</strong>
-          <label class="lbl">📤 ഫയൽ അപ്‌ലോഡ് (ഓട്ടോ-കംപ്രസ്സ് &lt;18KB):</label>
-          <div style="display:flex;gap:6px"><input type="file" accept="image/*" class="inp" onchange="uploadCompressedImg(event,'logo',220)"><button type="button" class="btn btn-red" style="margin-top:4px" onclick="resetLogo()">🔄</button></div>
-          <label class="lbl">🌐 അല്ലെങ്കിൽ Logo Image URL:</label>
-          <input id="aLogoUrl" class="inp" placeholder="https://.../logo.png" onchange="setLogoUrl(this.value)">
+      <div style="margin-top:12px;background:#f0f7f4;padding:12px;border-radius:12px;border:1.5px solid #c6e6d8;max-width:520px">
+        <strong style="font-size:13px;color:#004d40">🖼️ ലോഗോ (അപ്‌ലോഡ് അല്ലെങ്കിൽ നേരിട്ടുള്ള URL)</strong>
+        <label class="lbl">📤 ഫയൽ അപ്‌ലോഡ് (ഓട്ടോ-കംപ്രസ്സ് &lt;18KB):</label>
+        <div style="display:flex;gap:6px"><input type="file" accept="image/*" class="inp" onchange="uploadCompressedImg(event,'logo',220)"><button type="button" class="btn btn-red" style="margin-top:4px" onclick="resetLogo()">🔄</button></div>
+        <label class="lbl">🌐 അല്ലെങ്കിൽ Logo Image URL:</label>
+        <input id="aLogoUrl" class="inp" placeholder="https://.../logo.png" onchange="setLogoUrl(this.value)">
+      </div>
+    </div>
+
+    <!-- 12. DEDICATED TOPPER POSTER ADMIN STUDIO (8 THEMES + LIVE PREVIEW) -->
+    <div class="card a-pane hidden" id="aPane-12">
+      <div class="sec-h"><span>🖼️ ടോപ്പർ പോസ്റ്റർ സെറ്റിംഗ്സ് &amp; കളർ തീം സ്റ്റുഡിയോ</span></div>
+      <div class="grid2" style="align-items:start">
+        <div>
+          <label class="lbl" style="margin-top:2px">🎨 ഡിഫോൾട്ട് കളർ തീം (8 തീമുകൾ):</label>
+          <select id="aPTheme" class="inp" onchange="CFG.posterTheme=this.value;document.getElementById('pThemeSel').value=this.value;onAdminMutate();drawTopperPoster();drawAdmTopperPreview()">
+          <option value="kim">🌿 KIM Teal &amp; Leaf Green</option>
+          <option value="emerald">👑 Royal Emerald &amp; Gold</option>
+          <option value="forest">✨ Deep Forest &amp; Gold</option>
+          <option value="navy">🌌 Royal Navy &amp; Gold</option>
+          <option value="maroon">🍷 Imperial Maroon &amp; Gold</option>
+          <option value="purple">💜 Royal Plum &amp; Gold</option>
+          <option value="midnight">🖤 Midnight Obsidian &amp; Gold</option>
+          <option value="ivory">🏛️ Classic Ivory &amp; Emerald</option>
+          </select>
+          <label class="lbl">ടോപ്പർ പോസ്റ്റർ തലക്കെട്ട്:</label>
+          <input id="aPHead" class="inp" oninput="CFG.posterHeadline=this.value;onAdminMutate();drawTopperPoster();drawAdmTopperPreview()">
+          <label class="lbl">ടോപ്പർ പോസ്റ്റർ ഉപവാചകം:</label>
+          <input id="aPSub" class="inp" oninput="CFG.posterSubtext=this.value;onAdminMutate();drawTopperPoster();drawAdmTopperPreview()">
+          <div class="grid2" style="gap:8px">
+            <div><label class="lbl">പോസ്റ്റർ ഇടത് ഫൂട്ടർ:</label><input id="aFootL" class="inp" oninput="CFG.posterFooterL=this.value;onAdminMutate();drawTopperPoster();drawAdmTopperPreview()"></div>
+            <div><label class="lbl">പോസ്റ്റർ വലത് ഫൂട്ടർ:</label><input id="aFootR" class="inp" oninput="CFG.posterFooterR=this.value;onAdminMutate();drawTopperPoster();drawAdmTopperPreview()"></div>
+          </div>
+          <div style="margin-top:10px;background:#f0f7f4;padding:11px;border-radius:12px;border:1.5px solid #c6e6d8">
+            <strong style="font-size:13px;color:#004d40">✒️ കാലിഗ്രഫി (ടെക്സ്റ്റ് അല്ലെങ്കിൽ ഇമേജ്)</strong>
+            <div class="grid2" style="gap:8px">
+              <div><label class="lbl">കാലിഗ്രഫി വാചകം:</label><input id="aCalTxt" class="inp" oninput="CFG.calligText=this.value;onAdminMutate();drawTopperPoster();drawAdmTopperPreview()"></div>
+              <div>
+                <label class="lbl">📏 സൈസ് (<span id="calPct">100</span>%):</label>
+                <input id="aCalScale" type="range" min="50" max="200" class="inp" oninput="CFG.calligScale=Number(this.value);document.getElementById('calPct').textContent=this.value;onAdminMutate();drawTopperPoster();drawAdmTopperPreview()">
+              </div>
+            </div>
+            <label class="lbl">📤 കാലിഗ്രഫി ഇമേജ് അപ്‌ലോഡ് (ഓട്ടോ-കംപ്രസ്സ് &lt;18KB):</label>
+            <div style="display:flex;gap:6px"><input type="file" accept="image/*" class="inp" onchange="uploadCompressedImg(event,'callig',380)"><button type="button" class="btn btn-red" style="margin-top:4px" onclick="clearCallig()">🗑️</button></div>
+            <label class="lbl">🌐 അല്ലെങ്കിൽ Calligraphy Image URL:</label>
+            <input id="aCalUrl" class="inp" placeholder="https://.../calligraphy.png" onchange="setCalligUrl(this.value)">
+          </div>
+          <button type="button" class="btn" style="width:100%;margin-top:12px;padding:12px" onclick="downloadCanvasPng('admPosterCanvas','KIM_Topper_Poster.png')">
+            📥 പോസ്റ്റർ പ്രിവ്യൂ ഡൗൺലോഡ് (PNG)
+          </button>
         </div>
-        <div style="background:#f0f7f4;padding:12px;border-radius:12px;border:1.5px solid #c6e6d8">
-          <strong style="font-size:13px;color:#004d40">✒️ കാലിഗ്രഫി ഇമേജ് (അപ്‌ലോഡ് അല്ലെങ്കിൽ URL)</strong>
-          <label class="lbl">📤 ഫയൽ അപ്‌ലോഡ് (ഓട്ടോ-കംപ്രസ്സ് &lt;18KB):</label>
-          <div style="display:flex;gap:6px"><input type="file" accept="image/*" class="inp" onchange="uploadCompressedImg(event,'callig',380)"><button type="button" class="btn btn-red" style="margin-top:4px" onclick="clearCallig()">🗑️</button></div>
-          <label class="lbl">🌐 അല്ലെങ്കിൽ Calligraphy Image URL:</label>
-          <input id="aCalUrl" class="inp" placeholder="https://.../calligraphy.png" onchange="setCalligUrl(this.value)">
+        <div style="text-align:center">
+          <div style="font-size:12px;font-weight:800;color:#007965;margin-bottom:6px">👁️ ലൈവ് പ്രിവ്യൂ (1080×1440 HD)</div>
+          <canvas id="admPosterCanvas" width="1080" height="1440" style="max-width:340px;width:100%;height:auto;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.22);border:3px solid #72b863"></canvas>
         </div>
       </div>
     </div>
@@ -631,16 +668,19 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;f
     <!-- 7. STUDENTS CRUD -->
     <div class="card a-pane hidden" id="aPane-7">
       <div class="sec-h">
-        <span>👨‍🎓 7. വിദ്യാർത്ഥികളുടെ മാർക്കും ഹാജരും</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" id="aStuBackBtn" class="btn btn-outline hidden" style="padding:6px 10px;font-size:12px" onclick="backToClassReport()">⬅️ ക്ലാസ്സ് ലിസ്റ്റിലേക്ക്</button>
+          <span>👨‍🎓 7. വിദ്യാർത്ഥികളുടെ മാർക്കും ഹാജരും</span>
+        </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap">
           <select id="aStuYear" class="inp" style="width:auto;margin:0;font-weight:800" onchange="renderAdmStuSec()"></select>
           <select id="aStuMad" class="inp" style="width:auto;margin:0" onchange="renderAdmStuSec()"></select>
           <select id="aStuCls" class="inp" style="width:auto;margin:0" onchange="renderAdmStuTbl()"></select>
-          <button type="button" class="btn btn-outline" style="padding:9px 11px;font-size:12px" onclick="autoNumberClassRolls()">🔢 RollNo ഓട്ടോ</button>
+          <button type="button" class="btn btn-outline" style="padding:9px 11px;font-size:12px" title="ആൺ (1,2...) & പെൺ (1,2...) വെവ്വേറെ RollNo നൽകുക" onclick="autoNumberClassRolls()">🔢 RollNo ഓട്ടോ (B/G വെവ്വേറെ)</button>
           <button type="button" class="btn" onclick="addStu()">+ പുതിയ വിദ്യാർത്ഥി</button>
         </div>
       </div>
-      <div style="font-size:12px;font-weight:800;color:#007965;margin-bottom:8px">💡 ആബ്സെന്റ് ആയ വിഷയത്തിന് <strong>A</strong> നൽകുക. <strong>Gender (B=ആൺ / G=പെൺ)</strong>, <strong>RollNo</strong> എന്നിവ ഇവിടെയോ ഗൂഗിൾ ഷീറ്റിലെ <strong>S, T</strong> കോളങ്ങളിലോ നൽകാം.</div>
+      <div style="font-size:12px;font-weight:800;color:#007965;margin-bottom:8px">💡 ആബ്സെന്റ് ആയ വിഷയത്തിന് <strong>A</strong> നൽകുക. <strong>RollNo (C), Gender (D: B=ആൺ / G=പെൺ), രക്ഷിതാവ് (G)</strong> എന്നിവ ഇവിടെയോ ഗൂഗിൾ ഷീറ്റിൽ പേരിനോട് ചേർന്നോ നൽകാം (ആൺകുട്ടിക്ക് S/o, പെൺകുട്ടിക്ക് D/o എന്ന് തനിയെ ചേരും).</div>
       <div style="overflow-x:auto"><table id="aStuTbl"></table></div>
     </div>
 
@@ -912,6 +952,7 @@ const DEFAULT_CONFIG = {
   "calligText": "അഭിനന്ദനങ്ങൾ",
   "calligImg": "",
   "calligScale": 100,
+  "posterTheme": "kim",
   "posterHeadline": "അഭിനന്ദനങ്ങൾ!",
   "posterSubtext": "ഉന്നത വിജയം നേടിയ പ്രതിഭയ്ക്ക് ഹൃദയം നിറഞ്ഞ ആശംസകൾ",
   "posterFooterL": "KIM Online Portal",
@@ -1000,6 +1041,9 @@ let repActiveCls = 'ALL';
 let isAdminAuth = false;
 let isAdminOpen = false;
 let isTeacherOpen = false;
+let currentAdmTab = 1;
+let admBackToReport = false;
+let navSilenced = false;
 let teacherSession = null;
 let teacherDirty = false;
 let teacherDeepLinkHandled = false;
@@ -1177,15 +1221,60 @@ function normalizeRollNo(val) {
   return String(val).trim();
 }
 
+function genderSortRank(val) {
+  const g = normalizeGender(val);
+  return g === 'B' ? 0 : g === 'G' ? 1 : 2;
+}
+
 function sortStudentsByRoll(a, b) {
-  const ra = String(a.RollNo || '').trim(), rb = String(b.RollNo || '').trim();
+  const gr = genderSortRank(a && a.Gender) - genderSortRank(b && b.Gender);
+  if (gr !== 0) return gr;
+  const ra = String((a && a.RollNo) || '').trim(), rb = String((b && b.RollNo) || '').trim();
   if (ra && rb) {
     const na = Number(ra), nb = Number(rb);
     if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
     if (ra !== rb) return ra.localeCompare(rb, undefined, { numeric: true });
   } else if (ra) return -1;
   else if (rb) return 1;
-  return String(a.RegNo || '').localeCompare(String(b.RegNo || ''), undefined, { numeric: true });
+  return String((a && a.RegNo) || '').localeCompare(String((b && b.RegNo) || ''), undefined, { numeric: true });
+}
+
+function assignSeparateGenderRolls(indices) {
+  const boys = [], girls = [], other = [];
+  indices.forEach(idx => {
+    const g = normalizeGender(STUDENTS[idx] && STUDENTS[idx].Gender);
+    if (g === 'B') boys.push(idx);
+    else if (g === 'G') girls.push(idx);
+    else other.push(idx);
+  });
+  const byRollOrReg = (ia, ib) => {
+    const a = STUDENTS[ia], b = STUDENTS[ib];
+    const ra = String(a.RollNo || '').trim(), rb = String(b.RollNo || '').trim();
+    if (ra && rb) {
+      const na = Number(ra), nb = Number(rb);
+      if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
+      if (ra !== rb) return ra.localeCompare(rb, undefined, { numeric: true });
+    } else if (ra) return -1;
+    else if (rb) return 1;
+    return String(a.RegNo || '').localeCompare(String(b.RegNo || ''), undefined, { numeric: true });
+  };
+  boys.sort(byRollOrReg);
+  girls.sort(byRollOrReg);
+  other.sort(byRollOrReg);
+  boys.forEach((idx, i) => { STUDENTS[idx].RollNo = String(i + 1); });
+  girls.forEach((idx, i) => { STUDENTS[idx].RollNo = String(i + 1); });
+  other.forEach((idx, i) => { STUDENTS[idx].RollNo = String(i + 1); });
+  return { boysCount: boys.length, girlsCount: girls.length, otherCount: other.length };
+}
+
+function formatGuardianLine(st) {
+  const raw = String((st && (st.GuardianName || st.ParentName)) || '').trim();
+  if (!raw) return '';
+  if (/^(s\/o|d\/o|c\/o)\b/i.test(raw)) return raw;
+  const g = normalizeGender(st && st.Gender);
+  if (g === 'B') return 'S/o ' + raw;
+  if (g === 'G') return 'D/o ' + raw;
+  return raw;
 }
 
 function normalizeStudents(arr, fallbackYear) {
@@ -1199,6 +1288,7 @@ function normalizeStudents(arr, fallbackYear) {
       Class: String(r.Class || 'Class 5').trim(),
       RegNo: String(r.RegNo || '').trim(),
       StudentName: String(r.StudentName || '').trim(),
+      GuardianName: String(r.GuardianName || r.ParentName || '').trim(),
       WorkingDays: normalizeOptionalNum(r.WorkingDays),
       DaysAttended: normalizeOptionalNum(r.DaysAttended),
       Gender: normalizeGender(r.Gender),
@@ -1212,9 +1302,10 @@ function normalizeStudents(arr, fallbackYear) {
 }
 
 function unpackStudents(data, fallbackYear) {
-  if (data && (data.fmt === 'compact2' || data.fmt === 'compact') && Array.isArray(data.rows)) {
-    const isV2 = data.fmt === 'compact2';
-    const subOff = isV2 ? 8 : 6;
+  if (data && (data.fmt === 'compact3' || data.fmt === 'compact2' || data.fmt === 'compact') && Array.isArray(data.rows)) {
+    const isV3 = data.fmt === 'compact3';
+    const isV2 = isV3 || data.fmt === 'compact2';
+    const subOff = isV3 ? 9 : (isV2 ? 8 : 6);
     const defYr = String(fallbackYear || (CFG && CFG.defaultYear) || '2027').trim();
     return data.rows.map(row => {
       const o = {
@@ -1226,7 +1317,8 @@ function unpackStudents(data, fallbackYear) {
         WorkingDays: normalizeOptionalNum(row[5]),
         DaysAttended: normalizeOptionalNum(row[6]),
         Gender: isV2 ? normalizeGender(row[7]) : '',
-        RollNo: isV2 ? normalizeRollNo(row[8]) : ''
+        RollNo: isV2 ? normalizeRollNo(row[8]) : '',
+        GuardianName: isV3 ? String(row[9] || '').trim() : ''
       };
       for (let k = 1; k <= 10; k++) {
         o['Sub' + k] = normalizeMarkValue(row[subOff + k]);
@@ -1331,11 +1423,12 @@ function syncAssetImages() {
   loadAssetImage(CFG.logo || DEFAULT_LOGO_URI, img => {
     logoImgObj = img || logoImgObj;
     drawTopperPoster();
-    if (isAdminOpen) drawAnnPoster();
+    if (isAdminOpen) { drawAnnPoster(); drawAdmTopperPreview(); }
   });
   loadAssetImage(CFG.calligImg || '', img => {
     calligImgObj = img;
     drawTopperPoster();
+    if (isAdminOpen) drawAdmTopperPreview();
   });
   loadAssetImage(CFG.ann.qrImg || '', img => {
     customQrImgObj = img;
@@ -1398,7 +1491,7 @@ function applyFetchedPayload(data, isAdminMode) {
   if (data.config && typeof data.config === 'object' && Object.keys(data.config).length > 0) {
     CFG = deepMergeConfig(data.config);
   }
-  if (data.fmt === 'compact2' || data.fmt === 'compact' || Array.isArray(data.students)) {
+  if (data.fmt === 'compact3' || data.fmt === 'compact2' || data.fmt === 'compact' || Array.isArray(data.students)) {
     const unpacked = unpackStudents(data, CFG.defaultYear);
     if (isAdminMode || unpacked.length > 0 || data.locked === true || (data.config && Object.keys(data.config).length > 0)) {
       STUDENTS = unpacked;
@@ -1648,8 +1741,8 @@ function uploadCompressedImg(e, target, maxDim) {
 
 function setLogoUrl(v) { CFG.logo = v.trim(); syncAssetImages(); onAdminMutate(); refreshUI(); }
 function resetLogo() { CFG.logo = ''; document.getElementById('aLogoUrl').value = ''; syncAssetImages(); onAdminMutate(); refreshUI(); toast('🔄 ഡിഫോൾട്ട് KIM ലോഗോ പുനഃസ്ഥാപിച്ചു'); }
-function setCalligUrl(v) { CFG.calligImg = v.trim(); syncAssetImages(); onAdminMutate(); drawTopperPoster(); }
-function clearCallig() { CFG.calligImg = ''; calligImgObj = null; document.getElementById('aCalUrl').value = ''; onAdminMutate(); drawTopperPoster(); toast('🗑️ കാലിഗ്രഫി ഇമേജ് നീക്കം ചെയ്തു'); }
+function setCalligUrl(v) { CFG.calligImg = v.trim(); syncAssetImages(); onAdminMutate(); drawTopperPoster(); drawAdmTopperPreview(); }
+function clearCallig() { CFG.calligImg = ''; calligImgObj = null; document.getElementById('aCalUrl').value = ''; onAdminMutate(); drawTopperPoster(); drawAdmTopperPreview(); toast('🗑️ കാലിഗ്രഫി ഇമേജ് നീക്കം ചെയ്തു'); }
 function clearCustomQr() { CFG.ann.qrImg = ''; customQrImgObj = null; onAdminMutate(); drawAnnPoster(); toast('🔄 ഓട്ടോ QR കോഡിലേക്ക് മാറ്റി'); }
 
 function uploadStuPhoto(e) {
@@ -1757,11 +1850,70 @@ function selectMadrasa(code) {
   refreshUI();
 }
 
-function switchTab(tab) {
+function pushNavState(st) {
+  if (navSilenced) return;
+  try { history.pushState({ kimNav: true, ...st }, ''); } catch (e) {}
+}
+
+function handlePopState(ev) {
+  navSilenced = true;
+  try {
+    const st = ev && ev.state && ev.state.kimNav ? ev.state : { view: 'public', tab: 'result' };
+    ['loginModal', 'resetModal', 'delYearModal', 'teacherLoginModal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    });
+
+    if (st.view === 'admin' && isAdminAuth) {
+      isTeacherOpen = false;
+      document.getElementById('teacherOverlay').classList.add('hidden');
+      if (!isAdminOpen) {
+        isAdminOpen = true;
+        document.getElementById('adminOverlay').classList.remove('hidden');
+        renderAdmin();
+      }
+      showAdmTab(st.admTab || 1, true);
+      if (st.admTab === 7 && st.fromReport) {
+        admBackToReport = true;
+        document.getElementById('aStuBackBtn')?.classList.remove('hidden');
+      }
+      return;
+    }
+
+    if (st.view === 'teacher' && teacherSession) {
+      if (isAdminOpen) {
+        isAdminOpen = false;
+        document.getElementById('adminOverlay').classList.add('hidden');
+      }
+      openTeacherWorkspace(true);
+      return;
+    }
+
+    // Default: Return to public portal view (never exit the website unexpectedly!)
+    if (isAdminOpen) {
+      isAdminOpen = false;
+      document.getElementById('adminOverlay').classList.add('hidden');
+    }
+    if (isTeacherOpen) {
+      isTeacherOpen = false;
+      document.getElementById('teacherOverlay').classList.add('hidden');
+    }
+    switchTab(st.tab || 'result', true);
+    refreshUI();
+  } finally {
+    navSilenced = false;
+  }
+}
+
+window.addEventListener('popstate', handlePopState);
+
+function switchTab(tab, fromPop = false) {
+  const changed = activeTab !== tab;
   activeTab = tab;
   ['result', 'toppers', 'poster', 'attendance'].forEach(t => {
     document.getElementById('nav-' + t).classList.toggle('active', t === tab);
   });
+  if (!fromPop && changed) pushNavState({ view: 'public', tab });
   applyGates();
 }
 
@@ -1840,6 +1992,8 @@ function refreshUI() {
 
   const pCls = document.getElementById('pClsSel'), prevP = pCls.value;
   pCls.innerHTML = m.classes.map(c => `<option value="${esc(c)}" ${c === prevP ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const pTh = document.getElementById('pThemeSel');
+  if (pTh && !pTh._userPicked && CFG.posterTheme) pTh.value = CFG.posterTheme;
   fillPosterStudents();
 
   applyGates();
@@ -1980,9 +2134,10 @@ function renderGradeCard(stu, m) {
         <div style="font-size:12.5px;color:#a8e69a;font-weight:800">${esc(getExamTitleForYear(s.Year))}</div>
       </div>
 
-      <!-- 2. Center-Aligned Student Details (NO Rank, NO Attendance here) -->
+      <!-- 2. Center-Aligned Student Details (Student Name + S/o or D/o Guardian Name) -->
       <div style="background:#f0f7f4;padding:14px 12px;border-radius:14px;margin-top:12px;border:1.5px solid #c6e6d8;text-align:center">
-        <div style="font-size:20px;font-weight:900;color:#004d40">${esc(s.StudentName)}</div>
+        <div style="font-size:20px;font-weight:900;color:#004d40;line-height:1.25">${esc(s.StudentName)}</div>
+        ${formatGuardianLine(s) ? `<div style="font-size:13.5px;font-weight:800;color:#3e6d62;margin-top:2px">${esc(formatGuardianLine(s))}</div>` : ''}
         <div style="font-size:13.5px;color:#007965;font-weight:900;margin-top:4px">രജിസ്റ്റർ നമ്പർ: ${esc(s.RegNo)} &nbsp;•&nbsp; ക്ലാസ്സ്: ${esc(s.Class)}</div>
       </div>
 
@@ -2127,11 +2282,23 @@ function drawCoverImage(ctx, img, x, y, w, h) {
   else { sh = img.width / br; sy = (img.height - sh) / 2; }
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
+function drawFitText(ctx, text, x, y, maxW, weight = '900', startPx = 30, family = '"Noto Sans Malayalam",sans-serif', minPx = 15) {
+  const str = String(text || '');
+  let px = startPx;
+  ctx.font = `${weight} ${px}px ${family}`;
+  while (px > minPx && ctx.measureText(str).width > maxW) {
+    px -= 1;
+    ctx.font = `${weight} ${px}px ${family}`;
+  }
+  ctx.fillText(str, x, y, maxW);
+}
 
 function buildGradeCardCanvas() {
   const m = getM(), s = currentResult; if (!s) return null;
+  const gLine = formatGuardianLine(s);
+  const gOff = gLine ? 28 : 0;
   const cv = document.createElement('canvas');
-  cv.width = 1080; cv.height = 700 + s.subResults.length * 56;
+  cv.width = 1080; cv.height = 700 + gOff + s.subResults.length * 56;
   const ctx = cv.getContext('2d');
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.strokeStyle = '#007965'; ctx.lineWidth = 6; rRect(ctx, 18, 18, 1044, cv.height - 36, 28); ctx.stroke();
@@ -2143,22 +2310,25 @@ function buildGradeCardCanvas() {
   try { if (logoImgObj) ctx.drawImage(logoImgObj, 494, 50, 92, 92); } catch (e) {}
 
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#ffffff'; ctx.font = '900 34px "Noto Sans Malayalam",sans-serif'; ctx.fillText(m.name, 540, 182);
-  ctx.fillStyle = '#d6f5e3'; ctx.font = '800 22px "Noto Sans Malayalam",sans-serif'; ctx.fillText(placeCode(m), 540, 220);
-  ctx.fillStyle = '#a8e69a'; ctx.font = '700 21px "Noto Sans Malayalam",sans-serif'; ctx.fillText(getExamTitleForYear(s.Year), 540, 254);
+  ctx.fillStyle = '#ffffff'; drawFitText(ctx, m.name, 540, 182, 960, '900', 34);
+  ctx.fillStyle = '#d6f5e3'; drawFitText(ctx, placeCode(m), 540, 220, 960, '800', 22);
+  ctx.fillStyle = '#a8e69a'; drawFitText(ctx, getExamTitleForYear(s.Year), 540, 254, 960, '700', 21);
 
-  // 2. Center-Aligned Student Details (No Rank, No Attendance)
-  rRect(ctx, 40, 298, 1000, 102, 18); ctx.fillStyle = '#f0f7f4'; ctx.fill();
+  // 2. Center-Aligned Student Details (Student Name + S/o or D/o Guardian Name)
+  rRect(ctx, 40, 298, 1000, 102 + gOff, 18); ctx.fillStyle = '#f0f7f4'; ctx.fill();
   ctx.lineWidth = 2; ctx.strokeStyle = '#c6e6d8'; ctx.stroke();
-  ctx.fillStyle = '#004d40'; ctx.font = '900 33px "Noto Sans Malayalam",sans-serif'; ctx.fillText(s.StudentName, 540, 334);
-  ctx.fillStyle = '#007965'; ctx.font = '800 23px "Noto Sans Malayalam",sans-serif'; ctx.fillText(`രജിസ്റ്റർ നമ്പർ: ${s.RegNo}   •   ക്ലാസ്സ്: ${s.Class}`, 540, 374);
+  ctx.fillStyle = '#004d40'; drawFitText(ctx, s.StudentName, 540, 332, 950, '900', 33);
+  if (gLine) {
+    ctx.fillStyle = '#3e6d62'; drawFitText(ctx, gLine, 540, 366, 940, '800', 21);
+  }
+  ctx.fillStyle = '#007965'; drawFitText(ctx, `രജിസ്റ്റർ നമ്പർ: ${s.RegNo}   •   ക്ലാസ്സ്: ${s.Class}`, 540, 374 + gOff, 950, '800', 23);
 
   // 3. PASSED / FAILED Status Badge directly BELOW Student Details
-  drawPill(ctx, 310, 416, 460, 54, 27, s.pass ? '#dcfce7' : '#fee2e2', s.pass ? '#22c55e' : '#ef4444',
+  drawPill(ctx, 310, 416 + gOff, 460, 54, 27, s.pass ? '#dcfce7' : '#fee2e2', s.pass ? '#22c55e' : '#ef4444',
     s.pass ? '✅ PASSED (വിജയിച്ചു)' : '❌ FAILED (പരാജയപ്പെട്ടു)', s.pass ? '#166534' : '#991b1b', '900 24px "Noto Sans Malayalam",sans-serif');
 
   // 4. Subject Marks Table
-  let y = 488;
+  let y = 488 + gOff;
   ctx.fillStyle = '#007965'; rRect(ctx, 40, y, 1000, 52, 12); ctx.fill();
   ctx.fillStyle = '#ffffff'; ctx.font = '900 21px "Noto Sans Malayalam",sans-serif';
   const cx = [70, 134, 650, 800, 945];
@@ -2236,6 +2406,7 @@ function renderTop3(type) {
         <div>
           <div style="font-size:12px;color:#007965;font-weight:900">${medals[i]} • ${esc(s.RegNo)}</div>
           <div style="font-size:15px;font-weight:900">${esc(s.StudentName)}</div>
+          ${formatGuardianLine(s) ? `<div style="font-size:11.5px;color:#3e6d62;font-weight:700">${esc(formatGuardianLine(s))}</div>` : ''}
         </div>
         <div style="text-align:right;font-weight:900;color:#004d40">${type === 'toppers' ? `${s.tot}/${s.max} (${s.pct}%)` : s.attStr}</div>
       </div>`).join('') : `<div style="padding:14px;text-align:center;color:#64748b;font-size:13px">വിവരങ്ങൾ ലഭ്യമല്ല</div>`;
@@ -2246,23 +2417,22 @@ function renderTop3(type) {
 function downloadListPdf(type) {
   const m = getM(), classes = getFilteredClasses(type);
   const cv = document.createElement('canvas');
-  cv.width = 1080; cv.height = 220 + classes.length * 265;
+  cv.width = 1080; cv.height = 250 + classes.length * 285;
   const ctx = cv.getContext('2d');
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
-  ctx.fillStyle = '#004d40'; ctx.fillRect(0, 0, 1080, 154);
-  rRect(ctx, 40, 26, 100, 100, 20); ctx.fillStyle = '#ffffff'; ctx.fill();
-  try { if (logoImgObj) ctx.drawImage(logoImgObj, 46, 32, 88, 88); } catch (e) {}
+  ctx.fillStyle = '#004d40'; ctx.fillRect(0, 0, 1080, 182);
+  rRect(ctx, 36, 36, 108, 108, 22); ctx.fillStyle = '#ffffff'; ctx.fill();
+  try { if (logoImgObj) ctx.drawImage(logoImgObj, 42, 42, 96, 96); } catch (e) {}
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-  ctx.fillStyle = '#a8e69a'; ctx.font = '800 22px "Noto Sans Malayalam",sans-serif';
-  ctx.fillText(`${placeCode(m)}  •  ${getExamTitleForYear(activeYear)}`, 160, 52);
-  ctx.fillStyle = '#ffffff'; ctx.font = '900 32px "Noto Sans Malayalam",sans-serif';
-  ctx.fillText(`${m.name} — ${type === 'toppers' ? 'ടോപ്പേഴ്‌സ് ലിസ്റ്റ്' : 'ഹാജർ പട്ടിക'}`, 160, 104);
+  ctx.fillStyle = '#ffffff'; drawFitText(ctx, m.name, 162, 56, 885, '900', 30);
+  ctx.fillStyle = '#d6f5e3'; drawFitText(ctx, `${placeCode(m)}  •  📅 ${activeYear || ''}`, 162, 98, 885, '800', 20);
+  ctx.fillStyle = '#fde047'; drawFitText(ctx, `${type === 'toppers' ? '🏆 ടോപ്പേഴ്‌സ് ലിസ്റ്റ്' : '📅 ഹാജർ പട്ടിക'}  •  ${getExamTitleForYear(activeYear)}`, 162, 140, 885, '800', 20);
 
-  let y = 186;
+  let y = 212;
   classes.forEach(cls => {
     ctx.fillStyle = '#007965'; rRect(ctx, 40, y, 1000, 48, 12); ctx.fill();
-    ctx.fillStyle = '#ffffff'; ctx.font = '900 24px "Noto Sans Malayalam",sans-serif';
-    ctx.fillText(cls, 65, y + 24); y += 58;
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 23px "Noto Sans Malayalam",sans-serif';
+    ctx.fillText(cls, 65, y + 24); y += 56;
     const b = getYMCBucket(activeYear, m.code, cls);
     const list = b ? (type === 'toppers' ? b.toppersTop3 : b.attTop3) : [];
     if (!list.length) {
@@ -2270,10 +2440,20 @@ function downloadListPdf(type) {
       ctx.fillText('വിവരങ്ങൾ ലഭ്യമല്ല', 65, y + 24); y += 56;
     } else {
       list.forEach((s, i) => {
-        ctx.fillStyle = '#f0f7f4'; rRect(ctx, 40, y, 1000, 52, 10); ctx.fill();
-        ctx.fillStyle = '#06362d'; ctx.font = '800 21px "Noto Sans Malayalam",sans-serif';
-        ctx.fillText(`#${i + 1}  ${s.StudentName} (${s.RegNo})  —  ${type === 'toppers' ? `${s.tot}/${s.max} (${s.pct}%)` : s.attStr}`, 65, y + 26);
-        y += 58;
+        const gLine = formatGuardianLine(s);
+        const rh = gLine ? 62 : 52;
+        ctx.fillStyle = '#f0f7f4'; rRect(ctx, 40, y, 1000, rh, 10); ctx.fill();
+        ctx.fillStyle = '#06362d';
+        drawFitText(ctx, `#${i + 1}  ${s.StudentName} (${s.RegNo})`, 62, y + (gLine ? 22 : 26), 630, '800', 21);
+        if (gLine) {
+          ctx.fillStyle = '#3e6d62';
+          drawFitText(ctx, gLine, 100, y + 46, 590, '700', 15.5);
+        }
+        ctx.textAlign = 'right'; ctx.fillStyle = '#004d40';
+        const scoreTxt = type === 'toppers' ? `${s.tot}/${s.max} (${s.pct}%)` : s.attStr;
+        drawFitText(ctx, scoreTxt, 1018, y + rh / 2, 290, '900', 20);
+        ctx.textAlign = 'left';
+        y += rh + 6;
       });
     }
     y += 18;
@@ -2294,72 +2474,111 @@ function fillPosterStudents() {
     : `<option value="">വിദ്യാർത്ഥികളില്ല</option>`;
 }
 
-function drawTopperPoster() {
-  const cv = document.getElementById('posterCanvas'); if (!cv) return;
-  const ctx = cv.getContext('2d'), m = getM(), reg = document.getElementById('pStuSel').value;
-  const raw = STUDENTS.find(s => s.Year === activeYear && s.MadrasaCode === m.code && s.RegNo === reg) || STUDENTS.find(s => s.Year === activeYear && s.MadrasaCode === m.code);
-  const th = document.getElementById('pThemeSel').value;
+const POSTER_THEMES = {
+  kim:      { bg: ['#004d40', '#007965', '#002b24'], border: '#72b863', brand: '#a8e69a', codeBg: '#72b863', codeCol: '#ffffff', title: '#ffffff', place: '#d6f5e3', exam: '#a8e69a', sub: '#fde047', pillBg: '#fde047', pillBd: '#ffffff', pillCol: '#06362d', photoRing: '#fde047', cardBg: 'rgba(0,25,20,.62)', cardBd: '#72b863', rankBg: '#fde047', rankCol: '#06362d', stuName: '#ffffff', guardian: '#e2f9ee', regCls: '#a8e69a', scoreBg: 'rgba(255,255,255,.12)', scoreBd: '#72b863', scoreCol: '#fde047', callig: '#fde047', footLine: 'rgba(255,255,255,.25)', footCol: '#d6f5e3' },
+  emerald:  { bg: ['#022c22', '#065f46', '#022c22'], border: '#facc15', brand: '#fde047', codeBg: '#ca8a04', codeCol: '#ffffff', title: '#ffffff', place: '#d1fae5', exam: '#6ee7b7', sub: '#fde047', pillBg: '#fde047', pillBd: '#ffffff', pillCol: '#022c22', photoRing: '#facc15', cardBg: 'rgba(2,24,18,.68)', cardBd: '#facc15', rankBg: '#fde047', rankCol: '#022c22', stuName: '#ffffff', guardian: '#d1fae5', regCls: '#a7f3d0', scoreBg: 'rgba(250,204,21,.15)', scoreBd: '#facc15', scoreCol: '#fde047', callig: '#fde047', footLine: 'rgba(250,204,21,.3)', footCol: '#d1fae5' },
+  forest:   { bg: ['#064e3b', '#14532d', '#052e16'], border: '#84cc16', brand: '#bef264', codeBg: '#65a30d', codeCol: '#ffffff', title: '#ffffff', place: '#dcfce7', exam: '#bef264', sub: '#fde047', pillBg: '#fde047', pillBd: '#ffffff', pillCol: '#052e16', photoRing: '#bef264', cardBg: 'rgba(5,32,16,.66)', cardBd: '#84cc16', rankBg: '#bef264', rankCol: '#052e16', stuName: '#ffffff', guardian: '#dcfce7', regCls: '#bef264', scoreBg: 'rgba(132,204,22,.16)', scoreBd: '#84cc16', scoreCol: '#fde047', callig: '#fde047', footLine: 'rgba(190,242,100,.28)', footCol: '#dcfce7' },
+  navy:     { bg: ['#0b1d3a', '#1e3a8a', '#0a162e'], border: '#facc15', brand: '#93c5fd', codeBg: '#2563eb', codeCol: '#ffffff', title: '#ffffff', place: '#dbeafe', exam: '#93c5fd', sub: '#fde047', pillBg: '#facc15', pillBd: '#ffffff', pillCol: '#0b1d3a', photoRing: '#facc15', cardBg: 'rgba(9,20,46,.72)', cardBd: '#60a5fa', rankBg: '#facc15', rankCol: '#0b1d3a', stuName: '#ffffff', guardian: '#dbeafe', regCls: '#93c5fd', scoreBg: 'rgba(59,130,246,.2)', scoreBd: '#60a5fa', scoreCol: '#fde047', callig: '#fde047', footLine: 'rgba(147,197,253,.28)', footCol: '#dbeafe' },
+  maroon:   { bg: ['#450a0a', '#881337', '#3b0716'], border: '#fbbf24', brand: '#fecdd3', codeBg: '#be123c', codeCol: '#ffffff', title: '#ffffff', place: '#ffe4e6', exam: '#fda4af', sub: '#fde047', pillBg: '#fbbf24', pillBd: '#ffffff', pillCol: '#450a0a', photoRing: '#fbbf24', cardBg: 'rgba(55,6,18,.68)', cardBd: '#fbbf24', rankBg: '#fbbf24', rankCol: '#450a0a', stuName: '#ffffff', guardian: '#ffe4e6', regCls: '#fda4af', scoreBg: 'rgba(251,191,36,.16)', scoreBd: '#fbbf24', scoreCol: '#fde047', callig: '#fde047', footLine: 'rgba(253,164,175,.3)', footCol: '#ffe4e6' },
+  purple:   { bg: ['#2e1065', '#581c87', '#1e0b42'], border: '#facc15', brand: '#e9d5ff', codeBg: '#7c3aed', codeCol: '#ffffff', title: '#ffffff', place: '#f3e8ff', exam: '#d8b4fe', sub: '#fde047', pillBg: '#facc15', pillBd: '#ffffff', pillCol: '#2e1065', photoRing: '#facc15', cardBg: 'rgba(30,10,66,.7)', cardBd: '#c084fc', rankBg: '#facc15', rankCol: '#2e1065', stuName: '#ffffff', guardian: '#f3e8ff', regCls: '#d8b4fe', scoreBg: 'rgba(192,132,252,.18)', scoreBd: '#c084fc', scoreCol: '#fde047', callig: '#fde047', footLine: 'rgba(216,180,254,.28)', footCol: '#f3e8ff' },
+  midnight: { bg: ['#0f172a', '#1e293b', '#020617'], border: '#fbbf24', brand: '#fbbf24', codeBg: '#b45309', codeCol: '#ffffff', title: '#ffffff', place: '#e2e8f0', exam: '#cbd5e1', sub: '#fbbf24', pillBg: '#fbbf24', pillBd: '#ffffff', pillCol: '#0f172a', photoRing: '#fbbf24', cardBg: 'rgba(2,6,23,.76)', cardBd: '#fbbf24', rankBg: '#fbbf24', rankCol: '#0f172a', stuName: '#ffffff', guardian: '#e2e8f0', regCls: '#cbd5e1', scoreBg: 'rgba(251,191,36,.15)', scoreBd: '#fbbf24', scoreCol: '#fde047', callig: '#fbbf24', footLine: 'rgba(251,191,36,.3)', footCol: '#e2e8f0' },
+  ivory:    { bg: ['#f8faf5', '#e6f5ec', '#d7efe2'], border: '#00695c', brand: '#004d40', codeBg: '#007965', codeCol: '#ffffff', title: '#004d40', place: '#007965', exam: '#1b5e20', sub: '#b45309', pillBg: '#004d40', pillBd: '#72b863', pillCol: '#fde047', photoRing: '#007965', cardBg: '#004d40', cardBd: '#72b863', rankBg: '#fde047', rankCol: '#06362d', stuName: '#ffffff', guardian: '#d6f5e3', regCls: '#a8e69a', scoreBg: 'rgba(255,255,255,.14)', scoreBd: '#72b863', scoreCol: '#fde047', callig: '#004d40', footLine: 'rgba(0,77,64,.25)', footCol: '#004d40' }
+};
+
+function renderTopperPosterToCanvas(canvasId, themeKey, rawStu, madObj, yrStr) {
+  const cv = document.getElementById(canvasId); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const m = madObj || getM();
+  const pal = POSTER_THEMES[themeKey] || POSTER_THEMES.kim;
 
   const g = ctx.createLinearGradient(0, 0, 1080, 1440);
-  if (th === 'kim') { g.addColorStop(0, '#004d40'); g.addColorStop(0.55, '#007965'); g.addColorStop(1, '#002b24'); }
-  else if (th === 'emerald') { g.addColorStop(0, '#022c22'); g.addColorStop(0.6, '#065f46'); g.addColorStop(1, '#022c22'); }
-  else { g.addColorStop(0, '#064e3b'); g.addColorStop(0.55, '#14532d'); g.addColorStop(1, '#052e16'); }
+  g.addColorStop(0, pal.bg[0]); g.addColorStop(0.55, pal.bg[1]); g.addColorStop(1, pal.bg[2]);
   ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1440);
-  ctx.strokeStyle = '#72b863'; ctx.lineWidth = 8; rRect(ctx, 26, 26, 1028, 1388, 42); ctx.stroke();
+  ctx.strokeStyle = pal.border; ctx.lineWidth = 8; rRect(ctx, 26, 26, 1028, 1388, 42); ctx.stroke();
 
   // Top Bar: Logo + Portal Name & Madrasa Code
   rRect(ctx, 64, 52, 88, 88, 20); ctx.fillStyle = '#ffffff'; ctx.fill();
   try { if (logoImgObj) ctx.drawImage(logoImgObj, 68, 56, 80, 80); } catch (e) {}
-  ctx.fillStyle = '#a8e69a'; ctx.font = '900 30px "Noto Sans Malayalam",sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  ctx.fillText(CFG.portalName || 'KIM Online', 168, 96);
-  drawPill(ctx, 825, 66, 190, 56, 28, '#72b863', '#ffffff', m.code, '#ffffff', '900 25px "Noto Sans Malayalam",sans-serif');
+  ctx.fillStyle = pal.brand; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  drawFitText(ctx, CFG.portalName || 'KIM Online', 168, 96, 620, '900', 30);
+  drawPill(ctx, 815, 66, 200, 56, 28, pal.codeBg, '#ffffff', m.code, pal.codeCol, '900 22px "Noto Sans Malayalam",sans-serif');
 
-  // Center-Aligned Madrasa Name, Place, Exam Title & Headline
+  // Center-Aligned Madrasa Name, Place, Exam Title & Subtext
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#ffffff'; ctx.font = '900 44px "Noto Sans Malayalam",sans-serif'; ctx.fillText(m.name, 540, 200);
-  ctx.fillStyle = '#d6f5e3'; ctx.font = '800 26px "Noto Sans Malayalam",sans-serif'; ctx.fillText(m.place ? `📍 ${m.place}` : '', 540, 246);
-  ctx.fillStyle = '#a8e69a'; ctx.font = '700 24px "Noto Sans Malayalam",sans-serif'; ctx.fillText(getExamTitleForYear(activeYear), 540, 288);
-  ctx.fillStyle = '#fde047'; ctx.font = '800 23px "Noto Sans Malayalam",sans-serif'; ctx.fillText(CFG.posterSubtext || '', 540, 326);
+  ctx.fillStyle = pal.title; drawFitText(ctx, m.name, 540, 198, 940, '900', 44);
+  ctx.fillStyle = pal.place; drawFitText(ctx, m.place ? `📍 ${m.place}` : '', 540, 244, 900, '800', 26);
+  ctx.fillStyle = pal.exam; drawFitText(ctx, getExamTitleForYear(yrStr || activeYear), 540, 286, 920, '700', 24);
+  ctx.fillStyle = pal.sub; drawFitText(ctx, CFG.posterSubtext || '', 540, 324, 920, '800', 23);
 
-  if (!raw) return;
-  const stu = evalStu(raw, m), rank = getRank(raw, m) || 1;
-  drawPill(ctx, 310, 360, 460, 54, 27, '#fde047', '#ffffff', `${stu.Class} — ${CFG.posterHeadline || 'TOPPER'}`, '#06362d', '900 25px "Noto Sans Malayalam",sans-serif');
+  const sampleRaw = rawStu || {
+    Year: yrStr || activeYear, MadrasaCode: m.code, Class: m.classes[0] || 'Class 1',
+    RegNo: '3589', StudentName: 'മാതൃകാ വിദ്യാർത്ഥി', GuardianName: 'അബ്ദുൽ റഷീദ്', Gender: 'B',
+    Sub1: 48, Sub2: 47, Sub3: 49, Sub4: 46, Sub5: 48
+  };
+  const stu = evalStu(sampleRaw, m);
+  const rank = rawStu ? (getRank(rawStu, m) || 1) : 1;
+  const gLine = formatGuardianLine(sampleRaw);
+
+  drawPill(ctx, 290, 356, 500, 54, 27, pal.pillBg, pal.pillBd, `${stu.Class} — ${CFG.posterHeadline || 'TOPPER'}`, pal.pillCol, '900 24px "Noto Sans Malayalam",sans-serif');
 
   // Large Curved-Square Photo Frame with Cover-Crop
-  const px = 350, py = 446, ps = 380;
-  ctx.save(); rRect(ctx, px - 8, py - 8, ps + 16, ps + 16, 56); ctx.fillStyle = '#fde047'; ctx.fill();
+  const px = 355, py = 438, ps = 370;
+  ctx.save(); rRect(ctx, px - 8, py - 8, ps + 16, ps + 16, 56); ctx.fillStyle = pal.photoRing; ctx.fill();
   rRect(ctx, px, py, ps, ps, 48); ctx.clip(); ctx.fillStyle = '#e7f7ef'; ctx.fillRect(px, py, ps, ps);
   if (stuPhotoObj) drawCoverImage(ctx, stuPhotoObj, px, py, ps, ps);
-  else { ctx.fillStyle = '#007965'; ctx.font = '900 140px sans-serif'; ctx.fillText('👨‍🎓', 540, py + ps / 2 + 12); }
+  else { ctx.fillStyle = '#007965'; ctx.font = '900 138px sans-serif'; ctx.fillText('👨‍🎓', 540, py + ps / 2 + 12); }
   ctx.restore();
 
-  // Student Details Card
-  rRect(ctx, 80, 860, 920, 260, 36); ctx.fillStyle = 'rgba(0,25,20,.6)'; ctx.fill();
-  ctx.lineWidth = 2.5; ctx.strokeStyle = '#72b863'; ctx.stroke();
-  drawPill(ctx, 435, 884, 210, 52, 26, '#fde047', null, 'RANK #' + rank, '#06362d', '900 28px "Noto Sans Malayalam",sans-serif');
-  ctx.fillStyle = '#ffffff'; ctx.font = '900 46px "Noto Sans Malayalam",sans-serif'; ctx.fillText(stu.StudentName, 540, 976);
-  ctx.fillStyle = '#a8e69a'; ctx.font = '800 26px "Noto Sans Malayalam",sans-serif'; ctx.fillText(`Reg No: ${stu.RegNo}  •  ${stu.Class}`, 540, 1028);
-  drawPill(ctx, 220, 1060, 640, 48, 24, 'rgba(255,255,255,.12)', '#72b863', `${stu.tot} / ${stu.max}  •  ${stu.pct}% (Grade ${stu.grade})`, '#fde047', '900 24px "Noto Sans Malayalam",sans-serif');
+  // Student Details Card (with proportional S/o or D/o Guardian Name below StudentName!)
+  rRect(ctx, 76, 842, 928, 282, 36); ctx.fillStyle = pal.cardBg; ctx.fill();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = pal.cardBd; ctx.stroke();
+  drawPill(ctx, 435, 862, 210, 48, 24, pal.rankBg, null, 'RANK #' + rank, pal.rankCol, '900 26px "Noto Sans Malayalam",sans-serif');
 
-  // Bottom Calligraphy ('അഭിനന്ദനങ്ങൾ') Scaled 50%–200%
+  ctx.fillStyle = pal.stuName;
+  drawFitText(ctx, stu.StudentName, 540, gLine ? 948 : 962, 860, '900', 44);
+  if (gLine) {
+    ctx.fillStyle = pal.guardian;
+    drawFitText(ctx, gLine, 540, 994, 840, '700', 24);
+  }
+  ctx.fillStyle = pal.regCls;
+  drawFitText(ctx, `Reg No: ${stu.RegNo}  •  ${stu.Class}`, 540, gLine ? 1034 : 1022, 860, '800', 24);
+  drawPill(ctx, 210, 1062, 660, 46, 23, pal.scoreBg, pal.scoreBd, `${stu.tot} / ${stu.max}  •  ${stu.pct}% (Grade ${stu.grade})`, pal.scoreCol, '900 23px "Noto Sans Malayalam",sans-serif');
+
+  // Bottom Calligraphy Scaled 50%–200%
   const sc = (Number(CFG.calligScale) || 100) / 100;
-  ctx.save(); ctx.translate(540, 1238); ctx.scale(sc, sc);
+  ctx.save(); ctx.translate(540, 1242); ctx.scale(sc, sc);
   if (calligImgObj) {
     const ar = calligImgObj.width / Math.max(1, calligImgObj.height);
     const ch = 136, cw = Math.min(480, ch * ar);
     ctx.drawImage(calligImgObj, -cw / 2, -ch / 2, cw, ch);
   } else {
-    ctx.fillStyle = '#fde047'; ctx.font = 'italic 900 70px "Noto Sans Malayalam",serif';
+    ctx.fillStyle = pal.callig; ctx.font = 'italic 900 68px "Noto Sans Malayalam",serif';
     ctx.fillText(CFG.calligText || 'അഭിനന്ദനങ്ങൾ', 0, 0);
   }
   ctx.restore();
 
   // Left & Right Poster Footers
-  ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2;
+  ctx.strokeStyle = pal.footLine; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(70, 1346); ctx.lineTo(1010, 1346); ctx.stroke();
-  ctx.fillStyle = '#d6f5e3'; ctx.font = '700 22px "Noto Sans Malayalam",sans-serif';
+  ctx.fillStyle = pal.footCol; ctx.font = '700 22px "Noto Sans Malayalam",sans-serif';
   ctx.textAlign = 'left'; ctx.fillText(CFG.posterFooterL || '', 80, 1384);
   ctx.textAlign = 'right'; ctx.fillText(CFG.posterFooterR || '', 1000, 1384);
+}
+
+function drawTopperPoster() {
+  const m = getM(), reg = document.getElementById('pStuSel')?.value || '';
+  const raw = STUDENTS.find(s => s.Year === activeYear && s.MadrasaCode === m.code && s.RegNo === reg) ||
+              STUDENTS.find(s => s.Year === activeYear && s.MadrasaCode === m.code) || null;
+  const th = document.getElementById('pThemeSel')?.value || CFG.posterTheme || 'kim';
+  renderTopperPosterToCanvas('posterCanvas', th, raw, m, activeYear);
+}
+
+function drawAdmTopperPreview() {
+  const m = getM();
+  const yr = activeYear || CFG.defaultYear;
+  const raw = STUDENTS.find(s => s.Year === yr && s.MadrasaCode === m.code) || null;
+  const th = document.getElementById('aPTheme')?.value || CFG.posterTheme || 'kim';
+  renderTopperPosterToCanvas('admPosterCanvas', th, raw, m, yr);
 }
 
 /* ==========================================================================
@@ -2564,6 +2783,7 @@ async function openAdminOrLogin() {
   document.getElementById('lUser').value = '';
   document.getElementById('lPass').value = '';
   document.getElementById('loginModal').classList.remove('hidden');
+  pushNavState({ view: 'modal', modal: 'loginModal' });
   document.getElementById('lUser').focus();
 }
 
@@ -2614,15 +2834,20 @@ async function doLogin() {
   }
 }
 
-function openAdmin() {
+function openAdmin(fromPop = false) {
+  const wasOpen = isAdminOpen;
   isAdminOpen = true;
   document.getElementById('adminOverlay').classList.remove('hidden');
   renderAdmin();
   drawAnnPoster();
+  drawAdmTopperPreview();
+  if (!fromPop && !wasOpen) pushNavState({ view: 'admin', admTab: currentAdmTab });
 }
 
 function closeAdmin() {
   isAdminOpen = false;
+  admBackToReport = false;
+  document.getElementById('aStuBackBtn')?.classList.add('hidden');
   document.getElementById('adminOverlay').classList.add('hidden');
   refreshUI();
 }
@@ -2644,14 +2869,26 @@ function doLogout() {
   toast('🔒 സുരക്ഷിതമായി ലോഗൗട്ട് ചെയ്തു');
 }
 
-function showAdmTab(n) {
-  for (let i = 1; i <= 11; i++) {
-    document.getElementById('aPane-' + i).classList.toggle('hidden', i !== n);
-    document.getElementById('aTab-' + i).classList.toggle('active', i === n);
+function showAdmTab(n, fromPop = false) {
+  const changed = currentAdmTab !== n;
+  currentAdmTab = n;
+  for (let i = 1; i <= 12; i++) {
+    const pEl = document.getElementById('aPane-' + i);
+    const tEl = document.getElementById('aTab-' + i);
+    if (pEl) pEl.classList.toggle('hidden', i !== n);
+    if (tEl) tEl.classList.toggle('active', i === n);
+  }
+  if (n !== 7) {
+    admBackToReport = false;
+    document.getElementById('aStuBackBtn')?.classList.add('hidden');
+  }
+  if (!fromPop && changed && isAdminOpen) {
+    pushNavState({ view: 'admin', admTab: n, fromReport: n === 7 && admBackToReport });
   }
   if (n === 3) drawAnnPoster();
   if (n === 10) renderAdmReport();
   if (n === 11) renderAdmTeacherPortalTab();
+  if (n === 12) drawAdmTopperPreview();
 }
 
 function setVis(k, v) { CFG.visibility[k] = !!v; onAdminMutate(); updVisUI(); toast(`${TAB_TITLES[k]} ${v ? '✅ ഓൺ' : '⛔ ഓഫ്'}`); }
@@ -2685,6 +2922,8 @@ function renderAdmin() {
   document.getElementById('aPortal').value = CFG.portalName || '';
   document.getElementById('aExam').value = CFG.examTitle || '';
   document.getElementById('aWebFoot').value = CFG.webFooter || '';
+  const aPt = document.getElementById('aPTheme');
+  if (aPt) aPt.value = CFG.posterTheme || 'kim';
   document.getElementById('aPHead').value = CFG.posterHeadline || '';
   document.getElementById('aPSub').value = CFG.posterSubtext || '';
   document.getElementById('aFootL').value = CFG.posterFooterL || '';
@@ -2945,10 +3184,31 @@ function renderAdmStuTbl() {
   const yr = (ySel && ySel.value) || activeYear || CFG.defaultYear;
   const m = getM(document.getElementById('aStuMad').value), cls = document.getElementById('aStuCls').value || m.classes[0];
   const subs = getSubs(m, cls);
-  const rows = STUDENTS.map((st, idx) => {
-    if (st.Year !== yr || st.MadrasaCode !== m.code || st.Class !== cls) return '';
+  const colSpan = subs.length + 8;
+
+  const entries = [];
+  STUDENTS.forEach((st, idx) => {
+    if (st.Year === yr && st.MadrasaCode === m.code && st.Class === cls) entries.push({ st, idx });
+  });
+  entries.sort((a, b) => sortStudentsByRoll(a.st, b.st));
+
+  const boysCnt = entries.filter(e => normalizeGender(e.st.Gender) === 'B').length;
+  const girlsCnt = entries.filter(e => normalizeGender(e.st.Gender) === 'G').length;
+  const otherCnt = entries.length - boysCnt - girlsCnt;
+  const showGroups = (boysCnt > 0 && girlsCnt > 0) || ((boysCnt > 0 || girlsCnt > 0) && otherCnt > 0);
+
+  let lastGrp = null;
+  const rows = entries.map(({ st, idx }) => {
     const gVal = normalizeGender(st.Gender);
-    return `<tr>
+    const grp = gVal || 'U';
+    let grpHdr = '';
+    if (showGroups && grp !== lastGrp) {
+      lastGrp = grp;
+      if (grp === 'B') grpHdr = `<tr style="background:#eff6ff"><td colspan="${colSpan}" style="color:#1e3a8a;font-weight:900;font-size:12px;padding:6px 10px">👦 ആൺകുട്ടികൾ — ആകെ ${boysCnt} (Roll 1–${boysCnt})</td></tr>`;
+      else if (grp === 'G') grpHdr = `<tr style="background:#fdf2f8"><td colspan="${colSpan}" style="color:#831843;font-weight:900;font-size:12px;padding:6px 10px">👧 പെൺകുട്ടികൾ — ആകെ ${girlsCnt} (Roll 1–${girlsCnt})</td></tr>`;
+      else grpHdr = `<tr style="background:#f1f5f9"><td colspan="${colSpan}" style="color:#475569;font-weight:900;font-size:12px;padding:6px 10px">⚪ Gender (B/G) നൽകാത്തവർ — ആകെ ${otherCnt}</td></tr>`;
+    }
+    return grpHdr + `<tr>
       <td><input class="inp" style="width:52px;margin:0;text-align:center" placeholder="-" value="${esc(st.RollNo || '')}" onchange="updStu(${idx},'RollNo',normalizeRollNo(this.value))"></td>
       <td><select class="inp" style="width:68px;margin:0;padding:7px 4px" onchange="updStu(${idx},'Gender',normalizeGender(this.value))">
         <option value="" ${gVal === '' ? 'selected' : ''}>—</option>
@@ -2956,7 +3216,8 @@ function renderAdmStuTbl() {
         <option value="G" ${gVal === 'G' ? 'selected' : ''}>👧 G</option>
       </select></td>
       <td><input class="inp" style="width:82px;margin:0" value="${esc(st.RegNo)}" onchange="updStu(${idx},'RegNo',this.value.trim())"></td>
-      <td><input class="inp" style="width:150px;margin:0" value="${esc(st.StudentName)}" onchange="updStu(${idx},'StudentName',this.value.trim())"></td>
+      <td><input class="inp" style="width:148px;margin:0" value="${esc(st.StudentName)}" onchange="updStu(${idx},'StudentName',this.value.trim())"></td>
+      <td><input class="inp" style="width:142px;margin:0" placeholder="രക്ഷിതാവിന്റെ പേര്" value="${esc(st.GuardianName || '')}" onchange="updStu(${idx},'GuardianName',this.value.trim())"></td>
       <td><input type="number" class="inp" style="width:62px;margin:0" placeholder="-" value="${st.WorkingDays === '' || st.WorkingDays === undefined || st.WorkingDays === null ? '' : st.WorkingDays}" onchange="updStu(${idx},'WorkingDays',normalizeOptionalNum(this.value))"></td>
       <td><input type="number" class="inp" style="width:62px;margin:0" placeholder="-" value="${st.DaysAttended === '' || st.DaysAttended === undefined || st.DaysAttended === null ? '' : st.DaysAttended}" onchange="updStu(${idx},'DaysAttended',normalizeOptionalNum(this.value))"></td>
       ${subs.map(sub => `<td><input type="text" class="inp" style="width:56px;margin:0;text-align:center;text-transform:uppercase" placeholder="0 / A" value="${st[sub.key] === '' || st[sub.key] === undefined ? '' : esc(st[sub.key])}" onchange="updStuMark(${idx},'${sub.key}',this)"></td>`).join('')}
@@ -2964,8 +3225,8 @@ function renderAdmStuTbl() {
     </tr>`;
   }).join('');
   document.getElementById('aStuTbl').innerHTML = `
-    <thead><tr><th>Roll</th><th>B/G</th><th>RegNo</th><th>പേര്</th><th>പ്രവൃത്തി</th><th>ഹാജർ</th>${subs.map(s => `<th>${esc(s.name)}</th>`).join('')}<th>Del</th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="${subs.length + 7}" style="text-align:center">ഈ ക്ലാസ്സിൽ വിദ്യാർത്ഥികളില്ല</td></tr>`}</tbody>`;
+    <thead><tr><th>Roll</th><th>B/G</th><th>RegNo</th><th>പേര്</th><th>രക്ഷിതാവ്</th><th>പ്രവൃത്തി</th><th>ഹാജർ</th>${subs.map(s => `<th>${esc(s.name)}</th>`).join('')}<th>Del</th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="${colSpan}" style="text-align:center">ഈ ക്ലാസ്സിൽ വിദ്യാർത്ഥികളില്ല</td></tr>`}</tbody>`;
 }
 
 function autoNumberClassRolls() {
@@ -2977,17 +3238,14 @@ function autoNumberClassRolls() {
     if (st.Year === yr && st.MadrasaCode === m.code && st.Class === cls) indices.push(idx);
   });
   if (!indices.length) return toast('⚠️ ഈ ക്ലാസ്സിൽ വിദ്യാർത്ഥികളില്ല');
-  const gRank = g => g === 'B' ? 0 : g === 'G' ? 1 : 2;
-  indices.sort((ia, ib) => {
-    const a = STUDENTS[ia], b = STUDENTS[ib];
-    const gr = gRank(normalizeGender(a.Gender)) - gRank(normalizeGender(b.Gender));
-    if (gr !== 0) return gr;
-    return String(a.RegNo || '').localeCompare(String(b.RegNo || ''), undefined, { numeric: true });
-  });
-  indices.forEach((idx, i) => { STUDENTS[idx].RollNo = String(i + 1); });
+  const res = assignSeparateGenderRolls(indices);
   onAdminMutate();
   renderAdmStuTbl();
-  toast(`🔢 ${cls}: ${indices.length} കുട്ടികൾക്കും RollNo (1–${indices.length}) നൽകി!`);
+  const parts = [];
+  if (res.boysCount) parts.push(`👦 ആൺ (1–${res.boysCount})`);
+  if (res.girlsCount) parts.push(`👧 പെൺ (1–${res.girlsCount})`);
+  if (res.otherCount) parts.push(`⚪ B/G നൽകാത്തവർ (1–${res.otherCount})`);
+  toast(`🔢 ${cls}: ${parts.join(', ')} വെവ്വേറെ RollNo നൽകി!`);
 }
 
 
@@ -3253,6 +3511,7 @@ function executePromotion() {
       Class: destCls,
       RegNo: r.st.RegNo,
       StudentName: r.st.StudentName,
+      GuardianName: r.st.GuardianName || '',
       WorkingDays: '',
       DaysAttended: '',
       Gender: normalizeGender(r.st.Gender),
@@ -3271,22 +3530,15 @@ function executePromotion() {
     return toast('ℹ️ പുതുതായി ചേർക്കാൻ വിദ്യാർത്ഥികളൊന്നുമില്ല.');
   }
 
-  // Auto-number RollNo (Boys first, then Girls) for destination classes if requested
+  // Auto-number RollNo separately for Boys (1..N) and Girls (1..M) per destination class
   if (autoRoll) {
-    const gRank = g => g === 'B' ? 0 : g === 'G' ? 1 : 2;
     touchedBuckets.forEach(bk => {
       const [dm, dc] = bk.split('|');
       const idxs = [];
       STUDENTS.forEach((st, i) => {
         if (st.Year === toY && st.MadrasaCode === dm && st.Class === dc) idxs.push(i);
       });
-      idxs.sort((ia, ib) => {
-        const a = STUDENTS[ia], b = STUDENTS[ib];
-        const gr = gRank(normalizeGender(a.Gender)) - gRank(normalizeGender(b.Gender));
-        if (gr !== 0) return gr;
-        return String(a.RegNo || '').localeCompare(String(b.RegNo || ''), undefined, { numeric: true });
-      });
-      idxs.forEach((idx, i) => { STUDENTS[idx].RollNo = String(i + 1); });
+      assignSeparateGenderRolls(idxs);
     });
   }
 
@@ -3309,6 +3561,7 @@ function getAdmReportScope() {
 
 function getAdmReportRows(yr, madCode, clsFilter, genderFilter = 'ALL') {
   const madMap = new Map(CFG.madrasas.map(m => [m.code, m]));
+  const madOrder = new Map(CFG.madrasas.map((m, idx) => [m.code, idx]));
   return STUDENTS
     .filter(st =>
       st.Year === yr &&
@@ -3318,9 +3571,25 @@ function getAdmReportRows(yr, madCode, clsFilter, genderFilter = 'ALL') {
     )
     .map(st => {
       const m = madMap.get(st.MadrasaCode) || CFG.madrasas[0];
-      return { ...evalStu(st, m), Gender: normalizeGender(st.Gender), RollNo: normalizeRollNo(st.RollNo), _madName: m ? m.name : st.MadrasaCode, _rank: getRank(st, m) };
+      const clsIdx = m && Array.isArray(m.classes) ? m.classes.indexOf(st.Class) : -1;
+      return {
+        ...evalStu(st, m),
+        Gender: normalizeGender(st.Gender),
+        RollNo: normalizeRollNo(st.RollNo),
+        _madName: m ? m.name : st.MadrasaCode,
+        _madOrd: madOrder.has(st.MadrasaCode) ? madOrder.get(st.MadrasaCode) : 999,
+        _clsOrd: clsIdx >= 0 ? clsIdx : 999,
+        _rank: getRank(st, m)
+      };
     })
-    .sort(sortStudentsByRoll);
+    .sort((a, b) => {
+      if (madCode === 'ALL' && a._madOrd !== b._madOrd) return a._madOrd - b._madOrd;
+      if (clsFilter === 'ALL') {
+        if (a._clsOrd !== b._clsOrd) return a._clsOrd - b._clsOrd;
+        if (a.Class !== b.Class) return String(a.Class).localeCompare(String(b.Class), undefined, { numeric: true });
+      }
+      return sortStudentsByRoll(a, b);
+    });
 }
 
 function renderAdmReport() {
@@ -3406,6 +3675,7 @@ function renderAdmReportTable() {
     rows = rows.filter(r =>
       r.RegNo.toUpperCase().includes(q) ||
       r.StudentName.toUpperCase().includes(q) ||
+      String(r.GuardianName || '').toUpperCase().includes(q) ||
       r.Class.toUpperCase().includes(q) ||
       String(r.RollNo || '').toUpperCase().includes(q)
     );
@@ -3418,23 +3688,38 @@ function renderAdmReportTable() {
   const editBtn = document.getElementById('aRepEditBtn');
   if (editBtn) editBtn.classList.toggle('hidden', madCode === 'ALL' || repActiveCls === 'ALL');
 
+  const repCols = 8 + (showMad ? 1 : 0) + (showCls ? 1 : 0);
+  const bCntR = rows.filter(r => r.Gender === 'B').length;
+  const gCntR = rows.filter(r => r.Gender === 'G').length;
+  const uCntR = rows.length - bCntR - gCntR;
+  const showGenderDivs = !showCls && gFilter === 'ALL' && ((bCntR > 0 && gCntR > 0) || ((bCntR > 0 || gCntR > 0) && uCntR > 0));
+  let prevGrpR = null;
+
   const tbody = rows.length ? rows.map((r, i) => {
     const hasAbs = r.subResults.some(x => x.isAbsent);
     const stLbl = r.pass ? '✅ Pass' : (hasAbs ? '⚠️ Absent/Fail' : '❌ Fail');
     const gBadge = r.Gender === 'B' ? '👦 B' : r.Gender === 'G' ? '👧 G' : '—';
-    return `<tr>
+    const curGrp = r.Gender || 'U';
+    let divRow = '';
+    if (showGenderDivs && curGrp !== prevGrpR) {
+      prevGrpR = curGrp;
+      if (curGrp === 'B') divRow = `<tr style="background:#eff6ff"><td colspan="${repCols}" style="color:#1e3a8a;font-weight:900;font-size:12px;padding:6px 10px">👦 ആൺകുട്ടികൾ — ആകെ ${bCntR} (Roll 1–${bCntR})</td></tr>`;
+      else if (curGrp === 'G') divRow = `<tr style="background:#fdf2f8"><td colspan="${repCols}" style="color:#831843;font-weight:900;font-size:12px;padding:6px 10px">👧 പെൺകുട്ടികൾ — ആകെ ${gCntR} (Roll 1–${gCntR})</td></tr>`;
+      else divRow = `<tr style="background:#f1f5f9"><td colspan="${repCols}" style="color:#475569;font-weight:900;font-size:12px;padding:6px 10px">⚪ Gender (B/G) നൽകാത്തവർ — ആകെ ${uCntR}</td></tr>`;
+    }
+    return divRow + `<tr>
       <td>${i + 1}</td>
       <td style="text-align:center;font-weight:900;color:#004d40">${esc(r.RollNo || '—')}</td>
       <td style="text-align:center;white-space:nowrap">${gBadge}</td>
       <td style="white-space:nowrap">${esc(r.RegNo)}</td>
-      <td>${esc(r.StudentName)}</td>
+      <td><div>${esc(r.StudentName)}</div>${formatGuardianLine(r) ? `<div style="font-size:11px;color:#3e6d62;font-weight:700">${esc(formatGuardianLine(r))}</div>` : ''}</td>
       ${showMad ? `<td style="white-space:nowrap">${esc(r.MadrasaCode)}</td>` : ''}
       ${showCls ? `<td style="white-space:nowrap">${esc(r.Class)}</td>` : ''}
       <td style="text-align:center;white-space:nowrap">${r.tot} / ${r.max}</td>
       <td style="text-align:center;white-space:nowrap;font-weight:900;color:${r.pass ? '#007965' : '#dc2626'}">${stLbl}</td>
       <td style="text-align:center;white-space:nowrap">${esc(r.attStr)}</td>
     </tr>`;
-  }).join('') : `<tr><td colspan="${8 + (showMad ? 1 : 0) + (showCls ? 1 : 0)}" style="text-align:center;color:#64748b;padding:16px">വിദ്യാർത്ഥികളൊന്നും ലഭ്യമല്ല</td></tr>`;
+  }).join('') : `<tr><td colspan="${repCols}" style="text-align:center;color:#64748b;padding:16px">വിദ്യാർത്ഥികളൊന്നും ലഭ്യമല്ല</td></tr>`;
 
   document.getElementById('aRepTbl').innerHTML = `
     <thead><tr>
@@ -3449,7 +3734,9 @@ function renderAdmReportTable() {
 function jumpFromReportToEdit() {
   const { yr, madCode } = getAdmReportScope();
   if (madCode === 'ALL' || repActiveCls === 'ALL') return;
+  admBackToReport = true;
   showAdmTab(7);
+  document.getElementById('aStuBackBtn')?.classList.remove('hidden');
   const ySel = document.getElementById('aStuYear');
   const mSel = document.getElementById('aStuMad');
   const cSel = document.getElementById('aStuCls');
@@ -3459,14 +3746,26 @@ function jumpFromReportToEdit() {
   if (cSel) { cSel.value = repActiveCls; renderAdmStuTbl(); }
 }
 
+function backToClassReport() {
+  admBackToReport = false;
+  document.getElementById('aStuBackBtn')?.classList.add('hidden');
+  showAdmTab(10);
+}
+
 function downloadClassSummaryPdf() {
   const { yr, madCode } = getAdmReportScope();
   const branches = madCode === 'ALL' ? CFG.madrasas : [getM(madCode)];
-  const summaryRows = [];
+
+  const items = [];
+  let grandBoys = 0, grandGirls = 0, grandTotal = 0, grandPass = 0;
+
   branches.forEach(m => {
     const mRows = getAdmReportRows(yr, m.code, 'ALL', 'ALL');
     const clsList = [...m.classes];
     mRows.forEach(r => { if (r.Class && !clsList.includes(r.Class)) clsList.push(r.Class); });
+
+    const branchClsRows = [];
+    let mb = 0, mg = 0, mt = 0, mp = 0;
     clsList.forEach(c => {
       const sub = mRows.filter(r => r.Class === c);
       if (!sub.length && madCode === 'ALL') return;
@@ -3474,44 +3773,62 @@ function downloadClassSummaryPdf() {
       const g = sub.filter(r => r.Gender === 'G').length;
       const p = sub.filter(r => r.pass).length;
       const f = sub.length - p;
-      summaryRows.push({ mad: `${m.code} (${m.shortName || m.name})`, cls: c, boys: b, girls: g, total: sub.length, pass: p, fail: f });
+      mb += b; mg += g; mt += sub.length; mp += p;
+      branchClsRows.push({ type: 'cls', cls: c, boys: b, girls: g, total: sub.length, pass: p, fail: f });
     });
-  });
-  if (!summaryRows.length) return toast('⚠️ ഡൗൺലോഡ് ചെയ്യാൻ വിവരങ്ങളില്ല!');
 
-  const grandBoys = summaryRows.reduce((a, r) => a + r.boys, 0);
-  const grandGirls = summaryRows.reduce((a, r) => a + r.girls, 0);
-  const grandTotal = summaryRows.reduce((a, r) => a + r.total, 0);
-  const grandPass = summaryRows.reduce((a, r) => a + r.pass, 0);
+    if (!branchClsRows.length && madCode === 'ALL') return;
+    grandBoys += mb; grandGirls += mg; grandTotal += mt; grandPass += mp;
+
+    if (madCode === 'ALL') {
+      items.push({ type: 'mad', name: m.name, meta: placeCode(m) });
+    }
+    branchClsRows.forEach((cr, idx) => items.push({ ...cr, sl: idx + 1 }));
+    if (madCode === 'ALL' && branches.length > 1) {
+      items.push({ type: 'sub', label: `${m.shortName || m.name} (${m.code}) — ആകെ`, boys: mb, girls: mg, total: mt, pass: mp, fail: mt - mp });
+    }
+  });
+
+  if (!items.length) return toast('⚠️ ഡൗൺലോഡ് ചെയ്യാൻ വിവരങ്ങളില്ല!');
   const grandFail = grandTotal - grandPass;
 
-  const PER_PAGE = 22;
+  const PER_PAGE = 21;
   const pages = [];
-  const totalPages = Math.max(1, Math.ceil(summaryRows.length / PER_PAGE));
-  const titleMad = madCode === 'ALL' ? 'എല്ലാ മദ്റസകളും' : getM(madCode).name;
+  const totalPages = Math.max(1, Math.ceil(items.length / PER_PAGE));
+  const singleMad = madCode === 'ALL' ? null : getM(madCode);
 
   for (let pg = 0; pg < totalPages; pg++) {
-    const slice = summaryRows.slice(pg * PER_PAGE, (pg + 1) * PER_PAGE);
+    const slice = items.slice(pg * PER_PAGE, (pg + 1) * PER_PAGE);
     const cv = document.createElement('canvas');
     cv.width = 1080; cv.height = 1528;
     const ctx = cv.getContext('2d');
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1080, 1528);
-    ctx.fillStyle = '#004d40'; ctx.fillRect(0, 0, 1080, 150);
-    rRect(ctx, 36, 25, 100, 100, 20); ctx.fillStyle = '#ffffff'; ctx.fill();
-    try { if (logoImgObj) ctx.drawImage(logoImgObj, 42, 31, 88, 88); } catch (e) {}
+
+    // Tall 3-Line Auto-Fit Header with Madrasa Full Name, Place + RegNo, Year & Report Title (Zero Clipping!)
+    const gHdr = ctx.createLinearGradient(0, 0, 1080, 184);
+    gHdr.addColorStop(0, '#003d33'); gHdr.addColorStop(1, '#00695c');
+    ctx.fillStyle = gHdr; ctx.fillRect(0, 0, 1080, 184);
+    ctx.fillStyle = '#72b863'; ctx.fillRect(0, 180, 1080, 5);
+    rRect(ctx, 36, 36, 108, 108, 22); ctx.fillStyle = '#ffffff'; ctx.fill();
+    try { if (logoImgObj) ctx.drawImage(logoImgObj, 42, 42, 96, 96); } catch (e) {}
 
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-    ctx.fillStyle = '#a8e69a'; ctx.font = '800 21px "Noto Sans Malayalam",sans-serif';
-    ctx.fillText(`📅 ${yr}  •  ${getExamTitleForYear(yr)}`, 156, 52);
-    ctx.fillStyle = '#ffffff'; ctx.font = '900 29px "Noto Sans Malayalam",sans-serif';
-    ctx.fillText(`${titleMad} — ക്ലാസ്സ് സമ്മറി (ആൺ / പെൺ)`, 156, 102);
+    const hdrLine1 = singleMad ? singleMad.name : `${CFG.portalName || 'KIM Online'} — എല്ലാ മദ്റസകളും`;
+    const hdrLine2 = singleMad
+      ? `${placeCode(singleMad)}   •   📅 ${yr}`
+      : `🕌 ആകെ ${branches.length} മദ്റസകൾ   •   📅 ${yr}`;
+    const hdrLine3 = `📊 ക്ലാസ്സ് സമ്മറി (ആൺ / പെൺ / ആകെ)  •  ${getExamTitleForYear(yr)}`;
 
-    let y = 178;
+    ctx.fillStyle = '#ffffff'; drawFitText(ctx, hdrLine1, 162, 56, 882, '900', 30);
+    ctx.fillStyle = '#d6f5e3'; drawFitText(ctx, hdrLine2, 162, 100, 882, '800', 20);
+    ctx.fillStyle = '#fde047'; drawFitText(ctx, hdrLine3, 162, 142, 882, '800', 19.5);
+
+    let y = 206;
     ctx.fillStyle = '#007965'; rRect(ctx, 36, y, 1008, 48, 10); ctx.fill();
     ctx.fillStyle = '#ffffff'; ctx.font = '900 19px "Noto Sans Malayalam",sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('#', 52, y + 24);
-    ctx.fillText(madCode === 'ALL' ? 'മദ്റസ / ക്ലാസ്സ്' : 'ക്ലാസ്സ്', 98, y + 24);
+    ctx.fillText('ക്ലാസ്സ്', 102, y + 24);
     ctx.textAlign = 'center';
     ctx.fillText('ആൺ', 565, y + 24);
     ctx.fillText('പെൺ', 665, y + 24);
@@ -3521,22 +3838,38 @@ function downloadClassSummaryPdf() {
     y += 52;
 
     slice.forEach((r, idx) => {
-      const gIdx = pg * PER_PAGE + idx + 1;
-      ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f0f7f4';
-      ctx.fillRect(36, y, 1008, 52);
-      ctx.fillStyle = '#06362d'; ctx.font = '700 19px "Noto Sans Malayalam",sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(String(gIdx), 52, y + 26);
-      const lbl = madCode === 'ALL' ? `${r.mad} — ${r.cls}` : r.cls;
-      ctx.fillText(lbl.slice(0, 32), 98, y + 26);
-      ctx.textAlign = 'center';
-      ctx.font = '900 20px "Noto Sans Malayalam",sans-serif';
-      ctx.fillStyle = '#1d4ed8'; ctx.fillText(String(r.boys), 565, y + 26);
-      ctx.fillStyle = '#be185d'; ctx.fillText(String(r.girls), 665, y + 26);
-      ctx.fillStyle = '#004d40'; ctx.fillText(String(r.total), 765, y + 26);
-      ctx.fillStyle = '#007965'; ctx.fillText(String(r.pass), 875, y + 26);
-      ctx.fillStyle = '#dc2626'; ctx.fillText(String(r.fail), 985, y + 26);
-      y += 52;
+      if (r.type === 'mad') {
+        ctx.fillStyle = '#004d40'; rRect(ctx, 36, y + 3, 1008, 46, 8); ctx.fill();
+        ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
+        drawFitText(ctx, `🕌 ${r.name}   •   ${r.meta}`, 52, y + 26, 976, '900', 19);
+        y += 52;
+      } else if (r.type === 'sub') {
+        ctx.fillStyle = '#e6f7ef'; ctx.fillRect(36, y, 1008, 48);
+        ctx.textAlign = 'left'; ctx.fillStyle = '#004d40';
+        drawFitText(ctx, r.label, 52, y + 24, 465, '900', 17.5);
+        ctx.textAlign = 'center'; ctx.font = '900 19px "Noto Sans Malayalam",sans-serif';
+        ctx.fillStyle = '#1d4ed8'; ctx.fillText(String(r.boys), 565, y + 24);
+        ctx.fillStyle = '#be185d'; ctx.fillText(String(r.girls), 665, y + 24);
+        ctx.fillStyle = '#004d40'; ctx.fillText(String(r.total), 765, y + 24);
+        ctx.fillStyle = '#007965'; ctx.fillText(String(r.pass), 875, y + 24);
+        ctx.fillStyle = '#dc2626'; ctx.fillText(String(r.fail), 985, y + 24);
+        y += 52;
+      } else {
+        ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f0f7f4';
+        ctx.fillRect(36, y, 1008, 50);
+        ctx.fillStyle = '#06362d'; ctx.font = '700 19px "Noto Sans Malayalam",sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(String(r.sl), 52, y + 25);
+        drawFitText(ctx, r.cls, 102, y + 25, 420, '800', 19);
+        ctx.textAlign = 'center';
+        ctx.font = '900 20px "Noto Sans Malayalam",sans-serif';
+        ctx.fillStyle = '#1d4ed8'; ctx.fillText(String(r.boys), 565, y + 25);
+        ctx.fillStyle = '#be185d'; ctx.fillText(String(r.girls), 665, y + 25);
+        ctx.fillStyle = '#004d40'; ctx.fillText(String(r.total), 765, y + 25);
+        ctx.fillStyle = '#007965'; ctx.fillText(String(r.pass), 875, y + 25);
+        ctx.fillStyle = '#dc2626'; ctx.fillText(String(r.fail), 985, y + 25);
+        y += 50;
+      }
     });
 
     if (pg === totalPages - 1) {
@@ -3553,8 +3886,8 @@ function downloadClassSummaryPdf() {
     }
 
     ctx.fillStyle = '#64748b'; ctx.font = '700 18px "Noto Sans Malayalam",sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(`Page ${pg + 1} / ${totalPages}`, 1040, 1495);
+    ctx.textAlign = 'center';
+    ctx.fillText(`Page ${pg + 1} / ${totalPages}`, 540, 1495);
     pages.push(cv);
   }
   canvasesToPdf(pages, `KIM_Class_Summary_${yr}_${madCode.replace(/\s+/g, '_')}.pdf`);
@@ -3569,82 +3902,122 @@ function downloadStudentListPdf() {
     rows = rows.filter(r =>
       r.RegNo.toUpperCase().includes(q) ||
       r.StudentName.toUpperCase().includes(q) ||
+      String(r.GuardianName || '').toUpperCase().includes(q) ||
       r.Class.toUpperCase().includes(q) ||
       String(r.RollNo || '').toUpperCase().includes(q)
     );
   }
   if (!rows.length) return toast('⚠️ ഡൗൺലോഡ് ചെയ്യാൻ വിദ്യാർത്ഥികളില്ല!');
 
-  const PER_PAGE = 24;
-  const totalPages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
-  const pages = [];
-  const titleMad = madCode === 'ALL' ? 'എല്ലാ മദ്റസകളും' : `${getM(madCode).name} (${madCode})`;
+  const singleMad = madCode === 'ALL' ? null : getM(madCode);
   const titleCls = repActiveCls === 'ALL' ? 'എല്ലാ ക്ലാസ്സുകളും' : repActiveCls;
   const gSub = gFilter === 'B' ? ' • ആൺകുട്ടികൾ' : gFilter === 'G' ? ' • പെൺകുട്ടികൾ' : '';
   const bCnt = rows.filter(r => r.Gender === 'B').length;
   const gCnt = rows.filter(r => r.Gender === 'G').length;
+  const uCnt = rows.length - bCnt - gCnt;
+
+  const pdfItems = [];
+  const addSectionBars = repActiveCls !== 'ALL' && gFilter === 'ALL' && ((bCnt > 0 && gCnt > 0) || ((bCnt > 0 || gCnt > 0) && uCnt > 0));
+  let lastG = null;
+  const grpSeq = { B: 0, G: 0, U: 0 };
+  rows.forEach(r => {
+    const gk = r.Gender || 'U';
+    grpSeq[gk]++;
+    if (addSectionBars && gk !== lastG) {
+      lastG = gk;
+      if (gk === 'B') pdfItems.push({ _hdr: true, bg: '#dbeafe', fg: '#1e3a8a', text: `👦 ആൺകുട്ടികൾ — ആകെ ${bCnt} (Roll 1–${bCnt})` });
+      else if (gk === 'G') pdfItems.push({ _hdr: true, bg: '#fce7f3', fg: '#831843', text: `👧 പെൺകുട്ടികൾ — ആകെ ${gCnt} (Roll 1–${gCnt})` });
+      else pdfItems.push({ _hdr: true, bg: '#e2e8f0', fg: '#334155', text: `⚪ Gender (B/G) നൽകാത്തവർ — ആകെ ${uCnt}` });
+    }
+    pdfItems.push({ ...r, _grpSeq: grpSeq[gk] });
+  });
+
+  const PER_PAGE = 21;
+  const totalPages = Math.max(1, Math.ceil(pdfItems.length / PER_PAGE));
+  const pages = [];
 
   for (let pg = 0; pg < totalPages; pg++) {
-    const slice = rows.slice(pg * PER_PAGE, (pg + 1) * PER_PAGE);
+    const slice = pdfItems.slice(pg * PER_PAGE, (pg + 1) * PER_PAGE);
     const cv = document.createElement('canvas');
     cv.width = 1080; cv.height = 1528;
     const ctx = cv.getContext('2d');
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1080, 1528);
-    ctx.fillStyle = '#004d40'; ctx.fillRect(0, 0, 1080, 150);
-    rRect(ctx, 36, 25, 100, 100, 20); ctx.fillStyle = '#ffffff'; ctx.fill();
-    try { if (logoImgObj) ctx.drawImage(logoImgObj, 42, 31, 88, 88); } catch (e) {}
+
+    const gHdr = ctx.createLinearGradient(0, 0, 1080, 184);
+    gHdr.addColorStop(0, '#003d33'); gHdr.addColorStop(1, '#00695c');
+    ctx.fillStyle = gHdr; ctx.fillRect(0, 0, 1080, 184);
+    ctx.fillStyle = '#72b863'; ctx.fillRect(0, 180, 1080, 5);
+    rRect(ctx, 36, 36, 108, 108, 22); ctx.fillStyle = '#ffffff'; ctx.fill();
+    try { if (logoImgObj) ctx.drawImage(logoImgObj, 42, 42, 96, 96); } catch (e) {}
 
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-    ctx.fillStyle = '#a8e69a'; ctx.font = '800 19px "Noto Sans Malayalam",sans-serif';
-    ctx.fillText(`📅 ${yr}  •  ${titleMad}  •  ആകെ ${rows.length} (ആൺ: ${bCnt}, പെൺ: ${gCnt})`, 156, 52);
-    ctx.fillStyle = '#ffffff'; ctx.font = '900 29px "Noto Sans Malayalam",sans-serif';
-    ctx.fillText(`${titleCls}${gSub} — വിദ്യാർത്ഥികളുടെ ലിസ്റ്റ്`, 156, 102);
+    const line1 = singleMad ? singleMad.name : `${CFG.portalName || 'KIM Online'} — എല്ലാ മദ്റസകളും`;
+    const line2 = singleMad
+      ? `${placeCode(singleMad)}   •   📅 ${yr}`
+      : `📅 ${yr}   •   ${getExamTitleForYear(yr)}`;
+    const line3 = `${titleCls}${gSub} — വിദ്യാർത്ഥി ലിസ്റ്റ്  •  ആകെ ${rows.length} (ആൺ: ${bCnt}, പെൺ: ${gCnt})`;
 
-    let y = 176;
+    ctx.fillStyle = '#ffffff'; drawFitText(ctx, line1, 162, 56, 882, '900', 30);
+    ctx.fillStyle = '#d6f5e3'; drawFitText(ctx, line2, 162, 100, 882, '800', 20);
+    ctx.fillStyle = '#fde047'; drawFitText(ctx, line3, 162, 142, 882, '800', 19.5);
+
+    let y = 204;
     ctx.fillStyle = '#007965'; rRect(ctx, 36, y, 1008, 46, 10); ctx.fill();
     ctx.fillStyle = '#ffffff'; ctx.font = '900 18px "Noto Sans Malayalam",sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('Roll', 68, y + 23);
-    ctx.fillText('B/G', 124, y + 23);
+    ctx.fillText('B/G', 122, y + 23);
     ctx.textAlign = 'left';
-    ctx.fillText('RegNo', 162, y + 23);
-    ctx.fillText('പേര്', 280, y + 23);
+    ctx.fillText('RegNo', 158, y + 23);
+    ctx.fillText('പേര് / രക്ഷിതാവ്', 268, y + 23);
     ctx.textAlign = 'center';
-    ctx.fillText('ക്ലാസ്സ്', 640, y + 23);
+    ctx.fillText('ക്ലാസ്സ്', 645, y + 23);
     ctx.fillText('മാർക്ക്', 765, y + 23);
     ctx.fillText('ഫലം', 870, y + 23);
     ctx.fillText('ഹാജർ', 980, y + 23);
     y += 50;
 
     slice.forEach((r, idx) => {
-      const gIdx = pg * PER_PAGE + idx + 1;
+      if (r._hdr) {
+        const hh = 42;
+        ctx.fillStyle = r.bg; rRect(ctx, 36, y + 3, 1008, hh - 6, 8); ctx.fill();
+        ctx.textAlign = 'left'; ctx.fillStyle = r.fg;
+        drawFitText(ctx, r.text, 54, y + hh / 2, 970, '900', 17.5);
+        y += hh;
+        return;
+      }
+      const gLine = formatGuardianLine(r);
+      const rh = 56;
       ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f0f7f4';
-      ctx.fillRect(36, y, 1008, 50);
+      ctx.fillRect(36, y, 1008, rh);
       ctx.textAlign = 'center';
       ctx.fillStyle = '#004d40'; ctx.font = '900 18px "Noto Sans Malayalam",sans-serif';
-      ctx.fillText(String(r.RollNo || gIdx), 68, y + 25);
+      ctx.fillText(String(r.RollNo || r._grpSeq), 68, y + rh / 2);
       ctx.fillStyle = r.Gender === 'B' ? '#1d4ed8' : r.Gender === 'G' ? '#be185d' : '#64748b';
-      ctx.fillText(r.Gender || '—', 124, y + 25);
+      ctx.fillText(r.Gender || '—', 122, y + rh / 2);
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#06362d'; ctx.font = '700 18px "Noto Sans Malayalam",sans-serif';
-      ctx.fillText(String(r.RegNo).slice(0, 11), 162, y + 25);
-      ctx.font = '800 18.5px "Noto Sans Malayalam",sans-serif';
-      ctx.fillText(String(r.StudentName).slice(0, 24), 280, y + 25);
+      ctx.fillStyle = '#06362d'; ctx.font = '700 17.5px "Noto Sans Malayalam",sans-serif';
+      ctx.fillText(String(r.RegNo).slice(0, 11), 158, y + rh / 2);
+      drawFitText(ctx, String(r.StudentName), 268, gLine ? y + 20 : y + rh / 2, 325, '800', 18);
+      if (gLine) {
+        ctx.fillStyle = '#3e6d62';
+        drawFitText(ctx, gLine, 268, y + 42, 325, '700', 14);
+      }
       ctx.textAlign = 'center';
-      ctx.font = '700 17px "Noto Sans Malayalam",sans-serif';
-      ctx.fillText(String(r.Class).slice(0, 11), 640, y + 25);
-      ctx.font = '800 18px "Noto Sans Malayalam",sans-serif';
-      ctx.fillText(`${r.tot}/${r.max}`, 765, y + 25);
+      ctx.fillStyle = '#06362d'; ctx.font = '700 16.5px "Noto Sans Malayalam",sans-serif';
+      ctx.fillText(String(r.Class).slice(0, 11), 645, y + rh / 2);
+      ctx.font = '800 17.5px "Noto Sans Malayalam",sans-serif';
+      ctx.fillText(`${r.tot}/${r.max}`, 765, y + rh / 2);
       ctx.fillStyle = r.pass ? '#007965' : '#dc2626';
-      ctx.fillText(r.pass ? 'Pass' : 'Fail', 870, y + 25);
-      ctx.fillStyle = '#06362d'; ctx.font = '700 15.5px "Noto Sans Malayalam",sans-serif';
-      ctx.fillText(String(r.attStr).slice(0, 15), 980, y + 25);
-      y += 50;
+      ctx.fillText(r.pass ? 'Pass' : 'Fail', 870, y + rh / 2);
+      ctx.fillStyle = '#06362d'; ctx.font = '700 15px "Noto Sans Malayalam",sans-serif';
+      ctx.fillText(String(r.attStr).slice(0, 15), 980, y + rh / 2);
+      y += rh;
     });
 
     ctx.fillStyle = '#64748b'; ctx.font = '700 18px "Noto Sans Malayalam",sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(`Page ${pg + 1} / ${totalPages}`, 1040, 1495);
+    ctx.textAlign = 'center';
+    ctx.fillText(`Page ${pg + 1} / ${totalPages}`, 540, 1495);
     pages.push(cv);
   }
   canvasesToPdf(pages, `KIM_Students_${yr}_${titleCls.replace(/\s+/g, '_')}.pdf`);
@@ -3708,8 +4081,7 @@ function addStu() {
   const yr = (ySel && ySel.value) || activeYear || CFG.defaultYear;
   const m = getM(document.getElementById('aStuMad').value), cls = document.getElementById('aStuCls').value;
   const count = STUDENTS.filter(s => s.Year === yr && s.MadrasaCode === m.code).length + 1;
-  const clsCount = STUDENTS.filter(s => s.Year === yr && s.MadrasaCode === m.code && s.Class === cls).length + 1;
-  const st = { Year: yr, MadrasaCode: m.code, Class: cls, RegNo: 'REG' + (100 + count), StudentName: 'പുതിയ വിദ്യാർത്ഥി', WorkingDays: '', DaysAttended: '', Gender: '', RollNo: String(clsCount) };
+  const st = { Year: yr, MadrasaCode: m.code, Class: cls, RegNo: 'REG' + (100 + count), StudentName: 'പുതിയ വിദ്യാർത്ഥി', GuardianName: '', WorkingDays: '', DaysAttended: '', Gender: '', RollNo: '' };
   for (let k = 1; k <= 10; k++) st['Sub' + k] = '';
   getSubs(m, cls).forEach(sub => { st[sub.key] = 40; });
   STUDENTS.push(st); onAdminMutate(); renderAdmStuTbl(); toast('✅ പുതിയ വിദ്യാർത്ഥിയെ ചേർത്തു');
@@ -4076,6 +4448,7 @@ function openTeacherPortal(preMad, preCls) {
     fillTeacherLoginClasses(preCls);
   }
   modal.classList.remove('hidden');
+  pushNavState({ view: 'teacherLogin' });
   if (enabled) setTimeout(() => document.getElementById('tLogPin').focus(), 80);
 }
 
@@ -4153,10 +4526,12 @@ async function doTeacherLogin() {
   }
 }
 
-function openTeacherWorkspace() {
+function openTeacherWorkspace(fromPop = false) {
   if (!teacherSession) return;
+  const wasOpen = isTeacherOpen;
   isTeacherOpen = true;
   document.getElementById('teacherOverlay').classList.remove('hidden');
+  if (!fromPop && !wasOpen) pushNavState({ view: 'teacher' });
   document.getElementById('tWorkYearBadge').textContent = `📅 വർഷം: ${teacherSession.year}`;
   document.getElementById('tWorkTitle').textContent = `🏫 ${teacherSession.cls} — മാർക്ക് എൻട്രി`;
   document.getElementById('tWorkSub').textContent = `🕌 ${teacherSession.madrasaName} (${teacherSession.madrasaCode}) • 👨‍🎓 ആകെ ${teacherSession.students.length} കുട്ടികൾ`;
@@ -4203,6 +4578,10 @@ function renderTeacherStudents() {
     return;
   }
 
+  const tBoys = list.filter(s => normalizeGender(s.Gender) === 'B').length;
+  const tGirls = list.filter(s => normalizeGender(s.Gender) === 'G').length;
+  const tShowSecs = !q && tBoys > 0 && tGirls > 0;
+  let lastTGrp = null;
   let shown = 0;
   const cards = list.map((st, idx) => {
     if (q && !(
@@ -4211,6 +4590,14 @@ function renderTeacherStudents() {
       String(st.RollNo || '').toUpperCase().includes(q)
     )) return '';
     shown++;
+    const curTGrp = normalizeGender(st.Gender) || 'U';
+    let secBanner = '';
+    if (tShowSecs && curTGrp !== lastTGrp) {
+      lastTGrp = curTGrp;
+      if (curTGrp === 'B') secBanner = `<div style="background:#eff6ff;border:1.5px solid #93c5fd;color:#1e3a8a;border-radius:12px;padding:7px 12px;font-size:12.5px;font-weight:900;margin:8px 0">👦 ആൺകുട്ടികൾ — ആകെ ${tBoys} (Roll 1–${tBoys})</div>`;
+      else if (curTGrp === 'G') secBanner = `<div style="background:#fdf2f8;border:1.5px solid #f9a8d4;color:#831843;border-radius:12px;padding:7px 12px;font-size:12.5px;font-weight:900;margin:12px 0 8px">👧 പെൺകുട്ടികൾ — ആകെ ${tGirls} (Roll 1–${tGirls})</div>`;
+      else secBanner = `<div style="background:#f1f5f9;border:1.5px solid #cbd5e1;color:#475569;border-radius:12px;padding:7px 12px;font-size:12.5px;font-weight:900;margin:12px 0 8px">⚪ Gender നൽകാത്തവർ</div>`;
+    }
     const ev = evalTeacherStudent(st, subs);
     const gTag = st.Gender === 'B' ? '👦 B' : st.Gender === 'G' ? '👧 G' : '';
     const pillBg = ev.hasErr ? '#fee2e2' : (!ev.hasAny ? '#f1f5f9' : (ev.pass ? '#dcfce7' : '#fee2e2'));
@@ -4233,7 +4620,7 @@ function renderTeacherStudents() {
         </div>`;
     }).join('');
 
-    return `
+    return secBanner + `
       <div class="t-stu-card ${ev.hasErr ? 't-err-card' : ''}" id="tsc-${idx}">
         <div class="row-sb" style="margin-bottom:8px;padding-bottom:7px;border-bottom:1.5px solid #e2f5ea">
           <div>
@@ -4242,6 +4629,7 @@ function renderTeacherStudents() {
               ${gTag ? `<span style="font-size:11.5px;font-weight:900;color:#007965">${gTag}</span>` : ''}
               <strong style="font-size:15px;color:#06362d">${esc(st.StudentName)}</strong>
             </div>
+            ${formatGuardianLine(st) ? `<div style="font-size:11.5px;color:#007965;font-weight:700;margin-top:1px">${esc(formatGuardianLine(st))}</div>` : ''}
             <div style="font-size:11.5px;color:#3e6d62;font-weight:800;margin-top:2px">RegNo: ${esc(st.RegNo)}</div>
           </div>
           <span id="tsp-${idx}" style="padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:900;background:${pillBg};color:${pillCol}">${pillTxt}</span>
@@ -4442,6 +4830,7 @@ function doTeacherLogout(silent = false) {
    INITIALIZATION ON WINDOW LOAD (Instant Cache Paint + Smart ETag Sync)
    ========================================================================== */
 window.onload = async function () {
+  try { history.replaceState({ kimNav: true, view: 'public', tab: 'result' }, ''); } catch (e) {}
   loadLocalState();
   wasSchedLocked = isSchedLocked();
   syncAssetImages();

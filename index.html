@@ -28,32 +28,34 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans Malayalam',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 body{background:var(--mint);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;line-height:1.5}
 
-/* Header: Top Bar (Left Logo+KIM Online, Right Lock ONLY) + Center Madrasa Details */
-.site-header{background:linear-gradient(135deg,var(--teal-dark),var(--teal));color:var(--white);padding:12px 14px 10px;border-bottom:3px solid var(--leaf);position:sticky;top:0;z-index:40;box-shadow:0 4px 18px rgba(0,48,40,.22)}
+/* Header: Compact Top Bar (Left Logo+KIM Online, Right Lock ONLY) + Center Madrasa Details */
+.site-header{background:linear-gradient(135deg,var(--teal-dark),var(--teal));color:var(--white);padding:8px 12px 6px;border-bottom:3px solid var(--leaf);position:sticky;top:0;z-index:40;box-shadow:0 4px 16px rgba(0,48,40,.22)}
 .wrap{max-width:1040px;width:100%;margin:0 auto}
-.hdr-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand-left{display:flex;align-items:center;gap:10px;min-width:0}
-.logo-box{width:46px;height:46px;border-radius:13px;background:var(--white);border:2px solid var(--leaf);padding:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand-left{display:flex;align-items:center;gap:8px;min-width:0}
+.logo-box{width:38px;height:38px;border-radius:11px;background:var(--white);border:2px solid var(--leaf);padding:2px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .logo-box img{width:100%;height:100%;object-fit:contain}
-.brand-title{font-size:19px;font-weight:900;letter-spacing:.2px;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-sub{font-size:10px;font-weight:800;color:var(--leaf-soft);letter-spacing:.6px;margin-top:-3px}
-.lock-btn{width:44px;height:44px;border-radius:13px;border:1.5px solid var(--leaf);background:rgba(0,38,30,.75);color:var(--gold);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s}
+.brand-title{font-size:17px;font-weight:900;letter-spacing:.2px;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.brand-sub{font-size:9px;font-weight:800;color:var(--leaf-soft);letter-spacing:.6px;margin-top:0}
+.lock-btn{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--leaf);background:rgba(0,38,30,.75);color:var(--gold);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s}
 .lock-btn:hover{background:var(--leaf);color:var(--white);border-color:var(--white)}
 
-/* Center-Aligned Selected Madrasa Details */
-.hdr-center-mad{text-align:center;margin-top:9px;padding:8px 12px;background:rgba(0,36,29,.42);border:1px solid rgba(114,184,99,.45);border-radius:14px}
-.hdr-mad-name{font-size:17.5px;font-weight:900;color:var(--white);line-height:1.3}
-.hdr-mad-meta{font-size:12.5px;font-weight:700;color:#d6f5e3;margin-top:2px}
+/* Center-Aligned Selected Madrasa Details (Full Name & Details Always Preserved) */
+.hdr-center-mad{text-align:center;margin-top:6px;padding:5px 10px;background:rgba(0,36,29,.42);border:1px solid rgba(114,184,99,.45);border-radius:11px}
+.hdr-mad-name{font-size:15.5px;font-weight:900;color:var(--white);line-height:1.25}
+.hdr-mad-meta{font-size:11.5px;font-weight:700;color:#d6f5e3;margin-top:1px}
 
-/* Madrasa Selector & 4 Public Navigation Tabs (Single-Row Horizontal Scroll) */
-.sel-wrap{margin-top:9px;padding-top:7px;border-top:1px solid rgba(255,255,255,.16)}
-.sel-lbl{text-align:center;font-size:12.5px;font-weight:800;color:var(--leaf-soft);margin-bottom:6px}
-.h-scroll{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;gap:8px;padding:2px 2px 6px;scrollbar-width:thin;scrollbar-color:var(--leaf) rgba(0,0,0,.1)}
-.h-scroll::-webkit-scrollbar{height:5px}
+/* Madrasa Selector & 4 Public Navigation Tabs (Compact Single-Row Horizontal Scroll) */
+.sel-wrap{margin-top:6px;padding-top:5px;border-top:1px solid rgba(255,255,255,.16)}
+.sel-lbl{text-align:center;font-size:11px;font-weight:800;color:var(--leaf-soft);margin-bottom:4px;line-height:1.2}
+.h-scroll{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;gap:6px;padding:1px 2px 3px;scrollbar-width:thin;scrollbar-color:var(--leaf) rgba(0,0,0,.1)}
+.h-scroll::-webkit-scrollbar{height:4px}
 .h-scroll::-webkit-scrollbar-thumb{background:var(--leaf);border-radius:99px}
-.pill{flex:0 0 auto;padding:9px 15px;border-radius:12px;border:1.5px solid rgba(114,184,99,.62);background:rgba(0,42,34,.8);color:#e4f9ee;font-size:12.5px;font-weight:800;cursor:pointer;transition:.2s;white-space:nowrap}
-.pill.active,.pill:hover{background:var(--leaf);color:var(--white);border-color:var(--white);box-shadow:0 3px 10px rgba(0,0,0,.22)}
-.nav-strip{margin-top:4px;padding-top:7px;border-top:1px solid rgba(255,255,255,.14)}
+.site-header .h-scroll{scrollbar-width:none}
+.site-header .h-scroll::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;padding:6px 12px;border-radius:10px;border:1.5px solid rgba(114,184,99,.62);background:rgba(0,42,34,.8);color:#e4f9ee;font-size:12px;font-weight:800;cursor:pointer;transition:.2s;white-space:nowrap}
+.pill.active,.pill:hover{background:var(--leaf);color:var(--white);border-color:var(--white);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.nav-strip{margin-top:3px;padding-top:5px;border-top:1px solid rgba(255,255,255,.14)}
 
 /* Main Container, Cards, Buttons & Layouts */
 main{max-width:1040px;width:100%;margin:16px auto 26px;padding:0 14px;flex:1}
@@ -124,7 +126,33 @@ td{padding:9px 8px;border-bottom:1px solid #e2f5ea;font-weight:700}
 .hidden{display:none!important}
 .modal-bg{position:fixed;inset:0;background:rgba(0,32,26,.8);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}
 .toast{position:fixed;bottom:18px;right:18px;background:var(--teal-dark);color:#fff;padding:11px 16px;border-radius:12px;border:2px solid var(--leaf);font-size:13px;font-weight:800;z-index:95;box-shadow:0 8px 24px rgba(0,0,0,.32);max-width:calc(100vw - 36px)}
-footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;font-size:12.5px;font-weight:700;border-top:3px solid var(--leaf);margin-top:auto}
+footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;font-size:12px;font-weight:700;border-top:3px solid var(--leaf);margin-top:auto}
+
+/* Mobile Optimization: Compact Header + Full Above-the-Fold Result Search Interface */
+@media (max-width:640px){
+  .site-header{position:relative;padding:6px 10px 5px}
+  .logo-box{width:34px;height:34px;border-radius:9px}
+  .lock-btn{width:34px;height:34px;border-radius:9px;font-size:16px}
+  .brand-title{font-size:16px}
+  .brand-sub{font-size:8.5px}
+  .hdr-center-mad{margin-top:5px;padding:4px 8px;border-radius:10px}
+  .hdr-mad-name{font-size:14.5px;line-height:1.22}
+  .hdr-mad-meta{font-size:11px;margin-top:1px}
+  .sel-wrap{margin-top:5px;padding-top:4px}
+  .sel-lbl{font-size:10.5px;margin-bottom:3px}
+  .pill{padding:5px 11px;font-size:11.5px;border-radius:9px}
+  .nav-strip{margin-top:2px;padding-top:4px}
+  main{margin:10px auto 16px;padding:0 10px}
+  .search-hero{padding:14px 12px;border-radius:18px;margin-bottom:12px}
+  .hero-center{gap:3px;margin-bottom:10px}
+  .hero-logo{width:54px;height:54px;border-radius:14px;border-width:2.5px;padding:3px}
+  #bnrName{font-size:18px!important;margin-top:2px!important;line-height:1.25!important}
+  #bnrMeta{font-size:12px!important}
+  #bnrExam{font-size:11.5px!important;margin-top:1px!important}
+  .search-v{padding:11px;border-radius:14px;gap:8px}
+  .search-v select,.search-v input{padding:9px 10px;font-size:13.5px;border-radius:10px}
+  .search-v .btn{padding:10px;font-size:14px;border-radius:10px}
+}
 </style>
 </head>
 <body>
@@ -488,7 +516,9 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:15px 12px;f
         <span>🕌 5. മദ്റസ ബ്രാഞ്ചുകൾ (Add / Edit / Delete)</span>
         <button type="button" class="btn" onclick="addBranch()">+ പുതിയ മദ്റസ</button>
       </div>
-      <div style="font-size:11.5px;font-weight:800;color:#3e6d62;margin-bottom:8px">കോഡ് (Code) | മദ്റസയുടെ പേര് (Name) | സ്ഥലം (Place)</div>
+      <div style="background:#e6f7ef;border:1.5px solid #95d5b2;border-radius:11px;padding:9px 11px;font-size:12px;font-weight:700;color:#06362d;margin-bottom:10px">
+        💡 <strong>'മദ്റസ തിരഞ്ഞെടുക്കുക' ബട്ടൺ പേര് (ചുരുക്കപ്പേര്):</strong> ഇവിടെ നൽകുന്ന ചെറിയ പേര് മുകളിലെ <em>'മദ്റസ തിരഞ്ഞെടുക്കുക'</em> ബട്ടണിൽ മാത്രമേ കാണിക്കൂ. ഹെഡറിലും റിസൾട്ട് കാർഡിലും പോസ്റ്ററുകളിലും മദ്റസയുടെ പൂർണ്ണ പേരും സ്ഥലവും കോഡും മാറ്റമില്ലാതെ കാണിക്കും.
+      </div>
       <div id="aBranchList"></div>
     </div>
 
@@ -682,6 +712,7 @@ const DEFAULT_CONFIG = {
       "code": "KIM 3490",
       "name": "മദ്റസത്തുൽ ഇസ്‌ലാം",
       "place": "പൂക്കാട്ടിരി",
+      "shortName": "",
       "classes": ["Class 5"],
       "classSubjects": {
         "Class 5": [
@@ -751,6 +782,7 @@ function deepMergeConfig(src) {
     m.code = String(m.code || 'KIM 0000').trim();
     m.name = String(m.name || 'മദ്റസ').trim();
     m.place = String(m.place || '').trim();
+    m.shortName = String(m.shortName || '').trim();
     if (!Array.isArray(m.classes) || !m.classes.length) m.classes = ['Class 5'];
     if (!m.classSubjects || typeof m.classSubjects !== 'object') m.classSubjects = {};
     m.classes.forEach(c => {
@@ -1491,10 +1523,13 @@ function refreshUI() {
   document.getElementById('attBadge').textContent = `${activeYear ? '📅 ' + activeYear + ' • ' : ''}${m.name} (${placeCode(m)})`;
   document.getElementById('webFooter').textContent = CFG.webFooter;
 
-  // Horizontal Madrasa Selector Buttons
-  document.getElementById('madrasaBar').innerHTML = CFG.madrasas.map(x =>
-    `<button type="button" class="pill ${x.code === m.code ? 'active' : ''}" onclick="selectMadrasa('${esc(x.code)}')">${esc(x.code)} — ${esc(x.name)}${x.place ? ' (' + esc(x.place) + ')' : ''}</button>`
-  ).join('');
+  // Horizontal Madrasa Selector Buttons (uses custom shortName ONLY here; full details remain intact everywhere else)
+  document.getElementById('madrasaBar').innerHTML = CFG.madrasas.map(x => {
+    const label = (x.shortName && x.shortName.trim())
+      ? x.shortName.trim()
+      : `${x.code} — ${x.name}${x.place ? ' (' + x.place + ')' : ''}`;
+    return `<button type="button" class="pill ${x.code === m.code ? 'active' : ''}" onclick="selectMadrasa('${esc(x.code)}')">${esc(label)}</button>`;
+  }).join('');
 
   // Populate Class Dropdowns for Active Madrasa
   const sCls = document.getElementById('searchCls'), prevS = sCls.value;
@@ -2336,13 +2371,31 @@ function renderAdmin() {
   document.getElementById('aSyncInt').value = String(CFG.syncInterval || 60);
   document.getElementById('aAutoSync').checked = !!CFG.autoSync;
 
-  // Branches CRUD List
+  // Branches CRUD List (with separate editable selector button shortName)
   document.getElementById('aBranchList').innerHTML = CFG.madrasas.map((b, i) => `
-    <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center">
-      <input class="inp" style="width:118px;margin:0" value="${esc(b.code)}" onchange="renameBranchCode(${i},this.value)">
-      <input class="inp" style="flex:1;min-width:165px;margin:0" value="${esc(b.name)}" onchange="CFG.madrasas[${i}].name=this.value;onAdminMutate();refreshUI()">
-      <input class="inp" style="flex:1;min-width:135px;margin:0" placeholder="സ്ഥലം" value="${esc(b.place)}" onchange="CFG.madrasas[${i}].place=this.value;onAdminMutate();refreshUI()">
-      <button type="button" class="btn btn-red" onclick="delBranch(${i})">🗑️</button>
+    <div style="background:#f0f7f4;border:1.5px solid #c6e6d8;border-radius:13px;padding:11px 12px;margin-bottom:10px">
+      <div class="row-sb" style="margin-bottom:6px">
+        <strong style="font-size:13px;color:#004d40">🕌 ബ്രാഞ്ച് #${i + 1}: ${esc(b.name)}</strong>
+        <button type="button" class="btn btn-red" onclick="delBranch(${i})">🗑️ നീക്കുക</button>
+      </div>
+      <div class="grid2" style="gap:8px">
+        <div>
+          <label class="lbl" style="margin-top:2px">മദ്റസ കോഡ് (Code):</label>
+          <input class="inp" value="${esc(b.code)}" onchange="renameBranchCode(${i},this.value)">
+        </div>
+        <div>
+          <label class="lbl" style="margin-top:2px">സ്ഥലം (Place):</label>
+          <input class="inp" placeholder="സ്ഥലം" value="${esc(b.place)}" onchange="CFG.madrasas[${i}].place=this.value.trim();onAdminMutate();refreshUI()">
+        </div>
+        <div>
+          <label class="lbl" style="margin-top:2px">പൂർണ്ണ പേര് (ഹെഡർ / റിസൾട്ട് കാർഡ് / പോസ്റ്റർ):</label>
+          <input class="inp" placeholder="മദ്റസയുടെ പൂർണ്ണ പേര്" value="${esc(b.name)}" onchange="CFG.madrasas[${i}].name=this.value.trim();onAdminMutate();refreshUI()">
+        </div>
+        <div>
+          <label class="lbl" style="margin-top:2px;color:#007965">🏷️ 'മദ്റസ തിരഞ്ഞെടുക്കുക' ബട്ടൺ പേര് (ചുരുക്കപ്പേര്):</label>
+          <input class="inp" style="border-color:#007965" placeholder="ഉദാ: പൂക്കാട്ടിരി (ഒഴിച്ചിട്ടാൽ പൂർണ്ണ പേര് കാണിക്കും)" value="${esc(b.shortName || '')}" onchange="CFG.madrasas[${i}].shortName=this.value.trim();onAdminMutate();refreshUI()">
+        </div>
+      </div>
     </div>`).join('');
 
   const mOpts = cur => CFG.madrasas.map(x => `<option value="${esc(x.code)}" ${x.code === cur ? 'selected' : ''}>${esc(x.code)} — ${esc(x.name)}</option>`).join('');
@@ -2562,7 +2615,7 @@ function renderAdmStuTbl() {
 // CRUD Mutations
 function addBranch() {
   const c = 'KIM ' + Math.floor(1000 + Math.random() * 9000);
-  CFG.madrasas.push({ code: c, name: 'പുതിയ മദ്റസ', place: 'സ്ഥലം', classes: ['Class 5'], classSubjects: { 'Class 5': DEFAULT_CLASS_SUBS() } });
+  CFG.madrasas.push({ code: c, name: 'പുതിയ മദ്റസ', place: 'സ്ഥലം', shortName: '', classes: ['Class 5'], classSubjects: { 'Class 5': DEFAULT_CLASS_SUBS() } });
   activeMadrasa = c; onAdminMutate(); refreshUI(); toast('✅ പുതിയ മദ്റസ ചേർത്തു!');
 }
 function renameBranchCode(i, v) {

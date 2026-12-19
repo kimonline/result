@@ -121,6 +121,31 @@ td{padding:9px 8px;border-bottom:1px solid #e2f5ea;font-weight:700}
 .sw input:checked+.slid{background:var(--teal)}
 .sw input:checked+.slid:before{transform:translateX(22px)}
 .sync-log{background:#062a23;color:#d6f5e3;border-radius:12px;padding:10px 12px;font-size:11.5px;font-family:ui-monospace,monospace;max-height:130px;overflow-y:auto;margin-top:10px;border:1.5px solid var(--leaf)}
+.cls-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px;margin:10px 0 14px}
+.cls-card{background:#f0f7f4;border:2px solid #c6e6d8;border-radius:13px;padding:10px 8px;text-align:center;cursor:pointer;transition:.18s}
+.cls-card:hover{border-color:var(--teal);transform:translateY(-1px)}
+.cls-card.active{background:linear-gradient(135deg,var(--teal-dark),var(--teal));color:#fff;border-color:var(--leaf);box-shadow:0 4px 12px rgba(0,77,64,.2)}
+.cls-card .cc-name{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cls-card .cc-num{font-size:20px;font-weight:900;color:var(--teal-dark);line-height:1.2;margin-top:2px}
+.cls-card.active .cc-num{color:var(--gold)}
+.cls-card .cc-sub{font-size:10.5px;font-weight:800;color:var(--muted);margin-top:2px}
+.cls-card.active .cc-sub{color:#d6f5e3}
+
+/* Teacher Mark Entry Portal Styles */
+.t-stu-card{background:#fff;border:2px solid #c6e6d8;border-radius:15px;padding:12px;margin-bottom:10px;box-shadow:0 3px 10px rgba(0,77,64,.06)}
+.t-stu-card.t-err-card{border-color:#dc2626;background:#fff5f5}
+.t-sub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:8px;margin-top:8px}
+.t-sub-box{background:#f0f7f4;border:1.5px solid #c6e6d8;border-radius:11px;padding:7px 8px}
+.t-sub-box.bad{border-color:#dc2626;background:#fee2e2}
+.t-sub-lbl{font-size:11.5px;font-weight:800;color:#004d40;display:flex;justify-content:space-between;gap:4px;margin-bottom:4px}
+.t-sub-row{display:flex;gap:5px;align-items:center}
+.t-sub-row input{flex:1;min-width:0;padding:7px 6px;border-radius:8px;border:1.5px solid #95d5b2;font-size:14px;font-weight:900;text-align:center;color:#06362d;background:#fff;outline:none}
+.t-sub-row input:focus{border-color:#007965}
+.t-abs-btn{width:34px;height:34px;border-radius:8px;border:1.5px solid #fca5a5;background:#fff;color:#dc2626;font-size:13px;font-weight:900;cursor:pointer;flex-shrink:0}
+.t-abs-btn.on{background:#dc2626;color:#fff;border-color:#991b1b}
+.t-save-bar{position:sticky;bottom:0;background:linear-gradient(135deg,#00382e,#006655);color:#fff;padding:11px 14px;border-radius:16px;border:2px solid #72b863;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 -4px 18px rgba(0,0,0,.28);margin-top:12px;z-index:10}
+.t-hdr-btn{height:36px;border-radius:10px;border:1.5px solid var(--leaf);background:rgba(0,38,30,.75);color:#a8e69a;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 10px;flex-shrink:0;transition:.2s;white-space:nowrap}
+.t-hdr-btn:hover{background:var(--leaf);color:#fff;border-color:#fff}
 
 /* Modals, Toast & Footer */
 .hidden{display:none!important}
@@ -133,6 +158,7 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;f
   .site-header{position:relative;padding:6px 10px 5px}
   .logo-box{width:34px;height:34px;border-radius:9px}
   .lock-btn{width:34px;height:34px;border-radius:9px;font-size:16px}
+  .t-hdr-btn{height:34px;border-radius:9px;font-size:11px;padding:0 8px}
   .brand-title{font-size:16px}
   .brand-sub{font-size:8.5px}
   .hdr-center-mad{margin-top:5px;padding:4px 8px;border-radius:10px}
@@ -177,7 +203,10 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;f
           <div class="brand-sub">EXAM RESULT PORTAL</div>
         </div>
       </div>
-      <button type="button" id="lockBtn" class="lock-btn" title="അഡ്മിൻ പാനൽ" aria-label="Admin Panel" onclick="openAdminOrLogin()">🔒</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+        <button type="button" id="teacherHdrBtn" class="t-hdr-btn hidden" title="ഉസ്താദ് / ടീച്ചർ മാർക്ക് എൻട്രി" aria-label="Teacher Mark Entry" onclick="openTeacherPortal()">👳‍♂️ മാർക്ക്</button>
+        <button type="button" id="lockBtn" class="lock-btn" title="അഡ്മിൻ പാനൽ" aria-label="Admin Panel" onclick="openAdminOrLogin()">🔒</button>
+      </div>
     </div>
 
     <!-- Center-Aligned Active Madrasa Info -->
@@ -361,6 +390,8 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;f
       <button type="button" class="adm-tab" id="aTab-5" onclick="showAdmTab(5)">🕌 മദ്റസകൾ</button>
       <button type="button" class="adm-tab" id="aTab-6" onclick="showAdmTab(6)">🏫 ക്ലാസ്സ് &amp; വിഷയങ്ങൾ</button>
       <button type="button" class="adm-tab" id="aTab-7" onclick="showAdmTab(7)">👨‍🎓 വിദ്യാർത്ഥികൾ</button>
+      <button type="button" class="adm-tab" id="aTab-10" onclick="showAdmTab(10)">📋 ക്ലാസ്സ് ലിസ്റ്റ് &amp; എണ്ണം</button>
+      <button type="button" class="adm-tab" id="aTab-11" onclick="showAdmTab(11)">👳‍♂️ ടീച്ചർ എൻട്രി (PIN)</button>
       <button type="button" class="adm-tab" id="aTab-8" onclick="showAdmTab(8)">☁️ ഷീറ്റ് സിങ്ക് &amp; GitHub</button>
     </div>
 
@@ -429,6 +460,59 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;f
 
       <!-- Existing Years List -->
       <div id="aYearList"></div>
+
+      <!-- Year-End Student Promotion / Branch Transfer / TC Tool -->
+      <div style="background:#ffffff;border:2px solid #007965;border-radius:16px;padding:14px;margin-top:16px">
+        <div class="sec-h" style="margin-bottom:8px">
+          <span>🎓 അടുത്ത വർഷത്തേക്ക് ക്ലാസ്സ് പ്രമോഷൻ / ബ്രാഞ്ച് മാറ്റം / TC</span>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:#3e6d62;margin-bottom:10px">
+          പഴയ വർഷത്തെ ഡാറ്റ ഒട്ടും നഷ്ടപ്പെടുത്താതെ തന്നെ, ഓരോ കുട്ടിക്കും വെവ്വേറെ <strong>പ്രമോഷൻ / അതേ ക്ലാസ്സ് / TC</strong> എന്നിവയും <strong>പുതിയ ബ്രാഞ്ചും ക്ലാസ്സും</strong> തിരഞ്ഞെടുത്ത് മാർക്കുകൾ ശൂന്യമാക്കി പുതിയ വർഷത്തേക്ക് ചേർക്കാം.
+        </div>
+        <div class="grid3">
+          <div>
+            <label class="lbl">പഴയ വർഷം (From Year):</label>
+            <select id="prFromYear" class="inp" onchange="clearPromoPreview()"></select>
+          </div>
+          <div>
+            <label class="lbl">പഴയ മദ്റസ (From Madrasa):</label>
+            <select id="prFromMad" class="inp" onchange="fillPromoClasses('from');clearPromoPreview()"></select>
+          </div>
+          <div>
+            <label class="lbl">പഴയ ക്ലാസ്സ് (From Class):</label>
+            <select id="prFromCls" class="inp" onchange="autoSuggestToClass();clearPromoPreview()"></select>
+          </div>
+          <div>
+            <label class="lbl" style="color:#007965">പുതിയ വർഷം (To Year):</label>
+            <select id="prToYear" class="inp" onchange="clearPromoPreview()"></select>
+          </div>
+          <div>
+            <label class="lbl" style="color:#007965">പുതിയ മദ്റസ (To Madrasa / Branch):</label>
+            <select id="prToMad" class="inp" onchange="fillPromoClasses('to');clearPromoPreview()"></select>
+          </div>
+          <div>
+            <label class="lbl" style="color:#007965">പുതിയ ക്ലാസ്സ് (To Class):</label>
+            <select id="prToCls" class="inp" onchange="clearPromoPreview()"></select>
+          </div>
+        </div>
+        <div class="row-sb" style="margin-top:12px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;cursor:pointer;color:#004d40">
+            <input type="checkbox" id="prAutoRollChk" checked> 🔢 പുതിയ ക്ലാസ്സിൽ RollNo (1, 2, 3...) ഓട്ടോ നൽകുക (ആൺ ആദ്യം, തുടർന്ന് പെൺ)
+          </label>
+          <button type="button" class="btn" onclick="loadPromoList()">📋 കുട്ടികളെ ലോഡ് ചെയ്യുക</button>
+        </div>
+        <div id="promoArea" class="hidden" style="margin-top:12px;background:#f0f7f4;border:1.5px solid #c6e6d8;border-radius:12px;padding:10px">
+          <div class="row-sb" style="margin-bottom:8px">
+            <strong id="promoSummaryTxt" style="font-size:13px;color:#004d40"></strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:11.5px" onclick="bulkPromoAction('promote')">✅ എല്ലാവരും പ്രമോട്ട്</button>
+              <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:11.5px" onclick="bulkPromoAction('tc')">🚪 എല്ലാവരും TC</button>
+              <button type="button" class="btn btn-leaf" style="padding:7px 13px;font-size:12.5px" onclick="executePromotion()">🚀 പുതിയ വർഷത്തേക്ക് ചേർക്കുക</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto"><table id="promoTbl"></table></div>
+        </div>
+      </div>
     </div>
 
     <!-- 2. BRANDING, LOGO, CALLIGRAPHY & FOOTERS -->
@@ -549,14 +633,93 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;f
       <div class="sec-h">
         <span>👨‍🎓 7. വിദ്യാർത്ഥികളുടെ മാർക്കും ഹാജരും</span>
         <div style="display:flex;gap:7px;flex-wrap:wrap">
-          <select id="aStuYear" class="inp" style="width:auto;margin:0;font-weight:800" onchange="renderAdmStuTbl()"></select>
+          <select id="aStuYear" class="inp" style="width:auto;margin:0;font-weight:800" onchange="renderAdmStuSec()"></select>
           <select id="aStuMad" class="inp" style="width:auto;margin:0" onchange="renderAdmStuSec()"></select>
           <select id="aStuCls" class="inp" style="width:auto;margin:0" onchange="renderAdmStuTbl()"></select>
+          <button type="button" class="btn btn-outline" style="padding:9px 11px;font-size:12px" onclick="autoNumberClassRolls()">🔢 RollNo ഓട്ടോ</button>
           <button type="button" class="btn" onclick="addStu()">+ പുതിയ വിദ്യാർത്ഥി</button>
         </div>
       </div>
-      <div style="font-size:12px;font-weight:800;color:#007965;margin-bottom:8px">💡 ആബ്സെന്റ് ആയ വിഷയത്തിന് <strong>A</strong> നൽകുക. പുതിയ വർഷത്തെ കുട്ടികളെ മുകളിൽ ആ വർഷം തിരഞ്ഞെടുത്ത് ചേർക്കുകയോ, ഗൂഗിൾ ഷീറ്റിലെ <strong>Year (കോളം R)</strong> കോളത്തിൽ വർഷം നൽകി കൂട്ടമായി ചേർക്കുകയോ ചെയ്യാം.</div>
+      <div style="font-size:12px;font-weight:800;color:#007965;margin-bottom:8px">💡 ആബ്സെന്റ് ആയ വിഷയത്തിന് <strong>A</strong> നൽകുക. <strong>Gender (B=ആൺ / G=പെൺ)</strong>, <strong>RollNo</strong> എന്നിവ ഇവിടെയോ ഗൂഗിൾ ഷീറ്റിലെ <strong>S, T</strong> കോളങ്ങളിലോ നൽകാം.</div>
       <div style="overflow-x:auto"><table id="aStuTbl"></table></div>
+    </div>
+
+    <!-- 10. CLASS-WISE STUDENT COUNT SUMMARY, FULL LIST & PDF EXPORT -->
+    <div class="card a-pane hidden" id="aPane-10">
+      <div class="sec-h">
+        <span>📋 ക്ലാസ്സ് തിരിച്ചുള്ള എണ്ണവും വിദ്യാർത്ഥി ലിസ്റ്റും</span>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <select id="aRepYear" class="inp" style="width:auto;margin:0;font-weight:800" onchange="renderAdmReport()"></select>
+          <select id="aRepMad" class="inp" style="width:auto;margin:0" onchange="repActiveCls='ALL';renderAdmReport()"></select>
+        </div>
+      </div>
+
+      <!-- Overall KPI Summary Strip -->
+      <div class="stat-grid" id="aRepKpi" style="margin-top:0;margin-bottom:12px"></div>
+
+      <!-- Clickable Class Count Cards -->
+      <div class="row-sb" style="margin-bottom:4px">
+        <strong style="font-size:13px;color:#004d40">🏫 ക്ലാസ്സ് തിരഞ്ഞെടുക്കുക (ക്ലിക്ക് ചെയ്താൽ ആ ക്ലാസ്സിലെ ലിസ്റ്റ് കാണാം):</strong>
+        <button type="button" class="btn btn-outline" style="padding:7px 11px;font-size:12px" onclick="downloadClassSummaryPdf()">📥 സമ്മറി PDF</button>
+      </div>
+      <div class="cls-cards" id="aRepClsCards"></div>
+
+      <!-- Student List Header + Search + PDF Download -->
+      <div style="background:#f0f7f4;border:1.5px solid #c6e6d8;border-radius:14px;padding:12px">
+        <div class="row-sb" style="margin-bottom:8px">
+          <strong id="aRepListTitle" style="font-size:14px;color:#004d40">👨‍🎓 വിദ്യാർത്ഥികളുടെ ലിസ്റ്റ്</strong>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+            <select id="aRepGender" class="inp" style="width:auto;margin:0;padding:7px 9px" onchange="renderAdmReportTable()">
+              <option value="ALL">👥 എല്ലാവരും</option>
+              <option value="B">👦 ആൺകുട്ടികൾ (B)</option>
+              <option value="G">👧 പെൺകുട്ടികൾ (G)</option>
+            </select>
+            <input id="aRepSearch" type="text" class="inp" style="width:165px;margin:0;padding:7px 10px" placeholder="🔍 പേര് / RegNo തിരയുക..." oninput="renderAdmReportTable()">
+            <button type="button" class="btn btn-leaf" style="padding:8px 12px;font-size:12.5px" onclick="downloadStudentListPdf()">📥 ലിസ്റ്റ് PDF</button>
+            <button type="button" id="aRepEditBtn" class="btn btn-dark" style="padding:8px 12px;font-size:12.5px" onclick="jumpFromReportToEdit()">✏️ മാർക്ക് എഡിറ്റ്</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto"><table id="aRepTbl"></table></div>
+      </div>
+    </div>
+
+    <!-- 11. TEACHER MARK ENTRY (CLASS PIN MANAGEMENT & WHATSAPP SHARE) -->
+    <div class="card a-pane hidden" id="aPane-11">
+      <div class="sec-h">
+        <span>👳‍♂️ ടീച്ചർ മാർക്ക് എൻട്രി (Class PIN കൺട്രോൾ)</span>
+        <button type="button" class="btn btn-outline" style="padding:7px 11px;font-size:12px" onclick="copyGeneralTeacherLink()">📋 പൊതു ടീച്ചർ ലിങ്ക് കോപ്പി</button>
+      </div>
+
+      <div style="background:#e6f7ef;border:1.5px solid #95d5b2;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;color:#06362d;margin-bottom:12px">
+        💡 <strong>അധ്യാപകർക്ക് അഡ്മിൻ പാനൽ തുറക്കേണ്ടതില്ല!</strong> ഇത് <strong>ON</strong> ആക്കുമ്പോൾ വെബ്സൈറ്റിന്റെ മുകളിൽ <strong>👳‍♂️ മാർക്ക്</strong> ബട്ടൺ വരും; കൂടാതെ താഴെ ഓരോ ക്ലാസ്സിനും നേരെയുള്ള <strong>📲 WhatsApp</strong> ബട്ടൺ വഴി ക്ലാസ്സ് അധ്യാപകർക്ക് നേരിട്ടുള്ള ലിങ്കും PIN-ഉം അയച്ചുകൊടുക്കാം. മാർക്ക് എൻട്രി കഴിഞ്ഞാൽ ഇത് <strong>OFF</strong> ആക്കി ലോക്ക് ചെയ്യാം.
+      </div>
+
+      <!-- Master Toggle & Target Academic Year -->
+      <div class="grid2" style="margin-bottom:12px">
+        <div class="tog-row" style="border-color:#72b863">
+          <div>
+            <strong>👳‍♂️ ടീച്ചർ മാർക്ക് എൻട്രി (ON / OFF)</strong>
+            <div id="aTpStatusTxt" style="font-size:11.5px;font-weight:800;margin-top:2px"></div>
+          </div>
+          <label class="sw"><input type="checkbox" id="aTpEnabled" onchange="setTeacherPortalEnabled(this.checked)"><span class="slid"></span></label>
+        </div>
+        <div style="background:#f0f7f4;border:1.5px solid #c6e6d8;border-radius:13px;padding:9px 12px">
+          <label class="lbl" style="margin-top:0">📅 അധ്യാപകർ മാർക്ക് നൽകേണ്ട വർഷം (Inactive വർഷവും തിരഞ്ഞെടുക്കാം):</label>
+          <select id="aTpYear" class="inp" style="margin-top:5px" onchange="CFG.teacherPortal.year=this.value;onAdminMutate();renderAdmTeacherPins()"></select>
+        </div>
+      </div>
+
+      <!-- Madrasa Selector + Auto PIN Controls -->
+      <div class="row-sb" style="margin-bottom:10px">
+        <select id="aTpMad" class="inp" style="width:auto;margin:0;min-width:210px" onchange="renderAdmTeacherPins()"></select>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button type="button" class="btn btn-outline" style="padding:8px 11px;font-size:12px" onclick="autoGenTeacherPins(false)">🎲 ഒഴിഞ്ഞവയ്ക്ക് PIN</button>
+          <button type="button" class="btn btn-dark" style="padding:8px 11px;font-size:12px" onclick="autoGenTeacherPins(true)">🔄 എല്ലാ PIN-ഉം പുതുക്കുക</button>
+        </div>
+      </div>
+
+      <!-- Per-Class PIN & WhatsApp Share List -->
+      <div id="aTpPinList"></div>
     </div>
 
     <!-- 8. GOOGLE SHEETS 2-WAY AUTO-SYNC & GITHUB INDEX.HTML EXPORT -->
@@ -603,6 +766,85 @@ footer{background:var(--ink);color:#d6f5e3;text-align:center;padding:13px 12px;f
         </div>
         <button type="button" class="btn btn-leaf" onclick="exportGitHub()">📦 GitHub index.html ഡൗൺലോഡ്</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEACHER MARK ENTRY LOGIN MODAL -->
+<div id="teacherLoginModal" class="modal-bg hidden">
+  <div class="card" style="width:100%;max-width:380px;margin:0;border:2.5px solid #72b863">
+    <div class="row-sb" style="margin-bottom:8px">
+      <h3 style="font-size:18px;font-weight:900;color:#004d40">👳‍♂️ ഉസ്താദ് മാർക്ക് എൻട്രി</h3>
+      <span class="badge" id="tLogYearBadge"></span>
+    </div>
+    <div id="tLogClosedMsg" class="hidden" style="background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;border-radius:11px;padding:10px;font-size:12.5px;font-weight:800;margin-bottom:10px;text-align:center">
+      🔒 ടീച്ചർ മാർക്ക് എൻട്രി നിലവിൽ അഡ്മിൻ ഓഫ് ചെയ്തിരിക്കുകയാണ്.
+    </div>
+    <div id="tLogFormBody">
+      <label class="lbl" style="margin-top:4px">🕌 മദ്റസ തിരഞ്ഞെടുക്കുക:</label>
+      <select id="tLogMad" class="inp" onchange="fillTeacherLoginClasses()"></select>
+      <label class="lbl">🏫 ക്ലാസ്സ് തിരഞ്ഞെടുക്കുക:</label>
+      <select id="tLogCls" class="inp"></select>
+      <label class="lbl">🔑 ക്ലാസ്സ് PIN നൽകുക:</label>
+      <input id="tLogPin" type="password" inputmode="numeric" class="inp" placeholder="അഡ്മിൻ നൽകിയ PIN" onkeydown="if(event.key==='Enter')doTeacherLogin()">
+      <div id="tLogErr" class="hidden" style="color:#dc2626;font-size:12px;font-weight:800;margin-top:8px"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+      <button type="button" class="btn btn-dark" onclick="closeTeacherLogin()">റദ്ദാക്കുക</button>
+      <button type="button" id="tLogSubmitBtn" class="btn" onclick="doTeacherLogin()">🔓 പ്രവേശിക്കുക</button>
+    </div>
+  </div>
+</div>
+
+<!-- TEACHER MARK ENTRY FULL WORKSPACE OVERLAY -->
+<div id="teacherOverlay" class="admin-overlay hidden" style="z-index:70">
+  <div class="admin-shell">
+    <!-- Top Header -->
+    <div class="card row-sb" style="background:linear-gradient(135deg,#00382e,#006655);color:#fff;margin-bottom:12px">
+      <div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="badge">👳‍♂️ TEACHER MARK ENTRY</span>
+          <span class="badge" id="tWorkYearBadge" style="background:#002620;border:1.5px solid #72b863;color:#fde047"></span>
+        </div>
+        <h2 id="tWorkTitle" style="font-size:17px;font-weight:900;margin-top:5px"></h2>
+        <div id="tWorkSub" style="font-size:12px;color:#d6f5e3;font-weight:700;margin-top:2px"></div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button type="button" class="btn btn-outline" style="padding:8px 11px;font-size:12px" onclick="reloadTeacherMarks()">🔄 റീലോഡ്</button>
+        <button type="button" class="btn btn-red" onclick="doTeacherLogout()">🚪 ലോഗൗട്ട്</button>
+      </div>
+    </div>
+
+    <!-- Bulk Working Days + Search Filter Bar -->
+    <div class="card" style="padding:12px 14px;margin-bottom:12px;background:#f0f7f4">
+      <div class="grid2" style="gap:10px;align-items:end">
+        <div>
+          <label class="lbl" style="margin-top:0">📅 ആകെ പ്രവൃത്തി ദിവസം (എല്ലാവർക്കും ഒറ്റ ക്ലിക്കിൽ നൽകാൻ):</label>
+          <div style="display:flex;gap:6px;margin-top:4px">
+            <input id="tBulkWork" type="number" inputmode="numeric" class="inp" style="margin:0;max-width:120px" placeholder="ഉദാ: 180">
+            <button type="button" class="btn btn-dark" style="padding:8px 12px;font-size:12px" onclick="applyTeacherBulkWork()">✅ എല്ലാവർക്കും നൽകുക</button>
+          </div>
+        </div>
+        <div>
+          <label class="lbl" style="margin-top:0">🔍 കുട്ടിയെ തിരയുക (പേര് / Roll / RegNo):</label>
+          <input id="tStuSearch" type="text" class="inp" style="margin-top:4px" placeholder="തിരയുക..." oninput="renderTeacherStudents()">
+        </div>
+      </div>
+      <div style="font-size:11.5px;font-weight:800;color:#007965;margin-top:8px">
+        💡 ആബ്സെന്റ് ആയ വിഷയത്തിന് തൊട്ടടുത്ത ചുവന്ന <strong>A</strong> ബട്ടൺ അമർത്തുക. പരമാവധി മാർക്കിനേക്കാൾ കൂടിയാൽ ബോക്സ് ചുവപ്പ് നിറത്തിൽ മുന്നറിയിപ്പ് കാണിക്കും.
+      </div>
+    </div>
+
+    <!-- Student Mark Cards Container -->
+    <div id="tStuCards"></div>
+
+    <!-- Sticky Bottom Save Bar -->
+    <div class="t-save-bar">
+      <div>
+        <div id="tSaveStatus" style="font-size:13px;font-weight:900;color:#fde047">ℹ️ മാറ്റങ്ങൾ വരുത്തി സേവ് ചെയ്യുക</div>
+        <div id="tSaveMeta" style="font-size:11px;color:#d6f5e3;font-weight:700"></div>
+      </div>
+      <button type="button" id="tSaveBtn" class="btn btn-leaf" style="padding:11px 18px;font-size:14px" onclick="saveTeacherMarks()">💾 മാർക്കുകൾ സേവ് ചെയ്യുക</button>
     </div>
   </div>
 </div>
@@ -705,6 +947,11 @@ const DEFAULT_CONFIG = {
       "active": true
     }
   ],
+  "teacherPortal": {
+    "enabled": false,
+    "year": "",
+    "pins": {}
+  },
   "autoSync": true,
   "syncInterval": 120,
   "madrasas": [
@@ -734,6 +981,7 @@ const DEFAULT_STUDENTS = [];
    ========================================================================== */
 const STORE_KEY = 'kim_online_pub_v2';
 const ADMIN_SESS_KEY = 'kim_admin_sess_v2';
+const TEACHER_SESS_KEY = 'kim_teacher_sess_v1';
 const TAB_TITLES = {
   result: '🔍 റിസൾട്ട് പരിശോധിക്കാം',
   toppers: '🏆 ടോപ്പേഴ്‌സ് ലിസ്റ്റ്',
@@ -748,8 +996,13 @@ let activeMadrasa = CFG.madrasas[0].code;
 let activeYear = CFG.defaultYear || '2027';
 let activeTab = 'result';
 let pendingDeleteYear = null;
+let repActiveCls = 'ALL';
 let isAdminAuth = false;
 let isAdminOpen = false;
+let isTeacherOpen = false;
+let teacherSession = null;
+let teacherDirty = false;
+let teacherDeepLinkHandled = false;
 let adminToken = '';
 let currentAdminUser = 'admin';
 let currentResult = null;
@@ -777,6 +1030,12 @@ function deepMergeConfig(src) {
   out.ann = Object.assign({}, base.ann, src.ann || {});
   out.schedule = Object.assign({}, base.schedule, src.schedule || {});
   out.visibility = Object.assign({}, base.visibility, src.visibility || {});
+  out.teacherPortal = {
+    enabled: !!(src.teacherPortal && src.teacherPortal.enabled),
+    year: String((src.teacherPortal && src.teacherPortal.year) || '').trim(),
+    pins: (src.teacherPortal && src.teacherPortal.pins && typeof src.teacherPortal.pins === 'object')
+      ? Object.assign({}, src.teacherPortal.pins) : {}
+  };
   if (!Array.isArray(out.madrasas) || !out.madrasas.length) out.madrasas = base.madrasas;
   out.madrasas.forEach(m => {
     m.code = String(m.code || 'KIM 0000').trim();
@@ -905,6 +1164,30 @@ function normalizeOptionalNum(val) {
   return Number.isNaN(num) ? '' : num;
 }
 
+function normalizeGender(val) {
+  if (val === '' || val === null || val === undefined) return '';
+  const s = String(val).trim().toUpperCase();
+  if (s === 'B' || s === 'BOY' || s === 'BOYS' || s === 'M' || s === 'MALE' || s === 'ആൺ') return 'B';
+  if (s === 'G' || s === 'GIRL' || s === 'GIRLS' || s === 'F' || s === 'FEMALE' || s === 'പെൺ') return 'G';
+  return '';
+}
+
+function normalizeRollNo(val) {
+  if (val === '' || val === null || val === undefined) return '';
+  return String(val).trim();
+}
+
+function sortStudentsByRoll(a, b) {
+  const ra = String(a.RollNo || '').trim(), rb = String(b.RollNo || '').trim();
+  if (ra && rb) {
+    const na = Number(ra), nb = Number(rb);
+    if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
+    if (ra !== rb) return ra.localeCompare(rb, undefined, { numeric: true });
+  } else if (ra) return -1;
+  else if (rb) return 1;
+  return String(a.RegNo || '').localeCompare(String(b.RegNo || ''), undefined, { numeric: true });
+}
+
 function normalizeStudents(arr, fallbackYear) {
   if (!Array.isArray(arr)) return [];
   const defYr = String(fallbackYear || (CFG && CFG.defaultYear) || '2027').trim();
@@ -917,7 +1200,9 @@ function normalizeStudents(arr, fallbackYear) {
       RegNo: String(r.RegNo || '').trim(),
       StudentName: String(r.StudentName || '').trim(),
       WorkingDays: normalizeOptionalNum(r.WorkingDays),
-      DaysAttended: normalizeOptionalNum(r.DaysAttended)
+      DaysAttended: normalizeOptionalNum(r.DaysAttended),
+      Gender: normalizeGender(r.Gender),
+      RollNo: normalizeRollNo(r.RollNo)
     };
     for (let k = 1; k <= 10; k++) {
       o['Sub' + k] = normalizeMarkValue(r['Sub' + k]);
@@ -927,7 +1212,9 @@ function normalizeStudents(arr, fallbackYear) {
 }
 
 function unpackStudents(data, fallbackYear) {
-  if (data && data.fmt === 'compact' && Array.isArray(data.rows)) {
+  if (data && (data.fmt === 'compact2' || data.fmt === 'compact') && Array.isArray(data.rows)) {
+    const isV2 = data.fmt === 'compact2';
+    const subOff = isV2 ? 8 : 6;
     const defYr = String(fallbackYear || (CFG && CFG.defaultYear) || '2027').trim();
     return data.rows.map(row => {
       const o = {
@@ -937,10 +1224,12 @@ function unpackStudents(data, fallbackYear) {
         RegNo: String(row[3] || '').trim(),
         StudentName: String(row[4] || '').trim(),
         WorkingDays: normalizeOptionalNum(row[5]),
-        DaysAttended: normalizeOptionalNum(row[6])
+        DaysAttended: normalizeOptionalNum(row[6]),
+        Gender: isV2 ? normalizeGender(row[7]) : '',
+        RollNo: isV2 ? normalizeRollNo(row[8]) : ''
       };
       for (let k = 1; k <= 10; k++) {
-        o['Sub' + k] = normalizeMarkValue(row[6 + k]);
+        o['Sub' + k] = normalizeMarkValue(row[subOff + k]);
       }
       return o;
     }).filter(r => r.RegNo || r.StudentName);
@@ -1003,6 +1292,11 @@ function saveLocalState() {
     delete pubCfg.adminUser;
     delete pubCfg.adminPass;
     delete pubCfg.sheetUrl;
+    pubCfg.teacherPortal = {
+      enabled: !!(pubCfg.teacherPortal && pubCfg.teacherPortal.enabled),
+      year: (pubCfg.teacherPortal && pubCfg.teacherPortal.year) || '',
+      pins: {}
+    };
     const activeYrSet = new Set(getActiveYears().map(y => y.year));
     pubCfg.years = (pubCfg.years || []).filter(y => y.active);
     const pubStudents = isSchedLocked() ? [] : STUDENTS.filter(s => activeYrSet.has(s.Year));
@@ -1104,7 +1398,7 @@ function applyFetchedPayload(data, isAdminMode) {
   if (data.config && typeof data.config === 'object' && Object.keys(data.config).length > 0) {
     CFG = deepMergeConfig(data.config);
   }
-  if (data.fmt === 'compact' || Array.isArray(data.students)) {
+  if (data.fmt === 'compact2' || data.fmt === 'compact' || Array.isArray(data.students)) {
     const unpacked = unpackStudents(data, CFG.defaultYear);
     if (isAdminMode || unpacked.length > 0 || data.locked === true || (data.config && Object.keys(data.config).length > 0)) {
       STUDENTS = unpacked;
@@ -1485,6 +1779,8 @@ function refreshUI() {
   const logoSrc = safeImgSrc(CFG.logo, DEFAULT_LOGO_URI);
 
   document.getElementById('hdrPortal').textContent = CFG.portalName || 'KIM Online';
+  const tBtn = document.getElementById('teacherHdrBtn');
+  if (tBtn) tBtn.classList.toggle('hidden', !(CFG.teacherPortal && CFG.teacherPortal.enabled));
   document.getElementById('hdrLogo').innerHTML = `<img src="${esc(logoSrc)}" alt="KIM">`;
   document.getElementById('hdrMadName').textContent = m.name;
   document.getElementById('hdrMadMeta').textContent = placeCode(m) + (activeYear ? ` • 📅 ${activeYear}` : '');
@@ -1753,6 +2049,50 @@ function canvasToPdf(cv, filename) {
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 4000);
   toast('✅ PDF ഫയൽ ഡൗൺലോഡ് ചെയ്തു!');
+}
+
+function canvasesToPdf(canvases, filename) {
+  if (!canvases || !canvases.length) return;
+  if (canvases.length === 1) return canvasToPdf(canvases[0], filename);
+  const enc = s => Uint8Array.from(s, c => c.charCodeAt(0) & 255);
+  const parts = [], offs = [0]; let pos = 0;
+  const addS = s => { const b = enc(s); parts.push(b); pos += b.length; };
+  const addB = b => { parts.push(b); pos += b.length; };
+
+  const pages = canvases.map(cv => {
+    const bin = atob(cv.toDataURL('image/jpeg', 0.92).split(',')[1]);
+    const img = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) img[i] = bin.charCodeAt(i);
+    const pw = 595.28, ph = Number(((cv.height * pw) / cv.width).toFixed(2));
+    return { w: cv.width, h: cv.height, pw, ph, img };
+  });
+
+  const pageIds = pages.map((_, i) => 3 + i * 3);
+  addS('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  offs.push(pos); addS('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  offs.push(pos); addS(`2 0 obj\n<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${pages.length} >>\nendobj\n`);
+
+  pages.forEach((pg, i) => {
+    const pId = 3 + i * 3, imId = pId + 1, cId = pId + 2;
+    offs.push(pos); addS(`${pId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pg.pw} ${pg.ph}] /Resources << /XObject << /Im${i} ${imId} 0 R >> >> /Contents ${cId} 0 R >>\nendobj\n`);
+    offs.push(pos); addS(`${imId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pg.w} /Height ${pg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.img.length} >>\nstream\n`);
+    addB(pg.img); addS('\nendstream\nendobj\n');
+    const cs = `q\n${pg.pw} 0 0 ${pg.ph} 0 0 cm\n/Im${i} Do\nQ\n`;
+    offs.push(pos); addS(`${cId} 0 obj\n<< /Length ${cs.length} >>\nstream\n${cs}endstream\nendobj\n`);
+  });
+
+  const xref = pos;
+  addS(`xref\n0 ${offs.length}\n0000000000 65535 f \n`);
+  for (let i = 1; i < offs.length; i++) addS(String(offs[i]).padStart(10, '0') + ' 00000 n \n');
+  addS(`trailer\n<< /Size ${offs.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+
+  const out = new Uint8Array(pos); let p = 0;
+  parts.forEach(b => { out.set(b, p); p += b.length; });
+  const url = URL.createObjectURL(new Blob([out], { type: 'application/pdf' }));
+  const a = document.createElement('a'); a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast(`✅ PDF ഫയൽ ഡൗൺലോഡ് ചെയ്തു (${pages.length} പേജ്)!`);
 }
 
 function downloadCanvasPng(canvasId, filename) {
@@ -2305,11 +2645,13 @@ function doLogout() {
 }
 
 function showAdmTab(n) {
-  for (let i = 1; i <= 9; i++) {
+  for (let i = 1; i <= 11; i++) {
     document.getElementById('aPane-' + i).classList.toggle('hidden', i !== n);
     document.getElementById('aTab-' + i).classList.toggle('active', i === n);
   }
   if (n === 3) drawAnnPoster();
+  if (n === 10) renderAdmReport();
+  if (n === 11) renderAdmTeacherPortalTab();
 }
 
 function setVis(k, v) { CFG.visibility[k] = !!v; onAdminMutate(); updVisUI(); toast(`${TAB_TITLES[k]} ${v ? '✅ ഓൺ' : '⛔ ഓഫ്'}`); }
@@ -2405,6 +2747,8 @@ function renderAdmin() {
   renderAdmYears();
   renderAdmClsSub();
   renderAdmStuSec();
+  renderAdmReport();
+  renderAdmTeacherPortalTab();
 }
 
 function renderAdmClsSub() {
@@ -2436,6 +2780,7 @@ function renderAdmSubs() {
 }
 
 function renderAdmYears() {
+  initPromoControls();
   const nxt = suggestNextYear();
   const yInp = document.getElementById('newYearInp');
   const tInp = document.getElementById('newYearTitle');
@@ -2585,9 +2930,13 @@ function renderAdmStuSec() {
       `<option value="${esc(y.year)}" ${y.year === targetY ? 'selected' : ''}>📅 ${esc(y.year)} ${y.active ? '✅' : '📦 (Inactive)'}</option>`
     ).join('');
   }
+  const yr = (ySel && ySel.value) || activeYear || CFG.defaultYear;
   const m = getM(document.getElementById('aStuMad').value), sel = document.getElementById('aStuCls');
   const cur = m.classes.includes(sel.value) ? sel.value : m.classes[0];
-  sel.innerHTML = m.classes.map(c => `<option value="${esc(c)}" ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  sel.innerHTML = m.classes.map(c => {
+    const cnt = STUDENTS.filter(s => s.Year === yr && s.MadrasaCode === m.code && s.Class === c).length;
+    return `<option value="${esc(c)}" ${c === cur ? 'selected' : ''}>${esc(c)} (${cnt})</option>`;
+  }).join('');
   renderAdmStuTbl();
 }
 
@@ -2598,18 +2947,707 @@ function renderAdmStuTbl() {
   const subs = getSubs(m, cls);
   const rows = STUDENTS.map((st, idx) => {
     if (st.Year !== yr || st.MadrasaCode !== m.code || st.Class !== cls) return '';
+    const gVal = normalizeGender(st.Gender);
     return `<tr>
-      <td><input class="inp" style="width:86px;margin:0" value="${esc(st.RegNo)}" onchange="updStu(${idx},'RegNo',this.value)"></td>
-      <td><input class="inp" style="width:150px;margin:0" value="${esc(st.StudentName)}" onchange="updStu(${idx},'StudentName',this.value)"></td>
-      <td><input type="number" class="inp" style="width:64px;margin:0" placeholder="-" value="${st.WorkingDays === '' || st.WorkingDays === undefined || st.WorkingDays === null ? '' : st.WorkingDays}" onchange="updStu(${idx},'WorkingDays',normalizeOptionalNum(this.value))"></td>
-      <td><input type="number" class="inp" style="width:64px;margin:0" placeholder="-" value="${st.DaysAttended === '' || st.DaysAttended === undefined || st.DaysAttended === null ? '' : st.DaysAttended}" onchange="updStu(${idx},'DaysAttended',normalizeOptionalNum(this.value))"></td>
-      ${subs.map(sub => `<td><input type="text" class="inp" style="width:58px;margin:0;text-align:center;text-transform:uppercase" placeholder="0 / A" value="${st[sub.key] === '' || st[sub.key] === undefined ? '' : esc(st[sub.key])}" onchange="updStuMark(${idx},'${sub.key}',this)"></td>`).join('')}
+      <td><input class="inp" style="width:52px;margin:0;text-align:center" placeholder="-" value="${esc(st.RollNo || '')}" onchange="updStu(${idx},'RollNo',normalizeRollNo(this.value))"></td>
+      <td><select class="inp" style="width:68px;margin:0;padding:7px 4px" onchange="updStu(${idx},'Gender',normalizeGender(this.value))">
+        <option value="" ${gVal === '' ? 'selected' : ''}>—</option>
+        <option value="B" ${gVal === 'B' ? 'selected' : ''}>👦 B</option>
+        <option value="G" ${gVal === 'G' ? 'selected' : ''}>👧 G</option>
+      </select></td>
+      <td><input class="inp" style="width:82px;margin:0" value="${esc(st.RegNo)}" onchange="updStu(${idx},'RegNo',this.value.trim())"></td>
+      <td><input class="inp" style="width:150px;margin:0" value="${esc(st.StudentName)}" onchange="updStu(${idx},'StudentName',this.value.trim())"></td>
+      <td><input type="number" class="inp" style="width:62px;margin:0" placeholder="-" value="${st.WorkingDays === '' || st.WorkingDays === undefined || st.WorkingDays === null ? '' : st.WorkingDays}" onchange="updStu(${idx},'WorkingDays',normalizeOptionalNum(this.value))"></td>
+      <td><input type="number" class="inp" style="width:62px;margin:0" placeholder="-" value="${st.DaysAttended === '' || st.DaysAttended === undefined || st.DaysAttended === null ? '' : st.DaysAttended}" onchange="updStu(${idx},'DaysAttended',normalizeOptionalNum(this.value))"></td>
+      ${subs.map(sub => `<td><input type="text" class="inp" style="width:56px;margin:0;text-align:center;text-transform:uppercase" placeholder="0 / A" value="${st[sub.key] === '' || st[sub.key] === undefined ? '' : esc(st[sub.key])}" onchange="updStuMark(${idx},'${sub.key}',this)"></td>`).join('')}
       <td><button type="button" class="btn btn-red" onclick="delStu(${idx})">🗑️</button></td>
     </tr>`;
   }).join('');
   document.getElementById('aStuTbl').innerHTML = `
-    <thead><tr><th>RegNo</th><th>പേര്</th><th>പ്രവൃത്തി ദിവസം</th><th>ഹാജർ</th>${subs.map(s => `<th>${esc(s.name)}</th>`).join('')}<th>Del</th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="${subs.length + 5}" style="text-align:center">ഈ ക്ലാസ്സിൽ വിദ്യാർത്ഥികളില്ല</td></tr>`}</tbody>`;
+    <thead><tr><th>Roll</th><th>B/G</th><th>RegNo</th><th>പേര്</th><th>പ്രവൃത്തി</th><th>ഹാജർ</th>${subs.map(s => `<th>${esc(s.name)}</th>`).join('')}<th>Del</th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="${subs.length + 7}" style="text-align:center">ഈ ക്ലാസ്സിൽ വിദ്യാർത്ഥികളില്ല</td></tr>`}</tbody>`;
+}
+
+function autoNumberClassRolls() {
+  const ySel = document.getElementById('aStuYear');
+  const yr = (ySel && ySel.value) || activeYear || CFG.defaultYear;
+  const m = getM(document.getElementById('aStuMad').value), cls = document.getElementById('aStuCls').value || m.classes[0];
+  const indices = [];
+  STUDENTS.forEach((st, idx) => {
+    if (st.Year === yr && st.MadrasaCode === m.code && st.Class === cls) indices.push(idx);
+  });
+  if (!indices.length) return toast('⚠️ ഈ ക്ലാസ്സിൽ വിദ്യാർത്ഥികളില്ല');
+  const gRank = g => g === 'B' ? 0 : g === 'G' ? 1 : 2;
+  indices.sort((ia, ib) => {
+    const a = STUDENTS[ia], b = STUDENTS[ib];
+    const gr = gRank(normalizeGender(a.Gender)) - gRank(normalizeGender(b.Gender));
+    if (gr !== 0) return gr;
+    return String(a.RegNo || '').localeCompare(String(b.RegNo || ''), undefined, { numeric: true });
+  });
+  indices.forEach((idx, i) => { STUDENTS[idx].RollNo = String(i + 1); });
+  onAdminMutate();
+  renderAdmStuTbl();
+  toast(`🔢 ${cls}: ${indices.length} കുട്ടികൾക്കും RollNo (1–${indices.length}) നൽകി!`);
+}
+
+
+/* ==========================================================================
+   ADMIN SEC 9B: YEAR-END STUDENT PROMOTION / BRANCH TRANSFER / TC TOOL
+   ========================================================================== */
+let promoRowsCache = [];
+
+function initPromoControls() {
+  const fy = document.getElementById('prFromYear');
+  const ty = document.getElementById('prToYear');
+  const fm = document.getElementById('prFromMad');
+  const tm = document.getElementById('prToMad');
+  if (!fy || !ty || !fm || !tm) return;
+
+  const yOpts = (cur) => CFG.years.map(y =>
+    `<option value="${esc(y.year)}" ${y.year === cur ? 'selected' : ''}>📅 ${esc(y.year)} ${y.active ? '✅' : '📦'}</option>`
+  ).join('');
+
+  const defFromY = CFG.years.some(y => y.year === fy.value) ? fy.value : (CFG.years[1]?.year || CFG.years[0]?.year || '');
+  const defToY = CFG.years.some(y => y.year === ty.value) ? ty.value : (CFG.years[0]?.year || '');
+  fy.innerHTML = yOpts(defFromY);
+  ty.innerHTML = yOpts(defToY);
+
+  const mOpts = (cur) => CFG.madrasas.map(m =>
+    `<option value="${esc(m.code)}" ${m.code === cur ? 'selected' : ''}>${esc(m.code)} — ${esc(m.shortName || m.name)}</option>`
+  ).join('');
+  const defFromM = CFG.madrasas.some(m => m.code === fm.value) ? fm.value : activeMadrasa;
+  const defToM = CFG.madrasas.some(m => m.code === tm.value) ? tm.value : defFromM;
+  fm.innerHTML = mOpts(defFromM);
+  tm.innerHTML = mOpts(defToM);
+
+  fillPromoClasses('from');
+  fillPromoClasses('to');
+  autoSuggestToClass();
+}
+
+function fillPromoClasses(side) {
+  const mEl = document.getElementById(side === 'from' ? 'prFromMad' : 'prToMad');
+  const cEl = document.getElementById(side === 'from' ? 'prFromCls' : 'prToCls');
+  if (!mEl || !cEl) return;
+  const m = getM(mEl.value);
+  const prev = cEl.value;
+  cEl.innerHTML = m.classes.map(c => `<option value="${esc(c)}" ${c === prev ? 'selected' : ''}>${esc(c)}</option>`).join('');
+}
+
+function autoSuggestToClass() {
+  const fc = document.getElementById('prFromCls')?.value || '';
+  const tm = getM(document.getElementById('prToMad')?.value);
+  const tcEl = document.getElementById('prToCls');
+  if (!fc || !tm || !tcEl) return;
+  const idx = tm.classes.indexOf(fc);
+  if (idx >= 0 && idx + 1 < tm.classes.length) {
+    tcEl.value = tm.classes[idx + 1];
+    return;
+  }
+  const m = fc.match(/(\d+)/);
+  if (m) {
+    const nextNum = String(Number(m[1]) + 1);
+    const hit = tm.classes.find(c => c.includes(nextNum));
+    if (hit) tcEl.value = hit;
+  }
+}
+
+function clearPromoPreview() {
+  promoRowsCache = [];
+  const area = document.getElementById('promoArea');
+  if (area) area.classList.add('hidden');
+}
+
+function loadPromoList() {
+  const fromY = document.getElementById('prFromYear').value;
+  const fromM = document.getElementById('prFromMad').value;
+  const fromC = document.getElementById('prFromCls').value;
+  const toY = document.getElementById('prToYear').value;
+  const toM = document.getElementById('prToMad').value;
+  const toC = document.getElementById('prToCls').value;
+
+  if (!fromY || !toY) return toast('⚠️ പഴയ വർഷവും പുതിയ വർഷവും തിരഞ്ഞെടുക്കുക!');
+  if (fromY === toY) return toast('⚠️ ആദ്യം മുകളിൽ പുതിയൊരു വർഷം (ഉദാ: 2027-28) ചേർത്ത് To Year ആയി തിരഞ്ഞെടുക്കുക!');
+
+  const mObj = getM(fromM);
+  const existingInTarget = new Set(
+    STUDENTS.filter(s => s.Year === toY).map(s => String(s.RegNo || '').trim().toUpperCase())
+  );
+
+  const list = STUDENTS
+    .filter(s => s.Year === fromY && s.MadrasaCode === fromM && s.Class === fromC)
+    .sort(sortStudentsByRoll);
+
+  if (!list.length) {
+    clearPromoPreview();
+    return toast(`⚠️ ${fromY} / ${fromC}-ൽ വിദ്യാർത്ഥികളൊന്നും ഇല്ല!`);
+  }
+
+  promoRowsCache = list.map(st => {
+    const ev = evalStu(st, mObj);
+    const hasAnyMarks = ev.subResults.some(x => x.obtained > 0 || x.isAbsent);
+    const alreadyExists = existingInTarget.has(String(st.RegNo || '').trim().toUpperCase());
+    const defaultAction = alreadyExists ? 'skip_dup' : (hasAnyMarks && !ev.pass ? 'repeat' : 'promote');
+    return {
+      st,
+      pass: ev.pass,
+      hasAnyMarks,
+      alreadyExists,
+      action: defaultAction,
+      targetMad: defaultAction === 'repeat' ? fromM : toM,
+      targetCls: defaultAction === 'repeat' ? fromC : toC
+    };
+  });
+
+  renderPromoTable();
+  document.getElementById('promoArea').classList.remove('hidden');
+}
+
+function onPromoActionChange(i, act) {
+  const r = promoRowsCache[i];
+  if (!r || r.alreadyExists) return;
+  const fromM = document.getElementById('prFromMad').value;
+  const fromC = document.getElementById('prFromCls').value;
+  const toM = document.getElementById('prToMad').value;
+  const toC = document.getElementById('prToCls').value;
+  r.action = act;
+  if (act === 'promote') {
+    r.targetMad = toM;
+    r.targetCls = toC;
+  } else if (act === 'repeat') {
+    r.targetMad = fromM;
+    r.targetCls = fromC;
+  }
+  renderPromoTable();
+}
+
+function onPromoBranchChange(i, newMad) {
+  const r = promoRowsCache[i];
+  if (!r || r.alreadyExists) return;
+  r.targetMad = newMad;
+  const m = getM(newMad);
+  if (m && Array.isArray(m.classes) && m.classes.length && !m.classes.includes(r.targetCls)) {
+    const fromC = document.getElementById('prFromCls').value;
+    const toC = document.getElementById('prToCls').value;
+    if (r.action === 'repeat' && m.classes.includes(fromC)) r.targetCls = fromC;
+    else if (r.action === 'promote' && m.classes.includes(toC)) r.targetCls = toC;
+    else r.targetCls = m.classes[0];
+  }
+  renderPromoTable();
+}
+
+function onPromoClassChange(i, newCls) {
+  const r = promoRowsCache[i];
+  if (!r || r.alreadyExists) return;
+  r.targetCls = newCls;
+  renderPromoTable();
+}
+
+function renderPromoTable() {
+  const fromM = document.getElementById('prFromMad').value;
+  const toY = document.getElementById('prToYear').value;
+
+  const pCnt = promoRowsCache.filter(r => r.action === 'promote').length;
+  const rCnt = promoRowsCache.filter(r => r.action === 'repeat').length;
+  const tCnt = promoRowsCache.filter(r => r.action === 'tc').length;
+  const trCnt = promoRowsCache.filter(r => !r.alreadyExists && (r.action === 'promote' || r.action === 'repeat') && r.targetMad !== fromM).length;
+  document.getElementById('promoSummaryTxt').textContent =
+    `ആകെ ${promoRowsCache.length} കുട്ടികൾ • ✅ പ്രമോട്ട്: ${pCnt} • 🔁 അതേ ക്ലാസ്സ്: ${rCnt} • 🚪 TC: ${tCnt}` + (trCnt ? ` • 🔄 ബ്രാഞ്ച് മാറ്റം: ${trCnt}` : '');
+
+  const rowsHtml = promoRowsCache.map((r, i) => {
+    const gTag = r.st.Gender === 'B' ? '👦 B' : r.st.Gender === 'G' ? '👧 G' : '—';
+    const resBadge = !r.hasAnyMarks ? '—' : (r.pass ? '✅ Pass' : '❌ Fail');
+    if (r.alreadyExists) {
+      return `<tr>
+        <td>${i + 1}</td>
+        <td style="text-align:center">${esc(r.st.RollNo || '—')}</td>
+        <td style="text-align:center">${gTag}</td>
+        <td style="white-space:nowrap">${esc(r.st.RegNo)}</td>
+        <td>${esc(r.st.StudentName)}</td>
+        <td style="text-align:center;white-space:nowrap;color:${r.pass ? '#007965' : '#dc2626'}">${resBadge}</td>
+        <td colspan="3" style="text-align:center;color:#64748b;font-size:11.5px;font-weight:800">ℹ️ ${esc(toY)}-ൽ ഇതിനകം ചേർത്തിട്ടുണ്ട്</td>
+      </tr>`;
+    }
+
+    const actSelect = `<select class="inp" style="margin:0;padding:6px 7px;min-width:132px" onchange="onPromoActionChange(${i},this.value)">
+      <option value="promote" ${r.action === 'promote' ? 'selected' : ''}>✅ പ്രമോട്ട്</option>
+      <option value="repeat" ${r.action === 'repeat' ? 'selected' : ''}>🔁 അതേ ക്ലാസ്സ്</option>
+      <option value="tc" ${r.action === 'tc' ? 'selected' : ''}>🚪 പഠനം നിർത്തി (TC)</option>
+    </select>`;
+
+    let madCell = `<span style="color:#94a3b8;font-size:11.5px">— (TC)</span>`;
+    let clsCell = `<span style="color:#94a3b8;font-size:11.5px">—</span>`;
+    if (r.action !== 'tc') {
+      const destMObj = getM(r.targetMad);
+      const isBranchChanged = r.targetMad !== fromM;
+      const madOpts = CFG.madrasas.map(m =>
+        `<option value="${esc(m.code)}" ${m.code === r.targetMad ? 'selected' : ''}>${esc(m.shortName || m.name)} (${esc(m.code)})</option>`
+      ).join('');
+      const clsList = (destMObj && destMObj.classes && destMObj.classes.length) ? destMObj.classes : [r.targetCls || 'Class 1'];
+      const clsOpts = clsList.map(c =>
+        `<option value="${esc(c)}" ${c === r.targetCls ? 'selected' : ''}>${esc(c)}</option>`
+      ).join('');
+      madCell = `<select class="inp" style="margin:0;padding:6px 7px;min-width:145px;${isBranchChanged ? 'border-color:#007965;background:#e6f7ef' : ''}" onchange="onPromoBranchChange(${i},this.value)">${madOpts}</select>`;
+      clsCell = `<select class="inp" style="margin:0;padding:6px 7px;min-width:98px" onchange="onPromoClassChange(${i},this.value)">${clsOpts}</select>`;
+    }
+
+    return `<tr>
+      <td>${i + 1}</td>
+      <td style="text-align:center">${esc(r.st.RollNo || '—')}</td>
+      <td style="text-align:center">${gTag}</td>
+      <td style="white-space:nowrap">${esc(r.st.RegNo)}</td>
+      <td>${esc(r.st.StudentName)}</td>
+      <td style="text-align:center;white-space:nowrap;color:${r.pass ? '#007965' : '#dc2626'}">${resBadge}</td>
+      <td>${actSelect}</td>
+      <td>${madCell}</td>
+      <td>${clsCell}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('promoTbl').innerHTML = `
+    <thead><tr><th>#</th><th>Roll</th><th>B/G</th><th>RegNo</th><th>പേര്</th><th>ഫലം</th><th>നടപടി (${esc(toY)})</th><th>പുതിയ ബ്രാഞ്ച്</th><th>പുതിയ ക്ലാസ്സ്</th></tr></thead>
+    <tbody>${rowsHtml}</tbody>`;
+}
+
+function bulkPromoAction(act) {
+  const fromM = document.getElementById('prFromMad').value;
+  const fromC = document.getElementById('prFromCls').value;
+  const toM = document.getElementById('prToMad').value;
+  const toC = document.getElementById('prToCls').value;
+  promoRowsCache.forEach(r => {
+    if (r.alreadyExists) return;
+    r.action = act;
+    if (act === 'promote') { r.targetMad = toM; r.targetCls = toC; }
+    else if (act === 'repeat') { r.targetMad = fromM; r.targetCls = fromC; }
+  });
+  renderPromoTable();
+}
+
+function executePromotion() {
+  if (!promoRowsCache.length) return;
+  const fromM = document.getElementById('prFromMad').value;
+  const fromC = document.getElementById('prFromCls').value;
+  const toY = document.getElementById('prToYear').value;
+  const toM = document.getElementById('prToMad').value;
+  const toC = document.getElementById('prToCls').value;
+  const autoRoll = !!document.getElementById('prAutoRollChk')?.checked;
+
+  const existingSet = new Set(
+    STUDENTS.filter(s => s.Year === toY).map(s => String(s.RegNo || '').trim().toUpperCase())
+  );
+
+  let promoted = 0, repeated = 0, skippedTC = 0, transferred = 0;
+  const touchedBuckets = new Set();
+
+  promoRowsCache.forEach(r => {
+    if (r.alreadyExists || r.action === 'skip_dup') return;
+    if (r.action === 'tc') { skippedTC++; return; }
+    const regKey = String(r.st.RegNo || '').trim().toUpperCase();
+    if (regKey && existingSet.has(regKey)) return;
+
+    const destMad = r.targetMad || (r.action === 'repeat' ? fromM : toM);
+    const destCls = r.targetCls || (r.action === 'repeat' ? fromC : toC);
+    const newStu = {
+      Year: toY,
+      MadrasaCode: destMad,
+      Class: destCls,
+      RegNo: r.st.RegNo,
+      StudentName: r.st.StudentName,
+      WorkingDays: '',
+      DaysAttended: '',
+      Gender: normalizeGender(r.st.Gender),
+      RollNo: autoRoll ? '' : normalizeRollNo(r.st.RollNo)
+    };
+    for (let k = 1; k <= 10; k++) newStu['Sub' + k] = '';
+    STUDENTS.push(newStu);
+    if (regKey) existingSet.add(regKey);
+    touchedBuckets.add(`${destMad}|${destCls}`);
+    if (destMad !== fromM) transferred++;
+    if (r.action === 'repeat') repeated++;
+    else promoted++;
+  });
+
+  if (promoted + repeated === 0) {
+    return toast('ℹ️ പുതുതായി ചേർക്കാൻ വിദ്യാർത്ഥികളൊന്നുമില്ല.');
+  }
+
+  // Auto-number RollNo (Boys first, then Girls) for destination classes if requested
+  if (autoRoll) {
+    const gRank = g => g === 'B' ? 0 : g === 'G' ? 1 : 2;
+    touchedBuckets.forEach(bk => {
+      const [dm, dc] = bk.split('|');
+      const idxs = [];
+      STUDENTS.forEach((st, i) => {
+        if (st.Year === toY && st.MadrasaCode === dm && st.Class === dc) idxs.push(i);
+      });
+      idxs.sort((ia, ib) => {
+        const a = STUDENTS[ia], b = STUDENTS[ib];
+        const gr = gRank(normalizeGender(a.Gender)) - gRank(normalizeGender(b.Gender));
+        if (gr !== 0) return gr;
+        return String(a.RegNo || '').localeCompare(String(b.RegNo || ''), undefined, { numeric: true });
+      });
+      idxs.forEach((idx, i) => { STUDENTS[idx].RollNo = String(i + 1); });
+    });
+  }
+
+  onAdminMutate();
+  refreshUI();
+  loadPromoList();
+  toast(`🎓 ${toY}-ലേക്ക് ${promoted} പ്രമോട്ട്${repeated ? `, ${repeated} അതേ ക്ലാസ്സ്` : ''}${transferred ? `, ${transferred} ബ്രാഞ്ച് മാറ്റം` : ''}${skippedTC ? `, ${skippedTC} TC` : ''}!`);
+}
+
+/* ==========================================================================
+   ADMIN SEC 10: CLASS-WISE STUDENT COUNT (BOYS/GIRLS/TOTAL), LIST & PDF
+   ========================================================================== */
+function getAdmReportScope() {
+  const ySel = document.getElementById('aRepYear');
+  const mSel = document.getElementById('aRepMad');
+  const yr = (ySel && ySel.value) || activeYear || CFG.defaultYear || (CFG.years[0] && CFG.years[0].year) || '2027';
+  const madCode = (mSel && mSel.value) || activeMadrasa;
+  return { yr, madCode };
+}
+
+function getAdmReportRows(yr, madCode, clsFilter, genderFilter = 'ALL') {
+  const madMap = new Map(CFG.madrasas.map(m => [m.code, m]));
+  return STUDENTS
+    .filter(st =>
+      st.Year === yr &&
+      (madCode === 'ALL' || st.MadrasaCode === madCode) &&
+      (clsFilter === 'ALL' || st.Class === clsFilter) &&
+      (genderFilter === 'ALL' || normalizeGender(st.Gender) === genderFilter)
+    )
+    .map(st => {
+      const m = madMap.get(st.MadrasaCode) || CFG.madrasas[0];
+      return { ...evalStu(st, m), Gender: normalizeGender(st.Gender), RollNo: normalizeRollNo(st.RollNo), _madName: m ? m.name : st.MadrasaCode, _rank: getRank(st, m) };
+    })
+    .sort(sortStudentsByRoll);
+}
+
+function renderAdmReport() {
+  const ySel = document.getElementById('aRepYear');
+  const mSel = document.getElementById('aRepMad');
+  if (!ySel || !mSel) return;
+
+  const prevY = ySel.value;
+  const targetY = CFG.years.some(y => y.year === prevY) ? prevY : (activeYear || CFG.defaultYear || CFG.years[0].year);
+  ySel.innerHTML = CFG.years.map(y =>
+    `<option value="${esc(y.year)}" ${y.year === targetY ? 'selected' : ''}>📅 ${esc(y.year)} ${y.active ? '✅' : '📦 (Inactive)'}</option>`
+  ).join('');
+
+  const prevM = mSel.value;
+  const validM = prevM === 'ALL' || CFG.madrasas.some(x => x.code === prevM);
+  const targetM = validM ? prevM : activeMadrasa;
+  mSel.innerHTML = `<option value="ALL" ${targetM === 'ALL' ? 'selected' : ''}>🕌 എല്ലാ മദ്റസകളും</option>` +
+    CFG.madrasas.map(x => `<option value="${esc(x.code)}" ${x.code === targetM ? 'selected' : ''}>${esc(x.code)} — ${esc(x.name)}</option>`).join('');
+
+  const { yr, madCode } = getAdmReportScope();
+  const allRows = getAdmReportRows(yr, madCode, 'ALL', 'ALL');
+  const boysCnt = allRows.filter(r => r.Gender === 'B').length;
+  const girlsCnt = allRows.filter(r => r.Gender === 'G').length;
+  const passCnt = allRows.filter(r => r.pass).length;
+  const failCnt = allRows.length - passCnt;
+  const passPct = allRows.length ? ((passCnt / allRows.length) * 100).toFixed(1) : '0.0';
+
+  let classList = [];
+  if (madCode !== 'ALL') {
+    const m = getM(madCode);
+    classList = [...m.classes];
+    allRows.forEach(r => { if (r.Class && !classList.includes(r.Class)) classList.push(r.Class); });
+  } else {
+    const seen = new Set();
+    CFG.madrasas.forEach(m => m.classes.forEach(c => { if (!seen.has(c)) { seen.add(c); classList.push(c); } }));
+    allRows.forEach(r => { if (r.Class && !seen.has(r.Class)) { seen.add(r.Class); classList.push(r.Class); } });
+  }
+  if (repActiveCls !== 'ALL' && !classList.includes(repActiveCls)) repActiveCls = 'ALL';
+
+  const activeClsCount = classList.filter(c => allRows.some(r => r.Class === c)).length;
+
+  document.getElementById('aRepKpi').innerHTML = `
+    <div class="stat-box"><div class="sl">👨‍🎓 ആകെ കുട്ടികൾ</div><div class="sv">${allRows.length}</div></div>
+    <div class="stat-box" style="background:#eff6ff;border-color:#93c5fd"><div class="sl" style="color:#1d4ed8">👦 ആൺ (Boys)</div><div class="sv" style="color:#1e3a8a">${boysCnt}</div></div>
+    <div class="stat-box" style="background:#fdf2f8;border-color:#f9a8d4"><div class="sl" style="color:#be185d">👧 പെൺ (Girls)</div><div class="sv" style="color:#831843">${girlsCnt}</div></div>
+    <div class="stat-box at"><div class="sl">✅ വിജയം / ❌ പരാജയം</div><div class="sv" style="font-size:14px">${passCnt} (${passPct}%) / ${failCnt}</div></div>
+    <div class="stat-box rk"><div class="sl">🏫 ആകെ ക്ലാസ്സുകൾ</div><div class="sv">${activeClsCount} / ${classList.length}</div></div>`;
+
+  // Clickable Class Count Cards with Boys & Girls count!
+  const allCard = `
+    <div class="cls-card ${repActiveCls === 'ALL' ? 'active' : ''}" onclick="selectRepCls('ALL')">
+      <div class="cc-name">📚 എല്ലാം</div>
+      <div class="cc-num">${allRows.length}</div>
+      <div class="cc-sub">👦 ${boysCnt} • 👧 ${girlsCnt}</div>
+    </div>`;
+  const cardsHtml = classList.map(c => {
+    const sub = allRows.filter(r => r.Class === c);
+    const b = sub.filter(r => r.Gender === 'B').length;
+    const g = sub.filter(r => r.Gender === 'G').length;
+    return `
+      <div class="cls-card ${repActiveCls === c ? 'active' : ''}" onclick="selectRepCls('${esc(c)}')">
+        <div class="cc-name">${esc(c)}</div>
+        <div class="cc-num">${sub.length}</div>
+        <div class="cc-sub">👦 ${b} • 👧 ${g}</div>
+      </div>`;
+  }).join('');
+  document.getElementById('aRepClsCards').innerHTML = allCard + cardsHtml;
+
+  renderAdmReportTable();
+}
+
+function selectRepCls(cls) {
+  repActiveCls = cls;
+  renderAdmReport();
+}
+
+function renderAdmReportTable() {
+  const { yr, madCode } = getAdmReportScope();
+  const gFilter = document.getElementById('aRepGender')?.value || 'ALL';
+  const q = (document.getElementById('aRepSearch')?.value || '').trim().toUpperCase();
+  let rows = getAdmReportRows(yr, madCode, repActiveCls, gFilter);
+  if (q) {
+    rows = rows.filter(r =>
+      r.RegNo.toUpperCase().includes(q) ||
+      r.StudentName.toUpperCase().includes(q) ||
+      r.Class.toUpperCase().includes(q) ||
+      String(r.RollNo || '').toUpperCase().includes(q)
+    );
+  }
+  const showMad = madCode === 'ALL';
+  const showCls = repActiveCls === 'ALL';
+  const titleCls = repActiveCls === 'ALL' ? 'എല്ലാ ക്ലാസ്സുകളും' : repActiveCls;
+  const gTagTitle = gFilter === 'B' ? ' (ആൺകുട്ടികൾ)' : gFilter === 'G' ? ' (പെൺകുട്ടികൾ)' : '';
+  document.getElementById('aRepListTitle').textContent = `👨‍🎓 ${titleCls}${gTagTitle} — ആകെ ${rows.length} കുട്ടികൾ`;
+  const editBtn = document.getElementById('aRepEditBtn');
+  if (editBtn) editBtn.classList.toggle('hidden', madCode === 'ALL' || repActiveCls === 'ALL');
+
+  const tbody = rows.length ? rows.map((r, i) => {
+    const hasAbs = r.subResults.some(x => x.isAbsent);
+    const stLbl = r.pass ? '✅ Pass' : (hasAbs ? '⚠️ Absent/Fail' : '❌ Fail');
+    const gBadge = r.Gender === 'B' ? '👦 B' : r.Gender === 'G' ? '👧 G' : '—';
+    return `<tr>
+      <td>${i + 1}</td>
+      <td style="text-align:center;font-weight:900;color:#004d40">${esc(r.RollNo || '—')}</td>
+      <td style="text-align:center;white-space:nowrap">${gBadge}</td>
+      <td style="white-space:nowrap">${esc(r.RegNo)}</td>
+      <td>${esc(r.StudentName)}</td>
+      ${showMad ? `<td style="white-space:nowrap">${esc(r.MadrasaCode)}</td>` : ''}
+      ${showCls ? `<td style="white-space:nowrap">${esc(r.Class)}</td>` : ''}
+      <td style="text-align:center;white-space:nowrap">${r.tot} / ${r.max}</td>
+      <td style="text-align:center;white-space:nowrap;font-weight:900;color:${r.pass ? '#007965' : '#dc2626'}">${stLbl}</td>
+      <td style="text-align:center;white-space:nowrap">${esc(r.attStr)}</td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="${8 + (showMad ? 1 : 0) + (showCls ? 1 : 0)}" style="text-align:center;color:#64748b;padding:16px">വിദ്യാർത്ഥികളൊന്നും ലഭ്യമല്ല</td></tr>`;
+
+  document.getElementById('aRepTbl').innerHTML = `
+    <thead><tr>
+      <th>#</th><th style="text-align:center">Roll</th><th style="text-align:center">B/G</th><th>RegNo</th><th>വിദ്യാർത്ഥിയുടെ പേര്</th>
+      ${showMad ? '<th>മദ്റസ</th>' : ''}
+      ${showCls ? '<th>ക്ലാസ്സ്</th>' : ''}
+      <th style="text-align:center">മാർക്ക്</th><th style="text-align:center">ഫലം</th><th style="text-align:center">ഹാജർ</th>
+    </tr></thead>
+    <tbody>${tbody}</tbody>`;
+}
+
+function jumpFromReportToEdit() {
+  const { yr, madCode } = getAdmReportScope();
+  if (madCode === 'ALL' || repActiveCls === 'ALL') return;
+  showAdmTab(7);
+  const ySel = document.getElementById('aStuYear');
+  const mSel = document.getElementById('aStuMad');
+  const cSel = document.getElementById('aStuCls');
+  if (ySel) ySel.value = yr;
+  if (mSel) mSel.value = madCode;
+  renderAdmStuSec();
+  if (cSel) { cSel.value = repActiveCls; renderAdmStuTbl(); }
+}
+
+function downloadClassSummaryPdf() {
+  const { yr, madCode } = getAdmReportScope();
+  const branches = madCode === 'ALL' ? CFG.madrasas : [getM(madCode)];
+  const summaryRows = [];
+  branches.forEach(m => {
+    const mRows = getAdmReportRows(yr, m.code, 'ALL', 'ALL');
+    const clsList = [...m.classes];
+    mRows.forEach(r => { if (r.Class && !clsList.includes(r.Class)) clsList.push(r.Class); });
+    clsList.forEach(c => {
+      const sub = mRows.filter(r => r.Class === c);
+      if (!sub.length && madCode === 'ALL') return;
+      const b = sub.filter(r => r.Gender === 'B').length;
+      const g = sub.filter(r => r.Gender === 'G').length;
+      const p = sub.filter(r => r.pass).length;
+      const f = sub.length - p;
+      summaryRows.push({ mad: `${m.code} (${m.shortName || m.name})`, cls: c, boys: b, girls: g, total: sub.length, pass: p, fail: f });
+    });
+  });
+  if (!summaryRows.length) return toast('⚠️ ഡൗൺലോഡ് ചെയ്യാൻ വിവരങ്ങളില്ല!');
+
+  const grandBoys = summaryRows.reduce((a, r) => a + r.boys, 0);
+  const grandGirls = summaryRows.reduce((a, r) => a + r.girls, 0);
+  const grandTotal = summaryRows.reduce((a, r) => a + r.total, 0);
+  const grandPass = summaryRows.reduce((a, r) => a + r.pass, 0);
+  const grandFail = grandTotal - grandPass;
+
+  const PER_PAGE = 22;
+  const pages = [];
+  const totalPages = Math.max(1, Math.ceil(summaryRows.length / PER_PAGE));
+  const titleMad = madCode === 'ALL' ? 'എല്ലാ മദ്റസകളും' : getM(madCode).name;
+
+  for (let pg = 0; pg < totalPages; pg++) {
+    const slice = summaryRows.slice(pg * PER_PAGE, (pg + 1) * PER_PAGE);
+    const cv = document.createElement('canvas');
+    cv.width = 1080; cv.height = 1528;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1080, 1528);
+    ctx.fillStyle = '#004d40'; ctx.fillRect(0, 0, 1080, 150);
+    rRect(ctx, 36, 25, 100, 100, 20); ctx.fillStyle = '#ffffff'; ctx.fill();
+    try { if (logoImgObj) ctx.drawImage(logoImgObj, 42, 31, 88, 88); } catch (e) {}
+
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#a8e69a'; ctx.font = '800 21px "Noto Sans Malayalam",sans-serif';
+    ctx.fillText(`📅 ${yr}  •  ${getExamTitleForYear(yr)}`, 156, 52);
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 29px "Noto Sans Malayalam",sans-serif';
+    ctx.fillText(`${titleMad} — ക്ലാസ്സ് സമ്മറി (ആൺ / പെൺ)`, 156, 102);
+
+    let y = 178;
+    ctx.fillStyle = '#007965'; rRect(ctx, 36, y, 1008, 48, 10); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 19px "Noto Sans Malayalam",sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('#', 52, y + 24);
+    ctx.fillText(madCode === 'ALL' ? 'മദ്റസ / ക്ലാസ്സ്' : 'ക്ലാസ്സ്', 98, y + 24);
+    ctx.textAlign = 'center';
+    ctx.fillText('ആൺ', 565, y + 24);
+    ctx.fillText('പെൺ', 665, y + 24);
+    ctx.fillText('ആകെ', 765, y + 24);
+    ctx.fillText('വിജയം', 875, y + 24);
+    ctx.fillText('പരാജയം', 985, y + 24);
+    y += 52;
+
+    slice.forEach((r, idx) => {
+      const gIdx = pg * PER_PAGE + idx + 1;
+      ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f0f7f4';
+      ctx.fillRect(36, y, 1008, 52);
+      ctx.fillStyle = '#06362d'; ctx.font = '700 19px "Noto Sans Malayalam",sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(String(gIdx), 52, y + 26);
+      const lbl = madCode === 'ALL' ? `${r.mad} — ${r.cls}` : r.cls;
+      ctx.fillText(lbl.slice(0, 32), 98, y + 26);
+      ctx.textAlign = 'center';
+      ctx.font = '900 20px "Noto Sans Malayalam",sans-serif';
+      ctx.fillStyle = '#1d4ed8'; ctx.fillText(String(r.boys), 565, y + 26);
+      ctx.fillStyle = '#be185d'; ctx.fillText(String(r.girls), 665, y + 26);
+      ctx.fillStyle = '#004d40'; ctx.fillText(String(r.total), 765, y + 26);
+      ctx.fillStyle = '#007965'; ctx.fillText(String(r.pass), 875, y + 26);
+      ctx.fillStyle = '#dc2626'; ctx.fillText(String(r.fail), 985, y + 26);
+      y += 52;
+    });
+
+    if (pg === totalPages - 1) {
+      y += 8;
+      ctx.fillStyle = '#fde047'; rRect(ctx, 36, y, 1008, 56, 12); ctx.fill();
+      ctx.fillStyle = '#422006'; ctx.font = '900 21px "Noto Sans Malayalam",sans-serif';
+      ctx.textAlign = 'left'; ctx.fillText('ആകെ ടോട്ടൽ (GRAND TOTAL)', 56, y + 28);
+      ctx.textAlign = 'center';
+      ctx.fillText(String(grandBoys), 565, y + 28);
+      ctx.fillText(String(grandGirls), 665, y + 28);
+      ctx.fillText(String(grandTotal), 765, y + 28);
+      ctx.fillText(String(grandPass), 875, y + 28);
+      ctx.fillText(String(grandFail), 985, y + 28);
+    }
+
+    ctx.fillStyle = '#64748b'; ctx.font = '700 18px "Noto Sans Malayalam",sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`Page ${pg + 1} / ${totalPages}`, 1040, 1495);
+    pages.push(cv);
+  }
+  canvasesToPdf(pages, `KIM_Class_Summary_${yr}_${madCode.replace(/\s+/g, '_')}.pdf`);
+}
+
+function downloadStudentListPdf() {
+  const { yr, madCode } = getAdmReportScope();
+  const gFilter = document.getElementById('aRepGender')?.value || 'ALL';
+  const q = (document.getElementById('aRepSearch')?.value || '').trim().toUpperCase();
+  let rows = getAdmReportRows(yr, madCode, repActiveCls, gFilter);
+  if (q) {
+    rows = rows.filter(r =>
+      r.RegNo.toUpperCase().includes(q) ||
+      r.StudentName.toUpperCase().includes(q) ||
+      r.Class.toUpperCase().includes(q) ||
+      String(r.RollNo || '').toUpperCase().includes(q)
+    );
+  }
+  if (!rows.length) return toast('⚠️ ഡൗൺലോഡ് ചെയ്യാൻ വിദ്യാർത്ഥികളില്ല!');
+
+  const PER_PAGE = 24;
+  const totalPages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+  const pages = [];
+  const titleMad = madCode === 'ALL' ? 'എല്ലാ മദ്റസകളും' : `${getM(madCode).name} (${madCode})`;
+  const titleCls = repActiveCls === 'ALL' ? 'എല്ലാ ക്ലാസ്സുകളും' : repActiveCls;
+  const gSub = gFilter === 'B' ? ' • ആൺകുട്ടികൾ' : gFilter === 'G' ? ' • പെൺകുട്ടികൾ' : '';
+  const bCnt = rows.filter(r => r.Gender === 'B').length;
+  const gCnt = rows.filter(r => r.Gender === 'G').length;
+
+  for (let pg = 0; pg < totalPages; pg++) {
+    const slice = rows.slice(pg * PER_PAGE, (pg + 1) * PER_PAGE);
+    const cv = document.createElement('canvas');
+    cv.width = 1080; cv.height = 1528;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1080, 1528);
+    ctx.fillStyle = '#004d40'; ctx.fillRect(0, 0, 1080, 150);
+    rRect(ctx, 36, 25, 100, 100, 20); ctx.fillStyle = '#ffffff'; ctx.fill();
+    try { if (logoImgObj) ctx.drawImage(logoImgObj, 42, 31, 88, 88); } catch (e) {}
+
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#a8e69a'; ctx.font = '800 19px "Noto Sans Malayalam",sans-serif';
+    ctx.fillText(`📅 ${yr}  •  ${titleMad}  •  ആകെ ${rows.length} (ആൺ: ${bCnt}, പെൺ: ${gCnt})`, 156, 52);
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 29px "Noto Sans Malayalam",sans-serif';
+    ctx.fillText(`${titleCls}${gSub} — വിദ്യാർത്ഥികളുടെ ലിസ്റ്റ്`, 156, 102);
+
+    let y = 176;
+    ctx.fillStyle = '#007965'; rRect(ctx, 36, y, 1008, 46, 10); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 18px "Noto Sans Malayalam",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Roll', 68, y + 23);
+    ctx.fillText('B/G', 124, y + 23);
+    ctx.textAlign = 'left';
+    ctx.fillText('RegNo', 162, y + 23);
+    ctx.fillText('പേര്', 280, y + 23);
+    ctx.textAlign = 'center';
+    ctx.fillText('ക്ലാസ്സ്', 640, y + 23);
+    ctx.fillText('മാർക്ക്', 765, y + 23);
+    ctx.fillText('ഫലം', 870, y + 23);
+    ctx.fillText('ഹാജർ', 980, y + 23);
+    y += 50;
+
+    slice.forEach((r, idx) => {
+      const gIdx = pg * PER_PAGE + idx + 1;
+      ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f0f7f4';
+      ctx.fillRect(36, y, 1008, 50);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#004d40'; ctx.font = '900 18px "Noto Sans Malayalam",sans-serif';
+      ctx.fillText(String(r.RollNo || gIdx), 68, y + 25);
+      ctx.fillStyle = r.Gender === 'B' ? '#1d4ed8' : r.Gender === 'G' ? '#be185d' : '#64748b';
+      ctx.fillText(r.Gender || '—', 124, y + 25);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#06362d'; ctx.font = '700 18px "Noto Sans Malayalam",sans-serif';
+      ctx.fillText(String(r.RegNo).slice(0, 11), 162, y + 25);
+      ctx.font = '800 18.5px "Noto Sans Malayalam",sans-serif';
+      ctx.fillText(String(r.StudentName).slice(0, 24), 280, y + 25);
+      ctx.textAlign = 'center';
+      ctx.font = '700 17px "Noto Sans Malayalam",sans-serif';
+      ctx.fillText(String(r.Class).slice(0, 11), 640, y + 25);
+      ctx.font = '800 18px "Noto Sans Malayalam",sans-serif';
+      ctx.fillText(`${r.tot}/${r.max}`, 765, y + 25);
+      ctx.fillStyle = r.pass ? '#007965' : '#dc2626';
+      ctx.fillText(r.pass ? 'Pass' : 'Fail', 870, y + 25);
+      ctx.fillStyle = '#06362d'; ctx.font = '700 15.5px "Noto Sans Malayalam",sans-serif';
+      ctx.fillText(String(r.attStr).slice(0, 15), 980, y + 25);
+      y += 50;
+    });
+
+    ctx.fillStyle = '#64748b'; ctx.font = '700 18px "Noto Sans Malayalam",sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`Page ${pg + 1} / ${totalPages}`, 1040, 1495);
+    pages.push(cv);
+  }
+  canvasesToPdf(pages, `KIM_Students_${yr}_${titleCls.replace(/\s+/g, '_')}.pdf`);
 }
 
 // CRUD Mutations
@@ -2670,7 +3708,8 @@ function addStu() {
   const yr = (ySel && ySel.value) || activeYear || CFG.defaultYear;
   const m = getM(document.getElementById('aStuMad').value), cls = document.getElementById('aStuCls').value;
   const count = STUDENTS.filter(s => s.Year === yr && s.MadrasaCode === m.code).length + 1;
-  const st = { Year: yr, MadrasaCode: m.code, Class: cls, RegNo: 'REG' + (100 + count), StudentName: 'പുതിയ വിദ്യാർത്ഥി', WorkingDays: '', DaysAttended: '' };
+  const clsCount = STUDENTS.filter(s => s.Year === yr && s.MadrasaCode === m.code && s.Class === cls).length + 1;
+  const st = { Year: yr, MadrasaCode: m.code, Class: cls, RegNo: 'REG' + (100 + count), StudentName: 'പുതിയ വിദ്യാർത്ഥി', WorkingDays: '', DaysAttended: '', Gender: '', RollNo: String(clsCount) };
   for (let k = 1; k <= 10; k++) st['Sub' + k] = '';
   getSubs(m, cls).forEach(sub => { st[sub.key] = 40; });
   STUDENTS.push(st); onAdminMutate(); renderAdmStuTbl(); toast('✅ പുതിയ വിദ്യാർത്ഥിയെ ചേർത്തു');
@@ -2774,6 +3813,11 @@ function exportGitHub() {
   delete pubCfg.adminUser;
   delete pubCfg.adminPass;
   delete pubCfg.sheetUrl;
+  pubCfg.teacherPortal = {
+    enabled: !!(pubCfg.teacherPortal && pubCfg.teacherPortal.enabled),
+    year: (pubCfg.teacherPortal && pubCfg.teacherPortal.year) || '',
+    pins: {}
+  };
   pubCfg.years = (pubCfg.years || []).filter(y => y.active);
   const block = `/*__KIM_STATE_START__*/\nconst DEFAULT_SCRIPT_URL = ${safe(CLOUD_SYNC_URL)};\nconst DEFAULT_CONFIG = ${safe(pubCfg)};\nconst DEFAULT_STUDENTS = [];\n/*__KIM_STATE_END__*/`;
   const html = PRISTINE_HTML.replace(/\/\*__KIM_STATE_START__\*\/[\s\S]*?\/\*__KIM_STATE_END__\*\//, () => block);
@@ -2785,15 +3829,634 @@ function exportGitHub() {
   toast('📦 സുരക്ഷിതമായ GitHub index.html ഡൗൺലോഡ് ചെയ്തു!');
 }
 
+
+/* ==========================================================================
+   ADMIN SEC 11: TEACHER MARK ENTRY (CLASS PIN MANAGEMENT & WHATSAPP SHARE)
+   ========================================================================== */
+function getTeacherPortalBaseUrl() {
+  const href = String(window.location.href || '');
+  if (/^https?:\/\//i.test(href)) return href.split('#')[0].split('?')[0];
+  return (CFG.ann && CFG.ann.url) ? CFG.ann.url.trim() : 'https://kimonline.github.io/';
+}
+
+function buildTeacherDirectLink(madCode, cls) {
+  const base = getTeacherPortalBaseUrl();
+  if (!madCode && !cls) return `${base}#teacher`;
+  const parts = ['teacher'];
+  if (madCode) parts.push('m=' + encodeURIComponent(madCode));
+  if (cls) parts.push('c=' + encodeURIComponent(cls));
+  return `${base}#${parts.join('&')}`;
+}
+
+function teacherPinKey(madCode, cls) {
+  return `${String(madCode || '').trim()}||${String(cls || '').trim()}`;
+}
+
+function setTeacherPortalEnabled(isOn) {
+  if (!CFG.teacherPortal) CFG.teacherPortal = { enabled: false, year: '', pins: {} };
+  CFG.teacherPortal.enabled = !!isOn;
+  if (isOn && !CFG.teacherPortal.year) {
+    CFG.teacherPortal.year = CFG.defaultYear || (CFG.years[0] && CFG.years[0].year) || '2027';
+  }
+  onAdminMutate();
+  refreshUI();
+  toast(isOn ? '✅ ടീച്ചർ മാർക്ക് എൻട്രി ഓൺ ആക്കി — സൈറ്റിൽ 👳‍♂️ മാർക്ക് ബട്ടൺ കാണാം' : '🔒 ടീച്ചർ മാർക്ക് എൻട്രി ഓഫ് ആക്കി ലോക്ക് ചെയ്തു');
+}
+
+function renderAdmTeacherPortalTab() {
+  if (!CFG.teacherPortal) CFG.teacherPortal = { enabled: false, year: '', pins: {} };
+  if (!CFG.teacherPortal.pins || typeof CFG.teacherPortal.pins !== 'object') CFG.teacherPortal.pins = {};
+
+  const sw = document.getElementById('aTpEnabled');
+  const st = document.getElementById('aTpStatusTxt');
+  const ySel = document.getElementById('aTpYear');
+  const mSel = document.getElementById('aTpMad');
+  if (!sw || !ySel || !mSel) return;
+
+  const isOn = !!CFG.teacherPortal.enabled;
+  sw.checked = isOn;
+  st.textContent = isOn ? '✅ ഓൺ (അധ്യാപകർക്ക് മാർക്ക് നൽകാം)' : '🔒 ഓഫ് (ലോക്ക് ആണ് — സൈറ്റിൽ ബട്ടൺ കാണില്ല)';
+  st.style.color = isOn ? '#007965' : '#dc2626';
+
+  const targetY = (CFG.teacherPortal.year && CFG.years.some(y => y.year === CFG.teacherPortal.year))
+    ? CFG.teacherPortal.year
+    : (CFG.defaultYear || (CFG.years[0] && CFG.years[0].year) || '2027');
+  CFG.teacherPortal.year = targetY;
+  ySel.innerHTML = CFG.years.map(y =>
+    `<option value="${esc(y.year)}" ${y.year === targetY ? 'selected' : ''}>📅 ${esc(y.year)} ${y.active ? '✅ (Active)' : '📦 (Inactive / Draft)'}</option>`
+  ).join('');
+
+  const curM = CFG.madrasas.some(x => x.code === mSel.value) ? mSel.value : activeMadrasa;
+  mSel.innerHTML = CFG.madrasas.map(x =>
+    `<option value="${esc(x.code)}" ${x.code === curM ? 'selected' : ''}>${esc(x.code)} — ${esc(x.shortName || x.name)}</option>`
+  ).join('');
+
+  renderAdmTeacherPins();
+}
+
+function renderAdmTeacherPins() {
+  const mSel = document.getElementById('aTpMad');
+  const listEl = document.getElementById('aTpPinList');
+  if (!mSel || !listEl) return;
+  const m = getM(mSel.value);
+  const yr = (CFG.teacherPortal && CFG.teacherPortal.year) || CFG.defaultYear;
+
+  listEl.innerHTML = m.classes.map(cls => {
+    const key = teacherPinKey(m.code, cls);
+    const pin = String((CFG.teacherPortal.pins && CFG.teacherPortal.pins[key]) || '').trim();
+    const stuList = STUDENTS.filter(s => s.Year === yr && s.MadrasaCode === m.code && s.Class === cls);
+    const subs = getSubs(m, cls);
+    const enteredCnt = stuList.filter(s => subs.some(sb => s[sb.key] !== '' && s[sb.key] !== null && s[sb.key] !== undefined)).length;
+    const progColor = stuList.length > 0 && enteredCnt === stuList.length ? '#007965' : '#b45309';
+
+    return `
+      <div style="background:#f0f7f4;border:1.5px solid #c6e6d8;border-radius:13px;padding:10px 12px;margin-bottom:8px">
+        <div class="row-sb" style="gap:8px">
+          <div>
+            <strong style="font-size:14px;color:#004d40">🏫 ${esc(cls)}</strong>
+            <div style="font-size:11.5px;font-weight:800;color:${progColor};margin-top:2px">
+              👨‍🎓 ${stuList.length} കുട്ടികൾ • 📝 മാർക്ക് നൽകിയവർ: ${enteredCnt}/${stuList.length}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <input type="text" inputmode="numeric" maxlength="8" class="inp" style="width:105px;margin:0;text-align:center;font-weight:900;letter-spacing:1px" placeholder="PIN (ഉദാ: 4821)" value="${esc(pin)}" onchange="setClassTeacherPin('${esc(m.code)}','${esc(cls)}',this.value)">
+            <button type="button" class="btn btn-outline" style="padding:7px 10px;font-size:12px" onclick="copyClassTeacherInvite('${esc(m.code)}','${esc(cls)}')">📋 കോപ്പി</button>
+            <button type="button" class="btn btn-leaf" style="padding:7px 10px;font-size:12px" onclick="shareClassTeacherWhatsApp('${esc(m.code)}','${esc(cls)}')">📲 WhatsApp</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function setClassTeacherPin(madCode, cls, val) {
+  if (!CFG.teacherPortal) CFG.teacherPortal = { enabled: false, year: CFG.defaultYear, pins: {} };
+  if (!CFG.teacherPortal.pins) CFG.teacherPortal.pins = {};
+  const clean = String(val || '').trim();
+  const key = teacherPinKey(madCode, cls);
+  if (clean) CFG.teacherPortal.pins[key] = clean;
+  else delete CFG.teacherPortal.pins[key];
+  onAdminMutate();
+  toast(clean ? `🔑 ${cls}: PIN സേവ് ചെയ്തു` : `🗑️ ${cls}: PIN നീക്കം ചെയ്തു`);
+}
+
+function autoGenTeacherPins(overwriteAll) {
+  const m = getM(document.getElementById('aTpMad').value);
+  if (!CFG.teacherPortal) CFG.teacherPortal = { enabled: false, year: CFG.defaultYear, pins: {} };
+  if (!CFG.teacherPortal.pins) CFG.teacherPortal.pins = {};
+  let changed = 0;
+  m.classes.forEach(cls => {
+    const key = teacherPinKey(m.code, cls);
+    if (overwriteAll || !CFG.teacherPortal.pins[key]) {
+      CFG.teacherPortal.pins[key] = String(Math.floor(1000 + Math.random() * 9000));
+      changed++;
+    }
+  });
+  if (!changed) return toast('ℹ️ എല്ലാ ക്ലാസ്സുകൾക്കും ഇതിനകം PIN നൽകിയിട്ടുണ്ട്.');
+  onAdminMutate();
+  renderAdmTeacherPins();
+  toast(`🎲 ${changed} ക്ലാസ്സുകൾക്ക് പുതിയ PIN നൽകി!`);
+}
+
+function buildTeacherInviteMessage(madCode, cls) {
+  const m = getM(madCode);
+  const yr = (CFG.teacherPortal && CFG.teacherPortal.year) || CFG.defaultYear;
+  const pin = (CFG.teacherPortal && CFG.teacherPortal.pins && CFG.teacherPortal.pins[teacherPinKey(madCode, cls)]) || '';
+  const link = buildTeacherDirectLink(madCode, cls);
+  return `📝 *${CFG.portalName || 'KIM Online'} — ടീച്ചർ മാർക്ക് എൻട്രി*\n` +
+    `🕌 മദ്റസ: ${m.name} (${m.code})\n` +
+    `🏫 ക്ലാസ്സ്: *${cls}* (വർഷം: ${yr})\n` +
+    `🔑 ക്ലാസ്സ് PIN: *${pin || '---'}*\n\n` +
+    `👇 താഴെയുള്ള ലിങ്കിൽ തൊട്ട് PIN നൽകി മാർക്കുകൾ എൻട്രി ചെയ്യുക:\n${link}`;
+}
+
+function copyTextSafe(txt, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
+  } else fallbackCopy(txt, okMsg);
+}
+function fallbackCopy(txt, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('⚠️ കോപ്പി ചെയ്യാനായില്ല'); }
+  document.body.removeChild(ta);
+}
+
+function copyGeneralTeacherLink() {
+  const link = buildTeacherDirectLink('', '');
+  copyTextSafe(link, '📋 പൊതു ടീച്ചർ ലിങ്ക് കോപ്പി ചെയ്തു!');
+}
+
+function copyClassTeacherInvite(madCode, cls) {
+  const pin = (CFG.teacherPortal && CFG.teacherPortal.pins && CFG.teacherPortal.pins[teacherPinKey(madCode, cls)]) || '';
+  if (!pin) return toast('⚠️ ആദ്യം ഈ ക്ലാസ്സിന് ഒരു PIN നൽകുക!');
+  copyTextSafe(buildTeacherInviteMessage(madCode, cls), `📋 ${cls} ലിങ്കും PIN-ഉം കോപ്പി ചെയ്തു!`);
+}
+
+function shareClassTeacherWhatsApp(madCode, cls) {
+  const pin = (CFG.teacherPortal && CFG.teacherPortal.pins && CFG.teacherPortal.pins[teacherPinKey(madCode, cls)]) || '';
+  if (!pin) return toast('⚠️ ആദ്യം ഈ ക്ലാസ്സിന് ഒരു PIN നൽകുക!');
+  const msg = buildTeacherInviteMessage(madCode, cls);
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+}
+
+/* ==========================================================================
+   TEACHER MARK ENTRY PORTAL (NO ADMIN PANEL NEEDED • CLASS-SCOPED TOKEN)
+   ========================================================================== */
+function saveTeacherSession(sess) {
+  teacherSession = sess;
+  try {
+    if (sess) sessionStorage.setItem(TEACHER_SESS_KEY, JSON.stringify(sess));
+    else sessionStorage.removeItem(TEACHER_SESS_KEY);
+  } catch (e) {}
+}
+
+function loadTeacherSession() {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(TEACHER_SESS_KEY) || 'null');
+    if (s && s.token && s.madrasaCode && s.cls) teacherSession = s;
+  } catch (e) {}
+}
+
+function parseTeacherDeepLink() {
+  const h = String(window.location.hash || '');
+  const s = String(window.location.search || '');
+  const isHashT = /^#teacher\b/i.test(h);
+  const isSearchT = /[?&]teacher=1\b/i.test(s);
+  if (!isHashT && !isSearchT) return null;
+  const raw = isHashT ? h.replace(/^#teacher&?/i, '') : s.replace(/^\?/, '');
+  const params = new URLSearchParams(raw);
+  return {
+    mad: params.get('m') || '',
+    cls: params.get('c') || ''
+  };
+}
+
+function checkTeacherDeepLink() {
+  const info = parseTeacherDeepLink();
+  if (!info) return;
+  teacherDeepLinkHandled = true;
+  openTeacherPortal(info.mad, info.cls);
+}
+
+window.addEventListener('hashchange', checkTeacherDeepLink);
+
+function openTeacherPortal(preMad, preCls) {
+  loadTeacherSession();
+  const isPortalOn = !!(CFG.teacherPortal && CFG.teacherPortal.enabled);
+  if (isPortalOn && teacherSession && teacherSession.token && (!preMad || teacherSession.madrasaCode === preMad) && (!preCls || teacherSession.cls === preCls)) {
+    openTeacherWorkspace();
+    return;
+  }
+  const modal = document.getElementById('teacherLoginModal');
+  const closedMsg = document.getElementById('tLogClosedMsg');
+  const formBody = document.getElementById('tLogFormBody');
+  const submitBtn = document.getElementById('tLogSubmitBtn');
+  const errEl = document.getElementById('tLogErr');
+  const yrBadge = document.getElementById('tLogYearBadge');
+
+  errEl.classList.add('hidden');
+  errEl.textContent = '';
+  document.getElementById('tLogPin').value = '';
+
+  const enabled = !!(CFG.teacherPortal && CFG.teacherPortal.enabled);
+  const yr = (CFG.teacherPortal && CFG.teacherPortal.year) || CFG.defaultYear || '';
+  yrBadge.textContent = yr ? `📅 ${yr}` : '';
+
+  closedMsg.classList.toggle('hidden', enabled);
+  formBody.classList.toggle('hidden', !enabled);
+  submitBtn.classList.toggle('hidden', !enabled);
+
+  if (enabled) {
+    const mSel = document.getElementById('tLogMad');
+    const chosenM = (preMad && CFG.madrasas.some(x => x.code === preMad)) ? preMad : activeMadrasa;
+    mSel.innerHTML = CFG.madrasas.map(x =>
+      `<option value="${esc(x.code)}" ${x.code === chosenM ? 'selected' : ''}>${esc(x.shortName || x.name)} (${esc(x.code)})</option>`
+    ).join('');
+    fillTeacherLoginClasses(preCls);
+  }
+  modal.classList.remove('hidden');
+  if (enabled) setTimeout(() => document.getElementById('tLogPin').focus(), 80);
+}
+
+function fillTeacherLoginClasses(preCls) {
+  const mSel = document.getElementById('tLogMad');
+  const cSel = document.getElementById('tLogCls');
+  if (!mSel || !cSel) return;
+  const m = getM(mSel.value);
+  const chosenC = (preCls && m.classes.includes(preCls)) ? preCls : (m.classes.includes(cSel.value) ? cSel.value : m.classes[0]);
+  cSel.innerHTML = m.classes.map(c => `<option value="${esc(c)}" ${c === chosenC ? 'selected' : ''}>${esc(c)}</option>`).join('');
+}
+
+function closeTeacherLogin() {
+  document.getElementById('teacherLoginModal').classList.add('hidden');
+  if (/^#teacher/i.test(window.location.hash)) {
+    try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+  }
+}
+
+async function doTeacherLogin() {
+  const madrasaCode = document.getElementById('tLogMad').value;
+  const cls = document.getElementById('tLogCls').value;
+  const pin = document.getElementById('tLogPin').value.trim();
+  const errEl = document.getElementById('tLogErr');
+  const btn = document.getElementById('tLogSubmitBtn');
+
+  if (!pin) {
+    errEl.textContent = '⚠️ ദയവായി ക്ലാസ്സ് PIN നൽകുക!';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  if (!CLOUD_SYNC_URL) {
+    errEl.textContent = '⚠️ Web App URL ലഭ്യമല്ല!';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  errEl.classList.add('hidden');
+  btn.disabled = true;
+  btn.textContent = '⏳ പരിശോധിക്കുന്നു...';
+  try {
+    const res = await fetch(CLOUD_SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'teacherLogin', madrasaCode, cls, pin })
+    });
+    const data = await res.json();
+    if (data && data.ok && data.token) {
+      const stuList = normalizeStudents(data.students || [], data.year).sort(sortStudentsByRoll);
+      saveTeacherSession({
+        token: data.token,
+        year: data.year,
+        madrasaCode: data.madrasaCode,
+        madrasaName: data.madrasaName || getM(data.madrasaCode).name,
+        cls: data.cls,
+        subjects: Array.isArray(data.subjects) && data.subjects.length ? data.subjects : getSubs(getM(data.madrasaCode), data.cls),
+        students: stuList
+      });
+      teacherDirty = false;
+      document.getElementById('teacherLoginModal').classList.add('hidden');
+      openTeacherWorkspace();
+      toast(`🔓 ${data.cls} മാർക്ക് എൻട്രി തുറന്നു!`);
+    } else if (data && data.ok && !data.token) {
+      errEl.textContent = '⚠️ പുതിയ Apps Script (Code.gs) Deploy ചെയ്തിട്ടില്ല!';
+      errEl.classList.remove('hidden');
+    } else {
+      errEl.textContent = '❌ ' + ((data && data.error) || 'തെറ്റായ PIN!');
+      errEl.classList.remove('hidden');
+    }
+  } catch (err) {
+    errEl.textContent = '⚠️ സെർവറുമായി ബന്ധപ്പെടാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിക്കുക.';
+    errEl.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔓 പ്രവേശിക്കുക';
+  }
+}
+
+function openTeacherWorkspace() {
+  if (!teacherSession) return;
+  isTeacherOpen = true;
+  document.getElementById('teacherOverlay').classList.remove('hidden');
+  document.getElementById('tWorkYearBadge').textContent = `📅 വർഷം: ${teacherSession.year}`;
+  document.getElementById('tWorkTitle').textContent = `🏫 ${teacherSession.cls} — മാർക്ക് എൻട്രി`;
+  document.getElementById('tWorkSub').textContent = `🕌 ${teacherSession.madrasaName} (${teacherSession.madrasaCode}) • 👨‍🎓 ആകെ ${teacherSession.students.length} കുട്ടികൾ`;
+  document.getElementById('tStuSearch').value = '';
+  updateTeacherSaveStatus();
+  renderTeacherStudents();
+}
+
+function evalTeacherStudent(st, subs) {
+  let tot = 0, max = 0, pass = true, hasAny = false, hasErr = false;
+  subs.forEach(sub => {
+    const raw = st[sub.key];
+    const sMax = Number(sub.max) || 50;
+    const sPass = Number(sub.pass) || 18;
+    max += sMax;
+    if (raw === '' || raw === null || raw === undefined) {
+      pass = false;
+      return;
+    }
+    hasAny = true;
+    const str = String(raw).trim().toUpperCase();
+    if (str === 'A') { pass = false; return; }
+    const num = Number(str);
+    if (Number.isNaN(num) || num < 0 || num > sMax) {
+      hasErr = true;
+      pass = false;
+      return;
+    }
+    tot += num;
+    if (num < sPass) pass = false;
+  });
+  return { tot, max, pass, hasAny, hasErr };
+}
+
+function renderTeacherStudents() {
+  if (!teacherSession) return;
+  const wrap = document.getElementById('tStuCards');
+  const q = (document.getElementById('tStuSearch')?.value || '').trim().toUpperCase();
+  const subs = teacherSession.subjects || [];
+  const list = teacherSession.students || [];
+
+  if (!list.length) {
+    wrap.innerHTML = `<div class="card" style="text-align:center;color:#64748b">ഈ ക്ലാസ്സിൽ (${esc(teacherSession.year)}) വിദ്യാർത്ഥികളെ ഇതുവരെ ചേർത്തിട്ടില്ല. അഡ്മിനുമായി ബന്ധപ്പെടുക.</div>`;
+    return;
+  }
+
+  let shown = 0;
+  const cards = list.map((st, idx) => {
+    if (q && !(
+      st.StudentName.toUpperCase().includes(q) ||
+      st.RegNo.toUpperCase().includes(q) ||
+      String(st.RollNo || '').toUpperCase().includes(q)
+    )) return '';
+    shown++;
+    const ev = evalTeacherStudent(st, subs);
+    const gTag = st.Gender === 'B' ? '👦 B' : st.Gender === 'G' ? '👧 G' : '';
+    const pillBg = ev.hasErr ? '#fee2e2' : (!ev.hasAny ? '#f1f5f9' : (ev.pass ? '#dcfce7' : '#fee2e2'));
+    const pillCol = ev.hasErr ? '#991b1b' : (!ev.hasAny ? '#475569' : (ev.pass ? '#166534' : '#991b1b'));
+    const pillTxt = ev.hasErr ? '⚠️ തെറ്റായ മാർക്ക്' : (!ev.hasAny ? 'മാർക്ക് നൽകിയിട്ടില്ല' : `${ev.tot}/${ev.max} • ${ev.pass ? '✅ Pass' : '❌ Fail'}`);
+
+    const subBoxes = subs.map(sub => {
+      const val = st[sub.key] === undefined || st[sub.key] === null ? '' : String(st[sub.key]);
+      const isA = val.toUpperCase() === 'A';
+      const numVal = Number(val);
+      const isBad = val !== '' && !isA && (Number.isNaN(numVal) || numVal < 0 || numVal > Number(sub.max));
+      return `
+        <div class="t-sub-box ${isBad ? 'bad' : ''}" id="tsb-${idx}-${sub.key}">
+          <div class="t-sub-lbl"><span>${esc(sub.name)}</span><span style="color:${isBad ? '#dc2626' : '#007965'}">Max ${sub.max}</span></div>
+          <div class="t-sub-row">
+            <input type="text" inputmode="decimal" value="${esc(val)}" placeholder="0-${sub.max}" onchange="onTeacherMarkInput(${idx},'${sub.key}',${sub.max},this)">
+            <button type="button" class="t-abs-btn ${isA ? 'on' : ''}" title="Absent (A)" onclick="toggleTeacherAbsent(${idx},'${sub.key}')">A</button>
+          </div>
+          ${isBad ? `<div style="font-size:10.5px;color:#dc2626;font-weight:800;margin-top:3px">⚠️ 0–${sub.max} അല്ലെങ്കിൽ A</div>` : ''}
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="t-stu-card ${ev.hasErr ? 't-err-card' : ''}" id="tsc-${idx}">
+        <div class="row-sb" style="margin-bottom:8px;padding-bottom:7px;border-bottom:1.5px solid #e2f5ea">
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              ${st.RollNo ? `<span class="badge" style="background:#004d40;padding:2px 8px;font-size:11px">Roll ${esc(st.RollNo)}</span>` : ''}
+              ${gTag ? `<span style="font-size:11.5px;font-weight:900;color:#007965">${gTag}</span>` : ''}
+              <strong style="font-size:15px;color:#06362d">${esc(st.StudentName)}</strong>
+            </div>
+            <div style="font-size:11.5px;color:#3e6d62;font-weight:800;margin-top:2px">RegNo: ${esc(st.RegNo)}</div>
+          </div>
+          <span id="tsp-${idx}" style="padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:900;background:${pillBg};color:${pillCol}">${pillTxt}</span>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <div style="flex:1;min-width:115px">
+            <label style="font-size:11px;font-weight:800;color:#3e6d62">📅 പ്രവൃത്തി ദിവസം:</label>
+            <input type="number" inputmode="numeric" class="inp" style="padding:6px 8px;margin-top:2px" placeholder="-" value="${st.WorkingDays === '' ? '' : st.WorkingDays}" onchange="onTeacherAttInput(${idx},'WorkingDays',this.value)">
+          </div>
+          <div style="flex:1;min-width:115px">
+            <label style="font-size:11px;font-weight:800;color:#3e6d62">✅ ഹാജർ ദിവസം:</label>
+            <input type="number" inputmode="numeric" class="inp" style="padding:6px 8px;margin-top:2px" placeholder="-" value="${st.DaysAttended === '' ? '' : st.DaysAttended}" onchange="onTeacherAttInput(${idx},'DaysAttended',this.value)">
+          </div>
+        </div>
+
+        <div class="t-sub-grid">${subBoxes}</div>
+      </div>`;
+  }).join('');
+
+  wrap.innerHTML = shown ? cards : `<div class="card" style="text-align:center;color:#64748b">തിരച്ചിലിൽ കുട്ടികളെ കണ്ടെത്താനായില്ല</div>`;
+}
+
+function onTeacherAttInput(idx, field, val) {
+  if (!teacherSession || !teacherSession.students[idx]) return;
+  teacherSession.students[idx][field] = normalizeOptionalNum(val);
+  teacherDirty = true;
+  saveTeacherSession(teacherSession);
+  updateTeacherSaveStatus();
+}
+
+function onTeacherMarkInput(idx, subKey, maxMark, el) {
+  if (!teacherSession || !teacherSession.students[idx]) return;
+  const raw = String(el.value || '').trim().toUpperCase();
+  if (raw === '') {
+    teacherSession.students[idx][subKey] = '';
+  } else if (raw === 'A' || raw === 'AB' || raw === 'ABSENT') {
+    teacherSession.students[idx][subKey] = 'A';
+  } else {
+    const n = Number(raw);
+    if (Number.isNaN(n) || n < 0 || n > Number(maxMark)) {
+      teacherSession.students[idx][subKey] = raw;
+      toast(`⚠️ പരമാവധി മാർക്ക് ${maxMark} ആണ്! (${raw} അനുവദനീയമല്ല)`);
+    } else {
+      teacherSession.students[idx][subKey] = n;
+    }
+  }
+  teacherDirty = true;
+  saveTeacherSession(teacherSession);
+  renderTeacherStudents();
+  updateTeacherSaveStatus();
+}
+
+function toggleTeacherAbsent(idx, subKey) {
+  if (!teacherSession || !teacherSession.students[idx]) return;
+  const cur = String(teacherSession.students[idx][subKey] || '').toUpperCase();
+  teacherSession.students[idx][subKey] = (cur === 'A') ? '' : 'A';
+  teacherDirty = true;
+  saveTeacherSession(teacherSession);
+  renderTeacherStudents();
+  updateTeacherSaveStatus();
+}
+
+function applyTeacherBulkWork() {
+  if (!teacherSession || !teacherSession.students.length) return;
+  const val = normalizeOptionalNum(document.getElementById('tBulkWork').value);
+  if (val === '' || val <= 0) return toast('⚠️ ശരിയായ പ്രവൃത്തി ദിവസം നൽകുക (ഉദാ: 180)');
+  teacherSession.students.forEach(st => { st.WorkingDays = val; });
+  teacherDirty = true;
+  saveTeacherSession(teacherSession);
+  renderTeacherStudents();
+  updateTeacherSaveStatus();
+  toast(`✅ എല്ലാ ${teacherSession.students.length} കുട്ടികൾക്കും പ്രവൃത്തി ദിവസം ${val} നൽകി!`);
+}
+
+function updateTeacherSaveStatus() {
+  if (!teacherSession) return;
+  const subs = teacherSession.subjects || [];
+  let filled = 0, errs = 0;
+  teacherSession.students.forEach(st => {
+    const ev = evalTeacherStudent(st, subs);
+    if (ev.hasAny) filled++;
+    if (ev.hasErr) errs++;
+  });
+  const stEl = document.getElementById('tSaveStatus');
+  const mtEl = document.getElementById('tSaveMeta');
+  if (errs > 0) {
+    stEl.textContent = `⚠️ ${errs} കുട്ടിയിൽ തെറ്റായ മാർക്ക് ഉണ്ട് — തിരുത്തിയ ശേഷം സേവ് ചെയ്യുക`;
+    stEl.style.color = '#fca5a5';
+  } else if (teacherDirty) {
+    stEl.textContent = '⏳ സേവ് ചെയ്യാത്ത മാറ്റങ്ങൾ ഉണ്ട്';
+    stEl.style.color = '#fde047';
+  } else {
+    stEl.textContent = '✅ എല്ലാം ഗൂഗിൾ ഷീറ്റിൽ സേവ് ആണ്';
+    stEl.style.color = '#a8e69a';
+  }
+  mtEl.textContent = `മാർക്ക് നൽകിയവർ: ${filled} / ${teacherSession.students.length}`;
+}
+
+async function reloadTeacherMarks() {
+  if (!teacherSession || !teacherSession.token || !CLOUD_SYNC_URL) return;
+  try {
+    const res = await fetch(CLOUD_SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'teacherReload', token: teacherSession.token })
+    });
+    const data = await res.json();
+    if (!data || !data.ok) {
+      if (data && data.authError) {
+        doTeacherLogout(true);
+        return toast('🔒 സെഷൻ കാലാവധി കഴിഞ്ഞു. വീണ്ടും PIN നൽകി പ്രവേശിക്കുക.');
+      }
+      return toast('❌ ' + ((data && data.error) || 'റീലോഡ് പരാജയപ്പെട്ടു'));
+    }
+    teacherSession.students = normalizeStudents(data.students || [], teacherSession.year).sort(sortStudentsByRoll);
+    if (Array.isArray(data.subjects) && data.subjects.length) teacherSession.subjects = data.subjects;
+    teacherDirty = false;
+    saveTeacherSession(teacherSession);
+    renderTeacherStudents();
+    updateTeacherSaveStatus();
+    toast('🔄 ഗൂഗിൾ ഷീറ്റിൽ നിന്ന് പുതിയ ഡാറ്റ ലോഡ് ചെയ്തു!');
+  } catch (err) {
+    toast('⚠️ റീലോഡ് പിശക്: ' + err.message);
+  }
+}
+
+async function saveTeacherMarks() {
+  if (!teacherSession || !teacherSession.token || !CLOUD_SYNC_URL) return;
+  const subs = teacherSession.subjects || [];
+  for (let i = 0; i < teacherSession.students.length; i++) {
+    const ev = evalTeacherStudent(teacherSession.students[i], subs);
+    if (ev.hasErr) {
+      const card = document.getElementById('tsc-' + i);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return toast(`⚠️ ${teacherSession.students[i].StudentName}: പരമാവധി മാർക്കിനേക്കാൾ കൂടിയ മൂല്യം തിരുത്തുക!`);
+    }
+  }
+
+  const btn = document.getElementById('tSaveBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ സേവ് ചെയ്യുന്നു...';
+  try {
+    const updates = teacherSession.students.map(st => {
+      const o = {
+        RegNo: st.RegNo,
+        WorkingDays: st.WorkingDays,
+        DaysAttended: st.DaysAttended
+      };
+      for (let k = 1; k <= 10; k++) o['Sub' + k] = st['Sub' + k] === undefined ? '' : st['Sub' + k];
+      return o;
+    });
+    const res = await fetch(CLOUD_SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'teacherSaveMarks', token: teacherSession.token, updates })
+    });
+    const data = await res.json();
+    if (!data || !data.ok) {
+      if (data && data.authError) {
+        doTeacherLogout(true);
+        return toast('🔒 സെഷൻ കാലാവധി കഴിഞ്ഞു. വീണ്ടും PIN നൽകി പ്രവേശിക്കുക.');
+      }
+      return toast('❌ ' + ((data && data.error) || 'സേവ് ചെയ്യാനായില്ല'));
+    }
+    teacherDirty = false;
+    saveTeacherSession(teacherSession);
+    updateTeacherSaveStatus();
+    toast(`✅ ${data.updatedCount || updates.length} കുട്ടികളുടെ മാർക്കുകൾ ഗൂഗിൾ ഷീറ്റിൽ സുരക്ഷിതമായി സേവ് ചെയ്തു!`);
+  } catch (err) {
+    toast('⚠️ സേവ് പിശക്: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '💾 മാർക്കുകൾ സേവ് ചെയ്യുക';
+  }
+}
+
+function doTeacherLogout(silent = false) {
+  const tok = teacherSession && teacherSession.token;
+  saveTeacherSession(null);
+  teacherDirty = false;
+  isTeacherOpen = false;
+  document.getElementById('teacherOverlay').classList.add('hidden');
+  if (/^#teacher/i.test(window.location.hash)) {
+    try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+  }
+  if (tok && CLOUD_SYNC_URL) {
+    fetch(CLOUD_SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'teacherLogout', token: tok })
+    }).catch(() => {});
+  }
+  if (!silent) toast('🔒 ടീച്ചർ മാർക്ക് എൻട്രിയിൽ നിന്ന് ലോഗൗട്ട് ചെയ്തു');
+}
+
 /* ==========================================================================
    INITIALIZATION ON WINDOW LOAD (Instant Cache Paint + Smart ETag Sync)
    ========================================================================== */
-window.onload = function () {
+window.onload = async function () {
   loadLocalState();
   wasSchedLocked = isSchedLocked();
   syncAssetImages();
   refreshUI();
   setupAutoSync();
-  if (CLOUD_SYNC_URL) smartPublicSync(true);
+  const deep = parseTeacherDeepLink();
+  if (CLOUD_SYNC_URL) {
+    if (deep) {
+      await smartPublicSync(true);
+      checkTeacherDeepLink();
+    } else {
+      smartPublicSync(true);
+    }
+  } else if (deep) {
+    checkTeacherDeepLink();
+  }
 };
 </script></body></html>
